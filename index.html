@@ -9,9 +9,9 @@
 <style>
 :root{
   --bg:#050a10; --p1:#08131d; --p2:#0a1a27;
-  --line:rgba(104,178,196,.16); --line2:rgba(104,178,196,.34);
-  --cyan:#37e0cf; --cyan2:#93f7e8; --green:#79f2a5; --amber:#ffb648; --red:#ff4f61;
-  --ink:#e2f3f7; --dim:#86a4b1; --dim2:#5d7885;
+  --line:rgba(104,178,196,.20); --line2:rgba(104,178,196,.40);
+  --cyan:#37e0cf; --cyan2:#9ffbee; --green:#79f2a5; --amber:#ffb648; --red:#ff5568;
+  --ink:#e8f6fa; --dim:#a3bfcb; --dim2:#829dab;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --cond:'Barlow Condensed','Pretendard',-apple-system,sans-serif;
 }
@@ -19,399 +19,378 @@
 html{background:#050a10;color-scheme:dark;-webkit-text-size-adjust:100%}
 body{
   margin:0;color:var(--ink);
-  font:15px/1.55 'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',system-ui,sans-serif;
+  font:16.5px/1.55 'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',system-ui,sans-serif;
   -webkit-font-smoothing:antialiased;
-  background:radial-gradient(900px 460px at 50% -12%, rgba(20,86,102,.34), transparent 70%), #050a10;
+  background:radial-gradient(900px 460px at 50% -12%, rgba(20,86,102,.32), transparent 70%), #050a10;
 }
-body::after{
-  content:'';position:fixed;inset:0;pointer-events:none;z-index:60;
-  background:repeating-linear-gradient(0deg, rgba(120,220,235,.03) 0 1px, transparent 1px 3px);
-}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.cond{font-family:var(--cond);text-transform:uppercase;letter-spacing:.13em;font-weight:500}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:repeating-linear-gradient(0deg, rgba(120,220,235,.025) 0 1px, transparent 1px 3px)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cond{font-family:var(--cond);text-transform:uppercase;letter-spacing:.12em;font-weight:500}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.tiny{font-size:10.5px;color:var(--dim2)}
 a{color:inherit}
 
-/* ---------- sticky top ---------- */
-.sticky{position:sticky;top:0;z-index:40}
-.top{
-  background:linear-gradient(180deg,rgba(6,14,21,.99),rgba(6,14,21,.93));
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
-  padding:calc(7px + env(safe-area-inset-top)) 14px 7px;
-  box-shadow:0 12px 26px -22px #000;
-}
-.hb{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.hunit{display:flex;align-items:center;gap:9px;min-width:0}
-.emblem{
-  width:30px;height:30px;flex:0 0 auto;border:1px solid rgba(55,224,207,.45);border-radius:7px;
-  display:grid;place-items:center;background:linear-gradient(160deg,rgba(55,224,207,.18),rgba(55,224,207,.02));
-  box-shadow:0 0 14px -6px rgba(55,224,207,.9) inset;
-}
-.emblem svg{width:18px;height:18px;display:block}
-.hlabel{font-size:9.5px;color:var(--dim2);letter-spacing:.16em}
-.hname{font-size:14.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
-.hname span{font-size:10px;color:var(--dim);letter-spacing:.14em;font-weight:500;margin-left:4px}
-.hright{text-align:right;flex:0 0 auto}
-.clock{font-size:15px;color:var(--cyan2);letter-spacing:.02em;line-height:1.15;text-shadow:0 0 12px rgba(55,224,207,.35)}
-.dtg{font-size:9px;color:var(--dim2);letter-spacing:.09em}
+/* ================= 상단 고정 바 (2줄) ================= */
+.sticky{position:sticky;top:0;z-index:40;background:#060e15;border-bottom:1px solid var(--line);box-shadow:0 14px 24px -22px #000}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:calc(7px + env(safe-area-inset-top)) 12px 6px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.emblem{width:34px;height:34px;flex:0 0 auto;border:1px solid rgba(55,224,207,.45);border-radius:8px;
+  display:grid;place-items:center;background:linear-gradient(160deg,rgba(55,224,207,.2),rgba(55,224,207,.02));
+  box-shadow:0 0 14px -6px rgba(55,224,207,.9) inset}
+.emblem svg{width:20px;height:20px;display:block}
+.bt{min-width:0}
+.bt b{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.15;white-space:nowrap}
+.bt span{display:block;font-size:10.5px;color:var(--dim2);letter-spacing:.16em;line-height:1.2}
+.hclock{text-align:right;flex:0 0 auto}
+.hclock b{display:block;font-size:19px;color:var(--cyan2);line-height:1.1;letter-spacing:.02em;text-shadow:0 0 12px rgba(55,224,207,.3)}
+.hclock span{display:block;font-size:10px;color:var(--dim2);letter-spacing:.08em}
 
-/* ---------- mode bar ---------- */
-.modebar{
-  display:flex;align-items:center;gap:8px;padding:6px 12px 7px;
-  background:rgba(6,14,21,.97);border-bottom:1px solid var(--line);
-}
-.seg{display:flex;flex:0 0 auto;gap:3px;padding:3px;border:1px solid var(--line);border-radius:9px;background:#050d14}
-.segbtn{
-  display:flex;align-items:center;gap:5px;padding:5px 9px;border-radius:6px;
-  font-size:11.5px;color:var(--dim2);white-space:nowrap;letter-spacing:-.01em;transition:.16s;
-}
-.segbtn .dotg{width:5px;height:5px;border-radius:50%;background:#3a525e}
-.segbtn.on{color:#04140f;background:linear-gradient(180deg,#4af0d8,#20b3a2);font-weight:700}
-.segbtn.on .dotg{background:#04140f;box-shadow:0 0 0 2px rgba(4,20,15,.15)}
-.segbtn.on.dash{background:linear-gradient(180deg,#ffd27a,#e8a02e);color:#221302}
-.segbtn.on.dash .dotg{background:#221302}
-.modehint{
-  font-size:10px;color:var(--dim2);line-height:1.35;flex:1 1 auto;min-width:0;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:none;
-}
-.modehint b{color:var(--cyan);font-weight:600}
-@media(min-width:780px){.modehint{display:block}}
-.comms{
-  display:flex;align-items:center;gap:5px;padding:5px 9px;border:1px solid rgba(55,224,207,.35);
-  border-radius:999px;font-size:10.5px;color:var(--cyan2);background:rgba(10,30,38,.85);flex:0 0 auto;
-  margin-left:auto;transition:.16s;white-space:nowrap;
-}
-.comms .led{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 2.6s ease-in-out infinite}
-.comms .cl{font-family:var(--mono);font-size:9px;letter-spacing:.1em;font-weight:600}
-.comms .cs{font-size:9.5px;color:var(--dim)}
-.comms.edge{border-color:rgba(255,182,72,.55);color:#ffd08a}
-.comms.edge .led{background:var(--amber);box-shadow:0 0 8px var(--amber)}
-@media(min-width:780px){.comms{margin-left:0}}
+.modebar{display:flex;align-items:center;gap:8px;padding:0 10px 8px}
+.seg{display:flex;flex:1 1 auto;gap:4px;padding:3px;border:1px solid var(--line);border-radius:11px;background:#050d14;min-width:0}
+.segbtn{flex:1 1 0;min-width:0;min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:0 8px;border-radius:8px;font-size:15px;font-weight:600;color:var(--dim2);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;transition:.16s}
+.segbtn.on{color:#04140f;background:linear-gradient(180deg,#4af0d8,#20b3a2);font-weight:800}
+.segbtn.on.dash{background:linear-gradient(180deg,#ffd27a,#e8a02e);color:#231402}
+.comms{flex:0 0 auto;display:flex;align-items:center;gap:6px;min-height:48px;padding:0 12px;
+  border:1px solid rgba(55,224,207,.4);border-radius:11px;font-size:13px;color:var(--cyan2);
+  background:rgba(10,30,38,.85)}
+.comms .led{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green);animation:blink 2.6s ease-in-out infinite}
+.comms .cl{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;font-weight:700}
+.comms.edge{border-color:rgba(255,182,72,.6);color:#ffd08a}
+.comms.edge .led{background:var(--amber);box-shadow:0 0 9px var(--amber)}
 
-/* ---------- scenarios ---------- */
-.scenbar{
-  display:flex;gap:7px;padding:8px 12px;overflow-x:auto;scrollbar-width:none;
-  background:rgba(5,11,17,.96);border-bottom:1px solid var(--line);
-}
-.scenbar::-webkit-scrollbar{display:none}
-.chip{
-  flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:6px 10px;
-  border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--dim);
-  white-space:nowrap;transition:.16s;background:rgba(10,26,39,.6);
-}
-.chip i{font-style:normal;font-family:var(--mono);font-size:9px;opacity:.65}
-.chip.on{color:#03130f;background:linear-gradient(180deg,#4bf0d9,#22b6a5);border-color:#5ff3dc;font-weight:700;box-shadow:0 0 18px -6px rgba(55,224,207,.85)}
-
-/* ---------- layout ---------- */
-.app{max-width:1480px;margin:0 auto;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
-main{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;padding:11px 11px 0}
-.col{min-width:0;display:flex;flex-direction:column;gap:11px}
-@media(max-width:919px){
-  main>.col:first-of-type{display:contents}
-  #cardMap{order:1}#pipeCard{order:2}#side{order:3}#cardStat{order:4}#cardInj{order:5}
-}
+/* ================= 레이아웃 ================= */
+.app{max-width:1240px;margin:0 auto;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 12px 0}
+.col{min-width:0;display:flex;flex-direction:column;gap:12px}
 @media(min-width:920px){
-  main{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:14px;padding:14px 16px 0;align-items:start}
-  .col{gap:14px}
+  main{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:16px;padding:16px 18px 0;align-items:start}
+  .col{gap:16px}
 }
+.scenbar{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;min-width:0}
+.scenbar::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:flex;align-items:center;gap:7px;min-height:48px;padding:0 14px;
+  border:1px solid var(--line);border-radius:12px;font-size:15.5px;color:var(--dim);white-space:nowrap;
+  background:rgba(10,26,39,.7);transition:.16s}
+.chip i{font-style:normal;font-family:var(--mono);font-size:11px;opacity:.6}
+.chip.on{color:#03130f;background:linear-gradient(180deg,#4bf0d9,#22b6a5);border-color:#5ff3dc;font-weight:800}
 
-.card{
-  background:linear-gradient(180deg,#0a1724,#08131c);
-  border:1px solid var(--line);border-radius:12px;overflow:hidden;
-  box-shadow:0 16px 34px -30px #000;
-}
-.card-h{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:8px 11px;border-bottom:1px solid var(--line);
-  background:linear-gradient(90deg,rgba(24,74,90,.28),rgba(24,74,90,0));
-}
-.card-h h2{
-  margin:0;font-size:12px;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:6px;
-}
-.card-h h2 .cond{font-size:9.5px;color:var(--dim2);font-weight:500;letter-spacing:.16em}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.card{background:linear-gradient(180deg,#0a1724,#08131c);border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;box-shadow:0 16px 34px -30px #000}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;
+  border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(24,74,90,.26),rgba(24,74,90,0))}
+.card-h h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:7px;min-width:0}
+.card-h h2 .cond{font-size:11px;color:var(--dim2);font-weight:500;letter-spacing:.14em}
+.card-h .tiny{font-size:12px;color:var(--dim2);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 9px var(--cyan);flex:0 0 auto}
 .dot.live{animation:blink 2.4s ease-in-out infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
 
-/* ---------- map ---------- */
+/* ================= 전장도 ================= */
 .mapwrap{position:relative;padding:0;background:#061019}
-#map{display:block;width:100%;height:auto;max-height:58vh}
-@media(min-width:920px){#map{max-height:70vh}}
-.mapbadge{
-  position:absolute;left:9px;top:9px;display:none;align-items:center;gap:5px;
-  padding:3px 7px;border-radius:5px;font-family:var(--mono);font-size:9.5px;letter-spacing:.02em;
-  color:#03130f;background:linear-gradient(180deg,#6bf7c2,#2fbf8f);box-shadow:0 4px 14px -6px rgba(0,0,0,.9);
-}
+#map{display:block;width:100%;height:auto}
+@media(min-width:920px){.mapwrap{max-width:560px;margin:0 auto}}
+.mapwrap.shake{animation:shkA .42s ease}
+.mapwrap.shake.big{animation:shkB .5s ease}
+@keyframes shkA{0%,100%{transform:none}25%{transform:translate(-3px,2px)}50%{transform:translate(2px,-2px)}75%{transform:translate(-1px,1px)}}
+@keyframes shkB{0%,100%{transform:none}20%{transform:translate(-7px,4px)}40%{transform:translate(6px,-5px)}60%{transform:translate(-4px,3px)}80%{transform:translate(3px,-2px)}}
+
+.mapbadge{position:absolute;left:10px;top:10px;display:none;align-items:center;gap:6px;padding:5px 9px;
+  border-radius:6px;font-family:var(--mono);font-size:11px;color:#03130f;
+  background:linear-gradient(180deg,#6bf7c2,#2fbf8f);box-shadow:0 4px 14px -6px rgba(0,0,0,.9)}
 .mapbadge.show{display:flex}
-.legend{display:flex;flex-wrap:wrap;gap:10px;padding:6px 11px;border-top:1px solid var(--line);font-size:10.5px;color:var(--dim2)}
-.legend span{display:flex;align-items:center;gap:4px}
-.legend i{width:7px;height:7px;border-radius:50%;display:inline-block}
-.legend i.f{background:var(--cyan);box-shadow:0 0 6px var(--cyan)}
-.legend i.t{background:var(--red);box-shadow:0 0 6px var(--red)}
-.legend i.z{background:transparent;border:1px dashed rgba(255,79,97,.7)}
-.legend i.m{width:12px;height:2px;border-radius:0;background:var(--amber)}
+.ticker{position:absolute;left:9px;right:9px;bottom:9px;display:flex;align-items:center;gap:8px;
+  padding:9px 11px;border-radius:10px;background:rgba(4,12,18,.9);border:1px solid rgba(255,182,72,.5);
+  font-size:14.5px;line-height:1.35;color:#eaf7fa;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  opacity:0;transform:translateY(8px);transition:.22s;pointer-events:none}
+.ticker.show{opacity:1;transform:none}
+.ticker .tt{font-family:var(--mono);font-size:12px;color:#9ab6c0;flex:0 0 auto}
 
-/* svg */
-.ctr{fill:none;stroke:#2d6b7b;stroke-width:.8;opacity:.5}
-.ctr2{fill:none;stroke:#2d6b7b;stroke-width:.6;opacity:.32}
-.river{fill:none;stroke:#0f3a4f;stroke-width:8;opacity:.75}
-.river2{fill:none;stroke:#1b5f7d;stroke-width:2.4;opacity:.55}
-.msr{fill:none;stroke:#ffb648;stroke-width:2.2;stroke-dasharray:8 4;opacity:.62}
-.alt{fill:none;stroke:#79f2a5;stroke-width:1.6;stroke-dasharray:3 4;opacity:.5}
-.rl{font-family:var(--mono);font-size:6.4px;fill:#c9902f;letter-spacing:.12em;opacity:.9}
-.rl.g{fill:#5ec489}
-.zone{font-family:var(--cond);font-size:7px;fill:#ff8a95;letter-spacing:.28em;opacity:.55}
-.zone.fr{fill:#5fd8c8;opacity:.42}
-.br{fill:#0b2430;stroke:#c9902f;stroke-width:.7;opacity:.9}
+.legend{display:flex;flex-wrap:wrap;gap:12px;padding:9px 13px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.legend i.f{background:var(--cyan);box-shadow:0 0 7px var(--cyan)}
+.legend i.t{background:var(--red);box-shadow:0 0 7px var(--red)}
+.legend i.z{background:transparent;border:1.5px dashed rgba(255,85,104,.75)}
+.legend i.m{width:15px;height:3px;border-radius:0;background:var(--amber)}
+.legend .grid{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--dim2)}
+
+.briefp{margin:0;padding:0 13px 13px;font-size:15px;line-height:1.55;color:#b6d0da}
+.briefp b.op{display:inline-block;font-family:var(--cond);letter-spacing:.14em;font-size:12px;color:var(--cyan);
+  border:1px solid rgba(55,224,207,.4);border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+
+/* -------- SVG 지도 공통 -------- */
+.ctr{fill:none;stroke:rgba(150,205,200,.26);stroke-width:.6}
+.ctr.idx{stroke:rgba(180,230,222,.42);stroke-width:.9}
+.ridge{fill:none;stroke:rgba(190,240,232,.13);stroke-width:1.2}
+.rivr{fill:none;stroke:#06222e;stroke-width:13;opacity:.95}
+.rivr2{fill:none;stroke:#0e4257;stroke-width:6;opacity:.9}
+.rivr3{fill:none;stroke:#2a8fb0;stroke-width:1.8;opacity:.75}
+.msr{fill:none;stroke:#ffb648;stroke-width:3;stroke-dasharray:9 5;opacity:.8}
+.road2{fill:none;stroke:#6f8f99;stroke-width:1.4;stroke-dasharray:6 4;opacity:.45}
+.alt{fill:none;stroke:#79f2a5;stroke-width:2.2;stroke-dasharray:4 5;opacity:.6}
+.rl{font-family:var(--mono);font-size:8.5px;fill:#d8a340;letter-spacing:.12em;opacity:.95}
+.rl.g{fill:#7ee0a4}
+.ht{font-family:var(--mono);font-size:8.5px;fill:#8fc3ba;letter-spacing:.06em;opacity:.6}
+.zone{font-family:var(--cond);font-size:11px;fill:#ff8a95;letter-spacing:.3em;opacity:.6}
+.zone.fr{fill:#5fd8c8;opacity:.5}
+.br{fill:#0b2430;stroke:#e0a52f;stroke-width:1}
+
 .node{cursor:pointer}
-.node .symbox{fill:rgba(9,26,36,.92);stroke:#37e0cf;stroke-width:1.5}
-.node .symt{font-family:var(--mono);font-size:6.4px;fill:#8ff5e8;text-anchor:middle;font-weight:700}
-.node .halo{fill:rgba(55,224,207,.14);stroke:none}
+.node .symbox{fill:rgba(9,26,36,.95);stroke:#37e0cf;stroke-width:2.2}
+.node .symt{font-family:var(--mono);font-size:10.5px;fill:#9ffbee;text-anchor:middle;font-weight:700}
+.node .halo{fill:rgba(55,224,207,.12);stroke:none}
 .node .hit{fill:transparent}
-.node .nlab{
-  font-family:'Pretendard',sans-serif;font-size:10px;fill:#bfe6ee;text-anchor:middle;
-  paint-order:stroke;stroke:#04101a;stroke-width:2.6px;stroke-linejoin:round;pointer-events:none;
-}
-.node.threat .symbox,.node.threat .diamond{fill:rgba(51,10,16,.85);stroke:#ff4f61;stroke-width:1.5}
-.node.threat .nlab{fill:#ffb3ba}
-.node.threat .rng{fill:rgba(255,79,97,.09);stroke:rgba(255,79,97,.5);stroke-width:.9;stroke-dasharray:3 3;animation:rngp 3.6s ease-in-out infinite}
-@keyframes rngp{0%,100%{opacity:.5}50%{opacity:1}}
-.node.threat .vec{stroke:#ff4f61;stroke-width:1.2;stroke-dasharray:4 3;opacity:.85;marker-end:url(#arw)}
-.node.jam .hexb{fill:rgba(60,20,8,.8);stroke:#ff8a4f;stroke-width:1.4}
-.node .sweep{fill:rgba(55,224,207,.32);transform-origin:0 0;animation:spin 3.8s linear infinite}
+.node .nlab{font-family:'Pretendard',sans-serif;font-size:14px;fill:#d8f3f8;text-anchor:middle;
+  paint-order:stroke;stroke:#03101a;stroke-width:3.8px;stroke-linejoin:round;pointer-events:none}
+.node.threat .symbox,.node.threat .diamond{fill:rgba(58,10,16,.9);stroke:#ff5568;stroke-width:2}
+.node.threat .nlab{fill:#ffb9c1}
+.node.threat .rng{fill:rgba(255,85,104,.10);stroke:rgba(255,85,104,.55);stroke-width:1;stroke-dasharray:4 3;animation:rngp 3.6s ease-in-out infinite}
+@keyframes rngp{0%,100%{opacity:.55}50%{opacity:1}}
+.node.threat .vec{stroke:#ff5568;stroke-width:1.6;stroke-dasharray:5 3;opacity:.9;marker-end:url(#arw)}
+.node.jam .hexb{fill:rgba(62,22,8,.85);stroke:#ff8a4f;stroke-width:1.8}
+.node .sweep{fill:rgba(55,224,207,.3);transform-origin:0 0;animation:spin 3.8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.node.sel .halo{fill:none;stroke:#93f7e8;stroke-width:1.2;stroke-dasharray:2.5 2.5;animation:spin 9s linear infinite}
-.node.sel .symbox,.node.sel .diamond,.node.sel .hexb{stroke:#ffffff;stroke-width:2}
-.node.down{opacity:.32}
-.node.down .kx{stroke:#ff4f61;stroke-width:2}
-.pv{fill:none;stroke:#93f7e8;stroke-width:1.4;stroke-dasharray:5 4;opacity:.9;animation:dash 1.6s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-18}}
-.pvring{fill:none;stroke:#ffb648;stroke-width:1.2;stroke-dasharray:3 3;opacity:.75}
-.hudt{font-family:var(--mono);font-size:6px;fill:#5f8794;letter-spacing:.1em}
-.hudl{stroke:#5f8794;stroke-width:.8;opacity:.8}
-.trace{fill:none;stroke:#37e0cf;stroke-width:1;opacity:.35;stroke-dasharray:2 3}
+.node.sel .halo{fill:none;stroke:#ffffff;stroke-width:1.4;stroke-dasharray:3 3;animation:spin 9s linear infinite}
+.node.sel .symbox,.node.sel .diamond,.node.sel .hexb{stroke:#ffffff;stroke-width:2.6}
+.node.down{opacity:.34}
+.node.down .kx{stroke:#ff5568;stroke-width:2.6}
+.node .dmg{fill:none;stroke:#ff5568;stroke-width:2;stroke-linecap:round}
+.pv{fill:none;stroke:#9ffbee;stroke-width:2;stroke-dasharray:7 5;opacity:.95;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.pvring{fill:none;stroke:#ffb648;stroke-width:1.6;stroke-dasharray:4 4;opacity:.8}
 
-/* ---------- pipeline ---------- */
-.pipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:9px 10px;border-top:1px solid var(--line);background:rgba(6,16,24,.6)}
-@media(min-width:920px){.pipe{grid-template-columns:repeat(7,minmax(0,1fr))}}
-@media(min-width:920px){.pstep{font-size:9.5px;gap:3px;padding:5px 4px}}
-.pstep{
-  display:flex;align-items:center;gap:5px;padding:5px 6px;border:1px solid var(--line);border-radius:6px;
-  font-size:10.5px;color:var(--dim2);background:rgba(8,20,30,.7);min-width:0;
-}
-.pstep b{font-family:var(--mono);font-size:8.5px;opacity:.6;font-weight:500}
-.pstep span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pstep.on{color:#03130f;background:linear-gradient(180deg,#4bf0d9,#25b9a7);border-color:#5ff3dc;font-weight:700}
-.pstep.on b{opacity:.8}
-.pstep.act{color:#221302;background:linear-gradient(180deg,#ffd27a,#eda52f);border-color:#ffd27a;font-weight:700;animation:blink 1.4s ease-in-out infinite}
-.pstep.off{opacity:.4;border-style:dashed}
-.pmsg{padding:0 11px 9px;font-size:10.5px;color:var(--dim2);line-height:1.4}
-.pmsg b{color:var(--amber);font-weight:600}
+/* -------- 사격 연출 -------- */
+.lockline{stroke:#ffd27a;stroke-width:1.6;stroke-dasharray:7 6;opacity:.9;animation:dash 1s linear infinite}
+.lockline.laser{stroke:#9ffbee}
+.lockring{fill:none;stroke:rgba(255,210,122,.75);stroke-width:1.4;animation:blink .7s infinite}
+.lockret{fill:none;stroke:#ff8a95;stroke-width:1.8;stroke-dasharray:4 3;animation:spin 2.4s linear infinite}
+.trail{fill:none;stroke:#ffd08a;stroke-width:2.4;stroke-linecap:round;opacity:.9;stroke-dasharray:none}
+.trail.arty{stroke:#ffb648;stroke-width:3}
+.trail.missile{stroke:#9ffbee;stroke-width:2.6}
+.proj{fill:#fff8e6;filter:drop-shadow(0 0 6px #ffd27a)}
+.proj.arty{fill:#ffd27a}
+.proj.missile{fill:#c8fff4}
+.beam{stroke:#d8fff8;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 6px #37e0cf)}
+.ring{fill:none}
+.smoke{fill:#9fb3b8;opacity:.45}
+.smoke.dark{fill:#5c6a6f}
+.crater .cs{fill:rgba(0,0,0,.55);stroke:rgba(255,140,80,.35);stroke-width:1}
+.crater .cc{fill:#150a06}
 
-/* ---------- node status ---------- */
-.nstat-h{display:flex;align-items:center;gap:7px;padding:9px 11px 6px;flex-wrap:wrap}
-.tag{
-  font-family:var(--mono);font-size:9px;font-weight:700;padding:2px 5px;border-radius:4px;
-  background:rgba(55,224,207,.14);color:var(--cyan2);border:1px solid rgba(55,224,207,.3);
-}
-.tag.t{background:rgba(255,79,97,.14);color:#ffb3ba;border-color:rgba(255,79,97,.35)}
-.nstat-h b{font-size:13.5px}
-.nstat-h .coord{margin-left:auto;font-size:9.5px;color:var(--dim2)}
-.bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 13px;padding:2px 11px 8px}
-@media(min-width:920px){.bars{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* ================= 교전 피드 ================= */
+.feed{padding:11px 13px;display:flex;flex-direction:column;gap:9px;max-height:min(40vh,300px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.fempty{font-size:15px;color:var(--dim2);line-height:1.5}
+.fl{border-left:3px solid rgba(255,182,72,.55);padding:1px 0 1px 10px;animation:fin .3s ease}
+.fl .fl1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fl .ft{font-family:var(--mono);font-size:13px;color:#96b3bf}
+.fl .ftext{font-size:15.5px;line-height:1.45;color:#e2f3f8;margin-top:2px}
+.tagx{font-size:13px;font-weight:800;padding:2px 8px;border-radius:6px;letter-spacing:-.01em}
+.tagx.fire{background:rgba(255,182,72,.18);color:#ffce7d;border:1px solid rgba(255,182,72,.5)}
+.tagx.hit{background:rgba(255,85,104,.18);color:#ffb3bb;border:1px solid rgba(255,85,104,.55)}
+.tagx.smoke{background:rgba(160,180,190,.16);color:#c5d6dd;border:1px solid rgba(160,180,190,.4)}
+.tagx.move{background:rgba(55,224,207,.16);color:#9ffbee;border:1px solid rgba(55,224,207,.45)}
+.tagx.bda{background:rgba(121,242,165,.16);color:#a9f7c4;border:1px solid rgba(121,242,165,.45)}
+@keyframes fin{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* ================= 파이프라인 ================= */
+.pipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:11px 12px;border-top:1px solid var(--line);background:rgba(6,16,24,.6)}
+@media(min-width:560px){.pipe{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.pstep{display:flex;align-items:center;gap:6px;min-height:42px;padding:6px 8px;border:1px solid var(--line);
+  border-radius:8px;font-size:12.5px;color:var(--dim2);background:rgba(8,20,30,.7);min-width:0}
+@media(min-width:560px){.pstep{font-size:10.5px;padding:5px 5px;flex-direction:column;justify-content:center;gap:2px;text-align:center}}
+.pstep b{font-family:var(--mono);font-size:10.5px;font-weight:600;opacity:.65}
+.pstep span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pstep.on{color:#03130f;background:linear-gradient(180deg,#4bf0d9,#25b9a7);border-color:#5ff3dc;font-weight:800}
+.pstep.act{color:#231402;background:linear-gradient(180deg,#ffd27a,#eda52f);border-color:#ffd27a;font-weight:800;animation:blink 1.4s ease-in-out infinite}
+.pstep.off{opacity:.42;border-style:dashed}
+.pmsg{margin:0;padding:10px 13px 12px;font-size:14.5px;color:#9fbbc6;line-height:1.5}
+.pmsg b{color:var(--amber);font-weight:700}
+
+/* ================= 개체 상태 ================= */
+.nstat-h{display:flex;align-items:center;gap:9px;padding:12px 13px 8px;flex-wrap:wrap}
+.tag{font-family:var(--mono);font-size:12px;font-weight:700;padding:3px 7px;border-radius:5px;
+  background:rgba(55,224,207,.14);color:var(--cyan2);border:1px solid rgba(55,224,207,.32)}
+.tag.t{background:rgba(255,85,104,.14);color:#ffb3bb;border-color:rgba(255,85,104,.38)}
+.nstat-h b{font-size:18px}
+.nstat-h .coord{margin-left:auto;font-size:12.5px;color:var(--dim2);font-family:var(--mono)}
+.bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;padding:4px 13px 12px}
+@media(min-width:640px){.bars{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .bstat{min-width:0}
-.bstat .bl{display:block;font-size:9.5px;color:var(--dim2);letter-spacing:.05em}
-.bstat .bv{font-family:var(--mono);font-size:12px;font-weight:600;color:#d6eef4}
-.bstat .bb{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.07);margin-top:3px;overflow:hidden}
-.bstat .bb u{display:block;height:100%;border-radius:2px;text-decoration:none;transition:width .5s ease}
-.nsrc{padding:0 11px 9px;font-size:9.5px;color:var(--dim2);font-family:var(--mono)}
+.bstat .bl{display:block;font-size:12.5px;color:var(--dim2)}
+.bstat .bv{font-family:var(--mono);font-size:17px;font-weight:700;color:#e0f2f7}
+.bstat .bb{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:4px;overflow:hidden}
+.bstat .bb u{display:block;height:100%;border-radius:3px;text-decoration:none;transition:width .5s ease}
+.nsrc{padding:0 13px 12px;font-size:12.5px;color:var(--dim2);font-family:var(--mono)}
 
-/* ---------- inject ---------- */
-.injrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:9px 10px}
-.inj{
-  text-align:left;padding:9px 10px;border:1px solid rgba(255,79,97,.3);border-radius:9px;
-  background:linear-gradient(180deg,rgba(255,79,97,.13),rgba(255,79,97,.03));transition:.16s;
-}
-.inj b{display:block;font-size:12.5px;color:#ffc3c9;margin-bottom:1px}
-.inj span{display:block;font-size:9.5px;color:var(--dim2);line-height:1.35}
+/* ================= 상황 주입 ================= */
+.injrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:11px 12px}
+.inj{text-align:left;min-height:74px;padding:11px 12px;border:1px solid rgba(255,85,104,.34);border-radius:11px;
+  background:linear-gradient(180deg,rgba(255,85,104,.14),rgba(255,85,104,.03));transition:.16s}
+.inj b{display:block;font-size:16.5px;color:#ffc9cf;margin-bottom:2px}
+.inj span{display:block;font-size:13px;color:var(--dim2);line-height:1.4}
 .inj:active{transform:scale(.985)}
 .inj.used{opacity:.45;border-color:var(--line)}
 .inj:disabled{cursor:default}
-.resetbtn{margin-left:auto;font-size:10px;color:var(--dim);border:1px solid var(--line);padding:3px 7px;border-radius:5px}
+.resetbtn{font-size:13.5px;color:var(--dim);border:1px solid var(--line);min-height:44px;padding:0 12px;border-radius:8px}
 
-/* ---------- tabs / panels ---------- */
-.tabbar{display:flex;gap:5px;padding:3px;background:#071320;border:1px solid var(--line);border-radius:9px}
-.tabbtn{flex:1;padding:7px 4px;border-radius:6px;font-size:12px;color:var(--dim2);text-align:center}
-.tabbtn.on{color:#04140f;background:linear-gradient(180deg,#4af0d8,#22b6a5);font-weight:700}
+/* ================= 탭 ================= */
+.tabbar{display:flex;gap:5px;padding:4px;background:#071320;border:1px solid var(--line);border-radius:11px}
+.tabbtn{flex:1;min-height:48px;border-radius:8px;font-size:15.5px;color:var(--dim2);text-align:center}
+.tabbtn.on{color:#04140f;background:linear-gradient(180deg,#4af0d8,#22b6a5);font-weight:800}
 .panel.off{display:none}
 @media(min-width:920px){.panel.off{display:block}.tabbar{display:none}}
 
-/* ---------- COA ---------- */
-.modebox{padding:9px 11px;font-size:11px;line-height:1.5;border-bottom:1px solid var(--line);background:rgba(8,20,30,.55)}
-.modebox b{display:block;font-size:11.5px;margin-bottom:2px}
+/* ================= COA ================= */
+.modebox{padding:12px 13px;font-size:14.5px;line-height:1.55;border-bottom:1px solid var(--line);background:rgba(8,20,30,.55)}
+.modebox b{display:block;font-size:16px;margin-bottom:3px}
 .modebox.dash b{color:var(--amber)}
 .modebox.run b{color:var(--cyan)}
-.modebox p{margin:0;color:var(--dim)}
-.coas{display:flex;flex-direction:column;gap:8px;padding:10px}
-.coa{
-  border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:rgba(9,22,32,.85);
-  transition:.16s;position:relative;cursor:pointer;
-}
+.modebox p{margin:0;color:#a3bcc6}
+.coas{display:flex;flex-direction:column;gap:10px;padding:12px}
+.coa{border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:rgba(9,22,32,.85);transition:.16s;cursor:pointer}
 .coa:active{transform:scale(.995)}
-.coa.on{border-color:rgba(55,224,207,.75);background:linear-gradient(180deg,rgba(24,86,92,.5),rgba(9,22,32,.9));box-shadow:0 0 0 1px rgba(55,224,207,.25),0 0 22px -12px rgba(55,224,207,.9)}
-.coa.frozen{opacity:.72}
-.coa-h{display:flex;align-items:center;gap:8px}
-.rk{font-family:var(--mono);font-size:10px;color:var(--dim2);border:1px solid var(--line);border-radius:4px;padding:1px 4px}
+.coa.on{border-color:rgba(55,224,207,.8);background:linear-gradient(180deg,rgba(24,86,92,.5),rgba(9,22,32,.9));
+  box-shadow:0 0 0 1px rgba(55,224,207,.3),0 0 22px -12px rgba(55,224,207,.9)}
+.coa.frozen{opacity:.74}
+.coa-h{display:flex;align-items:center;gap:9px}
+.rk{font-family:var(--mono);font-size:12.5px;color:var(--dim2);border:1px solid var(--line);border-radius:5px;padding:2px 6px;flex:0 0 auto}
 .coa.on .rk{color:var(--cyan);border-color:rgba(55,224,207,.5)}
 .cnt{min-width:0;flex:1}
-.cnt b{display:block;font-size:13.5px;line-height:1.25}
-.cnt .en{font-family:var(--cond);font-size:9.5px;letter-spacing:.14em;color:var(--dim2)}
-.rec{
-  font-size:9px;font-weight:700;color:#221302;background:linear-gradient(180deg,#ffd27a,#eda52f);
-  padding:2px 5px;border-radius:4px;white-space:nowrap;
-}
-.pick{width:13px;height:13px;border-radius:50%;border:1px solid var(--line2);flex:0 0 auto;position:relative}
-.coa.on .pick{border-color:var(--cyan);background:radial-gradient(circle,var(--cyan) 0 40%,transparent 45%)}
-.cdesc{margin:6px 0 8px;font-size:11.5px;line-height:1.45;color:#a7c3cd}
-.mets{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
+.cnt b{display:block;font-size:18.5px;line-height:1.25;letter-spacing:-.02em}
+.cnt .en{font-family:var(--cond);font-size:11.5px;letter-spacing:.13em;color:var(--dim2)}
+.rec{font-size:11.5px;font-weight:800;color:#231402;background:linear-gradient(180deg,#ffd27a,#eda52f);padding:3px 7px;border-radius:5px;white-space:nowrap}
+.pick{width:20px;height:20px;border-radius:50%;border:2px solid var(--line2);flex:0 0 auto;position:relative}
+.coa.on .pick{border-color:var(--cyan);background:radial-gradient(circle,var(--cyan) 0 44%,transparent 48%)}
+.cdesc{margin:8px 0 10px;font-size:15px;line-height:1.5;color:#b3cdd7}
+.mets{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px}
 .met{min-width:0}
-.met span{display:block;font-size:9px;color:var(--dim2);letter-spacing:.04em}
-.met b{font-family:var(--mono);font-size:14px;font-weight:600;color:#dff4f8;display:block;line-height:1.2}
-.met b small{font-size:9px;color:var(--dim2);margin-left:1px;font-weight:500}
+.met span{display:block;font-size:12px;color:var(--dim2)}
+.met b{font-family:var(--mono);font-size:22px;font-weight:700;color:#eaffff;display:block;line-height:1.15}
+.met b small{font-size:12px;color:var(--dim2);margin-left:2px;font-weight:500}
 .met.suc b{color:var(--green)}
-.met i{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.07);margin-top:3px;overflow:hidden}
+.met i{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:4px;overflow:hidden}
 .met i u{display:block;height:100%;background:linear-gradient(90deg,#2fa87f,#79f2a5);text-decoration:none;transition:width .5s}
 .met.r-l b{color:var(--dim)}
 .met.r-m b{color:var(--amber)}
 .met.r-h b{color:var(--red)}
-.assets{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
-.assets span{font-size:9.5px;color:var(--dim);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+.assets{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.assets span{font-size:12.5px;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
 
-/* ---------- approve ---------- */
-.approve{padding:10px 11px 11px;border-top:1px solid var(--line);background:rgba(6,16,24,.6)}
-.apmeta{display:flex;align-items:baseline;justify-content:space-between;font-size:10.5px;color:var(--dim2);margin-bottom:6px;gap:8px}
-.apmeta b{color:var(--ink);font-size:11.5px;text-align:right}
-.go{
-  width:100%;padding:12px;border-radius:9px;font-size:14px;font-weight:800;letter-spacing:-.01em;
-  color:#03130f;background:linear-gradient(180deg,#5cf3db,#1fb2a0);
-  border:1px solid #7bf9e5;box-shadow:0 6px 22px -12px rgba(55,224,207,.95);
-  display:flex;align-items:center;justify-content:center;gap:7px;transition:.16s;
-}
-.go:disabled{opacity:.42;box-shadow:none;background:#1d3a44;color:#8fb4bd;border-color:rgba(120,180,195,.3)}
+/* ================= 승인 ================= */
+.approve{padding:12px 13px 14px;border-top:1px solid var(--line);background:rgba(6,16,24,.6)}
+.apmeta{display:flex;align-items:center;justify-content:space-between;font-size:13.5px;color:var(--dim2);margin-bottom:8px;gap:8px}
+.apmeta b{color:var(--ink);font-size:15px;text-align:right}
+.go{width:100%;min-height:60px;padding:12px;border-radius:12px;font-size:19px;font-weight:800;letter-spacing:-.01em;
+  color:#03130f;background:linear-gradient(180deg,#5cf3db,#1fb2a0);border:1px solid #7bf9e5;
+  box-shadow:0 8px 24px -14px rgba(55,224,207,.95);display:flex;align-items:center;justify-content:center;gap:8px;transition:.16s}
+.go:disabled{opacity:.45;box-shadow:none;background:#1d3a44;color:#95b8c1;border-color:rgba(120,180,195,.3)}
 .go:not(:disabled):active{transform:translateY(1px)}
 .go.manual{background:linear-gradient(180deg,#ffd27a,#e3a02c);border-color:#ffe2a1;box-shadow:0 6px 22px -14px rgba(255,182,72,.9)}
-.gonote{margin:7px 0 0;font-size:9.5px;color:var(--dim2);line-height:1.4;text-align:center}
+.gonote{margin:9px 0 0;font-size:13px;color:var(--dim2);line-height:1.45;text-align:center}
 
-/* ---------- result / KPIs ---------- */
-.result{padding:0 10px}
-.verdict{margin:10px 0 0;padding:10px 11px;border-radius:10px;border:1px solid;animation:fin .35s ease}
-@keyframes fin{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+/* ================= 결과 / KPI ================= */
+.result{padding:0 13px}
+.verdict{margin:12px 0 0;padding:12px 13px;border-radius:11px;border:1px solid;animation:fin .35s ease}
 .verdict.good{border-color:rgba(121,242,165,.5);background:linear-gradient(180deg,rgba(36,120,80,.35),rgba(10,30,24,.7))}
 .verdict.warn{border-color:rgba(255,182,72,.5);background:linear-gradient(180deg,rgba(120,86,26,.32),rgba(30,24,10,.7))}
-.verdict.bad{border-color:rgba(255,79,97,.5);background:linear-gradient(180deg,rgba(120,30,42,.32),rgba(30,10,14,.7))}
-.vh{display:flex;align-items:center;gap:7px;margin-bottom:4px}
-.vh .cond{font-size:9px;color:var(--dim2)}
-.vh b{font-size:15px}
+.verdict.bad{border-color:rgba(255,85,104,.5);background:linear-gradient(180deg,rgba(120,30,42,.32),rgba(30,10,14,.7))}
+.vh{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.vh .cond{font-size:11px;color:var(--dim2)}
+.vh b{font-size:20px}
 .verdict.good .vh b{color:var(--green)}
 .verdict.warn .vh b{color:var(--amber)}
 .verdict.bad .vh b{color:var(--red)}
-.verdict p{margin:0;font-size:11.5px;line-height:1.45;color:#b9d4dd}
-.vrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:7px;font-size:9.5px;color:var(--dim2)}
-.vrow b{font-family:var(--mono);color:#d9eff4;font-size:10.5px}
+.verdict p{margin:0;font-size:15.5px;line-height:1.5;color:#c6dde5}
+.vrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:9px;font-size:12.5px;color:var(--dim2)}
+.vrow b{font-family:var(--mono);color:#e2f6fa;font-size:13.5px}
 
-.kpi{margin:9px 0 0;border:1px solid rgba(55,224,207,.28);border-radius:10px;overflow:hidden;background:rgba(6,22,28,.8)}
-.kpi-h{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:rgba(20,80,86,.4);border-bottom:1px solid rgba(55,224,207,.22)}
-.kpi-h .cond{font-size:9px;color:var(--cyan)}
-.kpi-h span.s{font-family:var(--mono);font-size:9px;color:var(--dim2)}
-.kpi-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:7px 10px;border-top:1px solid rgba(104,178,196,.1);font-size:10.5px}
+.kpi{margin:12px 0 0;border:1px solid rgba(55,224,207,.3);border-radius:11px;overflow:hidden;background:rgba(6,22,28,.8)}
+.kpi-h{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:rgba(20,80,86,.4);border-bottom:1px solid rgba(55,224,207,.22)}
+.kpi-h .cond{font-size:11px;color:var(--cyan)}
+.kpi-h span.s{font-family:var(--mono);font-size:11px;color:var(--dim2)}
+.kpi-row{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:9px 12px;border-top:1px solid rgba(104,178,196,.12);font-size:14px}
 .kpi-row:first-of-type{border-top:0}
 .kpi-row .k{color:var(--dim)}
-.kpi-row .v{font-family:var(--mono);font-size:10.5px;color:#cfe9f0;text-align:right;white-space:nowrap}
-.kpi-row .v b{color:#fff;font-weight:600}
-.kpi-row .d{grid-column:1/-1;font-family:var(--mono);font-size:9.5px;color:var(--green);letter-spacing:.01em}
-.kpi-row .d.down{color:var(--green)}
+.kpi-row .v{font-family:var(--mono);font-size:14.5px;color:#d6eef4;text-align:right;white-space:nowrap}
+.kpi-row .v b{color:#fff;font-weight:700}
+.kpi-row .d{grid-column:1/-1;font-family:var(--mono);font-size:12.5px;color:var(--green)}
 .kpi-row .d.bad{color:var(--dim2)}
 .kpi-row .d span{color:var(--dim2);font-family:'Pretendard',sans-serif}
-.kpi.empty p{margin:0;padding:9px 10px;font-size:10.5px;color:var(--dim2);line-height:1.45}
 
-/* ---------- log ---------- */
+/* ================= 로그 ================= */
 .logcard{margin:0;border-top:1px solid var(--line);background:#03080c}
-.logh{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;border-bottom:1px solid rgba(104,178,196,.14);background:rgba(10,26,38,.7)}
-.logh .mono{font-size:9px;letter-spacing:.13em;color:var(--cyan);opacity:.85}
-.log{max-height:186px;overflow-y:auto;padding:7px 10px;font-family:var(--mono);font-size:10px;line-height:1.4;-webkit-overflow-scrolling:touch}
-.log .empty{color:var(--dim2);font-family:'Pretendard',sans-serif;font-size:10.5px;padding:4px 0;line-height:1.5}
-.ln{padding:3px 0;border-bottom:1px dashed rgba(104,178,196,.08);animation:fin .25s ease}
+.logh{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid rgba(104,178,196,.14);background:rgba(10,26,38,.7)}
+.logh .mono{font-size:11.5px;letter-spacing:.12em;color:var(--cyan);opacity:.9}
+.log{max-height:230px;overflow-y:auto;padding:8px 12px;font-family:var(--mono);font-size:12.5px;line-height:1.45;-webkit-overflow-scrolling:touch}
+.log .empty{color:var(--dim2);font-family:'Pretendard',sans-serif;font-size:14px;padding:4px 0;line-height:1.5}
+.ln{padding:4px 0;border-bottom:1px dashed rgba(104,178,196,.1);animation:fin .25s ease}
 .ln:last-child{border-bottom:0}
-.l1{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.l1 .t{color:#4f7683;font-size:9px}
-.l1 .p{color:var(--cyan2);word-break:break-all}
-.l1 .ack{margin-left:auto;color:var(--green);font-size:8.5px;border:1px solid rgba(121,242,165,.4);border-radius:3px;padding:0 3px}
-.l2{color:#8fb0bb;font-size:9.5px;margin-top:1px}
+.l1{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.l1 .t{color:#6b8d99;font-size:11.5px}
+.l1 .p{color:var(--cyan2);word-break:break-all;font-size:12.5px}
+.l1 .ack{margin-left:auto;color:var(--green);font-size:11px;border:1px solid rgba(121,242,165,.4);border-radius:4px;padding:0 4px}
+.l2{color:#9ebbc5;font-size:12.5px;margin-top:2px}
 .ln.sys .l1 .p{color:var(--amber)}
 .ln.man .l1 .p{color:#ffd27a}
 .ln.bad .l1 .p{color:#ff8a95}
-.hist{padding:8px 11px 10px;border-top:1px solid var(--line)}
-.hist h3{margin:0 0 5px;font-size:9.5px;color:var(--dim2);letter-spacing:.13em;font-family:var(--cond);text-transform:uppercase;font-weight:500}
-.hist .hrow{display:flex;gap:6px;align-items:baseline;font-size:10.5px;color:var(--dim);padding:2px 0}
-.hist .hrow b{color:#cfe8ee;font-weight:600}
-.hist .hrow .hr{margin-left:auto;font-family:var(--mono);font-size:9px;color:var(--dim2)}
-.hist .none{font-size:10.5px;color:var(--dim2)}
 
-/* ---------- ontology ---------- */
-.rels{display:flex;flex-direction:column;gap:7px;padding:10px 10px 4px}
-.rel{border:1px solid var(--line);border-radius:9px;padding:8px 9px;background:rgba(8,22,31,.8)}
-.rel-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.ent{font-size:11px;color:#d8eef4;border:1px solid rgba(104,178,196,.28);border-radius:5px;padding:2px 6px;background:rgba(20,60,72,.45)}
-.arrow{display:flex;align-items:center;gap:3px;flex:1 1 40px;min-width:60px}
-.arrow i{font-style:normal;font-size:9px;color:var(--amber);white-space:nowrap;letter-spacing:.02em}
-.arrow .ln-a{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,182,72,.55),transparent);position:relative}
-.arrow .ln-a::after{content:'';position:absolute;right:-1px;top:-2.5px;border-left:4px solid rgba(255,182,72,.75);border-top:2.5px solid transparent;border-bottom:2.5px solid transparent}
-.rel-meta{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:9px;color:var(--dim2);font-family:var(--mono)}
+.hist{padding:11px 13px 13px;border-top:1px solid var(--line)}
+.hist h3{margin:0 0 6px;font-size:11.5px;color:var(--dim2);letter-spacing:.13em;font-family:var(--cond);text-transform:uppercase;font-weight:500}
+.hist .hrow{display:flex;gap:7px;align-items:baseline;font-size:13.5px;color:var(--dim);padding:3px 0;flex-wrap:wrap}
+.hist .hrow b{color:#d9eef4;font-weight:700}
+.hist .hrow .hr{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--dim2)}
+.hist .none{font-size:14px;color:var(--dim2)}
+
+/* ================= 온톨로지 ================= */
+.rels{display:flex;flex-direction:column;gap:9px;padding:12px 12px 5px}
+.rel{border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:rgba(8,22,31,.8)}
+.rel-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ent{font-size:14px;color:#e0f2f8;border:1px solid rgba(104,178,196,.3);border-radius:6px;padding:3px 8px;background:rgba(20,60,72,.45)}
+.arrow{display:flex;align-items:center;gap:4px;flex:1 1 50px;min-width:64px}
+.arrow i{font-style:normal;font-size:12px;color:var(--amber);white-space:nowrap}
+.arrow .ln-a{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,182,72,.6),transparent);position:relative}
+.arrow .ln-a::after{content:'';position:absolute;right:-1px;top:-2.5px;border-left:5px solid rgba(255,182,72,.8);border-top:3px solid transparent;border-bottom:3px solid transparent}
+.rel-meta{display:flex;align-items:center;gap:7px;margin-top:7px;font-size:11.5px;color:var(--dim2);font-family:var(--mono)}
 .rel-meta .src{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.conf{display:flex;align-items:center;gap:4px;flex:0 0 auto}
-.conf u{display:block;width:34px;height:3px;border-radius:2px;background:rgba(255,255,255,.08);text-decoration:none;overflow:hidden}
+.conf{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.conf u{display:block;width:42px;height:5px;border-radius:3px;background:rgba(255,255,255,.09);text-decoration:none;overflow:hidden}
 .conf u s{display:block;height:100%;background:linear-gradient(90deg,#2fa87f,#79f2a5);text-decoration:none}
 .conf.low u s{background:linear-gradient(90deg,#b8791f,#ffb648)}
-.ontofoot{padding:8px 11px 11px;margin:0;font-size:9.5px;color:var(--dim2);line-height:1.5;border-top:1px solid rgba(104,178,196,.1)}
-.ontofoot b{color:var(--cyan);font-weight:600}
+.ontofoot{margin:0;padding:11px 13px 13px;font-size:13.5px;color:var(--dim2);line-height:1.55;border-top:1px solid rgba(104,178,196,.1)}
+.ontofoot b{color:var(--cyan);font-weight:700}
 
-/* ---------- BDA ---------- */
-.bda{margin:9px 0 0;border:1px solid rgba(255,182,72,.38);border-radius:10px;overflow:hidden;background:linear-gradient(180deg,rgba(40,28,10,.62),rgba(12,18,24,.75));animation:fin .35s ease}
-.bda-h{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 10px;background:rgba(96,66,14,.45);border-bottom:1px solid rgba(255,182,72,.25)}
-.bda-h .cond{font-size:9px;color:var(--amber);font-weight:600}
-.bda-h .s{font-family:var(--mono);font-size:9px;color:var(--dim2);white-space:nowrap}
-.bda-row{display:grid;grid-template-columns:74px 1fr;gap:6px;padding:6px 10px;border-top:1px solid rgba(255,182,72,.1);align-items:baseline}
+/* ================= BDA ================= */
+.bda{margin:12px 0 0;border:1px solid rgba(255,182,72,.4);border-radius:11px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(40,28,10,.62),rgba(12,18,24,.75));animation:fin .35s ease}
+.bda-h{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 12px;background:rgba(96,66,14,.45);border-bottom:1px solid rgba(255,182,72,.25)}
+.bda-h .cond{font-size:11.5px;color:var(--amber);font-weight:700}
+.bda-h .s{font-family:var(--mono);font-size:11.5px;color:var(--dim2);white-space:nowrap}
+.bda-row{display:grid;grid-template-columns:88px 1fr;gap:8px;padding:9px 12px;border-top:1px solid rgba(255,182,72,.12);align-items:baseline}
 .bda-row:nth-of-type(2){border-top:0}
-.bda-row .k{color:var(--dim2);font-size:9.5px}
-.bda-row .v{color:#e2f3f7;font-size:11px;line-height:1.45}
-.bda-row .v b{color:#fff;font-weight:700}
-.bda-in{padding:8px 10px 10px;border-top:1px solid rgba(255,182,72,.28);background:rgba(8,18,24,.6)}
-.bda-in h4{margin:0 0 5px;font-size:9px;letter-spacing:.12em;color:var(--amber);font-family:var(--cond);text-transform:uppercase;font-weight:500}
-.bda-in ol{margin:0;padding-left:17px;font-size:10.5px;color:#a9c6d0;line-height:1.6}
-.bda-in ol b{color:var(--cyan2);font-family:var(--mono);font-size:10px;font-weight:600}
-.bda-btn{display:block;width:100%;margin-top:9px;padding:10px;border-radius:8px;font-size:12.5px;font-weight:800;color:#221302;background:linear-gradient(180deg,#ffd27a,#eda52f);border:1px solid #ffe2a1;box-shadow:0 6px 20px -14px rgba(255,182,72,.9)}
+.bda-row .k{color:var(--dim2);font-size:13px}
+.bda-row .v{color:#eef8fb;font-size:14.5px;line-height:1.5}
+.bda-row .v b{color:#fff;font-weight:800}
+.bda-in{padding:11px 12px 12px;border-top:1px solid rgba(255,182,72,.3);background:rgba(8,18,24,.6)}
+.bda-in h4{margin:0 0 6px;font-size:11.5px;letter-spacing:.12em;color:var(--amber);font-family:var(--cond);text-transform:uppercase;font-weight:600}
+.bda-in ol{margin:0;padding-left:20px;font-size:14px;color:#b7d0d9;line-height:1.65}
+.bda-in ol b{color:var(--cyan2);font-family:var(--mono);font-size:13.5px;font-weight:700}
+.bda-btn{display:block;width:100%;margin-top:11px;min-height:56px;padding:10px;border-radius:10px;font-size:17px;font-weight:800;
+  color:#231402;background:linear-gradient(180deg,#ffd27a,#eda52f);border:1px solid #ffe2a1;box-shadow:0 6px 20px -14px rgba(255,182,72,.9)}
 .bda-btn:active{transform:translateY(1px)}
-.bda-skip{display:block;width:100%;margin-top:5px;font-size:10px;color:var(--dim2);text-align:center;padding:3px}
-.bda-done{padding:8px 10px;font-size:10.5px;color:var(--green);border-top:1px solid rgba(121,242,165,.3);background:rgba(12,38,28,.55);line-height:1.45}
+.bda-skip{display:block;width:100%;margin-top:6px;min-height:46px;font-size:13.5px;color:var(--dim2);text-align:center}
 
-/* ---------- footer ---------- */
-.foot{padding:15px 12px calc(16px + env(safe-area-inset-bottom));text-align:center}
-.promptlink{
-  display:inline-flex;align-items:center;gap:6px;padding:10px 15px;border-radius:999px;
-  border:1px solid rgba(55,224,207,.4);background:linear-gradient(180deg,rgba(55,224,207,.14),rgba(55,224,207,.04));
-  color:var(--cyan2);font-size:12.5px;text-decoration:none;font-weight:600;
-}
-.disc{margin:9px 0 0;font-size:9.5px;color:#466270;line-height:1.5}
-
-/* ---------- toast ---------- */
-.toast{
-  position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
-  z-index:70;max-width:90vw;padding:9px 14px;border-radius:9px;font-size:12px;
-  background:rgba(10,30,40,.97);border:1px solid rgba(55,224,207,.5);color:#d9f6fb;
-  box-shadow:0 18px 40px -18px #000;opacity:0;pointer-events:none;transition:.25s;
-}
+/* ================= footer / toast ================= */
+.foot{padding:18px 14px calc(18px + env(safe-area-inset-bottom));text-align:center}
+.promptlink{display:inline-flex;align-items:center;gap:7px;min-height:52px;padding:0 18px;border-radius:999px;
+  border:1px solid rgba(55,224,207,.42);background:linear-gradient(180deg,rgba(55,224,207,.15),rgba(55,224,207,.04));
+  color:var(--cyan2);font-size:16px;text-decoration:none;font-weight:700}
+.disc{margin:12px 0 0;font-size:12.5px;color:#5b7885;line-height:1.55}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,14px);z-index:70;
+  max-width:92vw;padding:12px 16px;border-radius:11px;font-size:15px;background:rgba(10,30,40,.97);
+  border:1px solid rgba(55,224,207,.5);color:#e2f8fc;box-shadow:0 18px 40px -18px #000;opacity:0;pointer-events:none;transition:.25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}}
 </style>
@@ -421,132 +400,177 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;padding:11px 11px
 
   <div class="sticky">
     <header class="top">
-      <div class="hb">
-        <div class="hunit">
-          <div class="emblem">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#37e0cf" stroke-width="1.6" stroke-linecap="round">
-              <path d="M12 2.6 20 6v6.2c0 4.3-3.4 7.6-8 9.2-4.6-1.6-8-4.9-8-9.2V6l8-3.4Z"/>
-              <path d="M8.6 12.2 11 14.6l4.6-4.9"/>
-            </svg>
-          </div>
-          <div>
-            <div class="hlabel cond">ROK ARMY · C2 CONSOLE</div>
-            <div class="hname">제1보병대대 <span class="cond">1ST INF BN</span></div>
-          </div>
+      <div class="brand">
+        <div class="emblem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#37e0cf" stroke-width="1.7" stroke-linecap="round">
+            <path d="M12 2.6 20 6v6.2c0 4.3-3.4 7.6-8 9.2-4.6-1.6-8-4.9-8-9.2V6l8-3.4Z"/>
+            <path d="M8.6 12.2 11 14.6l4.6-4.9"/>
+          </svg>
         </div>
-        <div class="hright">
-          <div class="clock mono" id="clock">04:12:00</div>
-          <div class="dtg mono">11DEC26 · KST</div>
+        <div class="bt">
+          <b>제1보병대대</b>
+          <span class="cond">BN C2 CONSOLE</span>
         </div>
+      </div>
+      <div class="hclock">
+        <b class="mono" id="clock">04:12:00</b>
+        <span class="mono">11DEC26 · KST</span>
       </div>
     </header>
-
     <div class="modebar">
       <div class="seg" id="seg">
-        <button class="segbtn dash" data-mode="dash"><span class="dotg"></span>관제 대시보드</button>
-        <button class="segbtn on" data-mode="runtime"><span class="dotg"></span>런타임 온톨로지</button>
+        <button class="segbtn dash" data-mode="dash">관제 대시보드</button>
+        <button class="segbtn on" data-mode="runtime">런타임 온톨로지</button>
       </div>
-      <div class="modehint" id="modeHint"></div>
-      <button class="comms" id="commsBtn" title="통신 상태 전환"><span class="led"></span><span class="cl">LINK</span><span class="cs">정상</span></button>
+      <button class="comms" id="commsBtn" aria-label="통신 상태 전환"><span class="led"></span><span class="cl">LINK</span></button>
     </div>
-
-    <div class="scenbar" id="scenbar" role="tablist" aria-label="전술 시나리오"></div>
   </div>
 
   <main>
     <div class="col">
+      <div class="scenbar" id="scenbar" role="tablist" aria-label="전술 시나리오"></div>
+
       <section class="card" id="cardMap">
         <div class="card-h">
           <h2><span class="dot live"></span>전장상황도 <span class="cond">COP</span></h2>
-          <span class="mono tiny">GRID 38S MC · 1:50K</span>
+          <span class="tiny mono">GRID 38S MC · 1:50K</span>
         </div>
-        <div class="mapwrap">
-          <svg id="map" viewBox="0 0 400 440" preserveAspectRatio="xMidYMid meet" xmlns:xlink="http://www.w3.org/1999/xlink" aria-label="대대 전장상황도">
+        <div class="mapwrap" id="mapwrap">
+          <svg id="map" viewBox="0 0 400 470" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="대대 전장상황도">
             <defs>
+              <linearGradient id="gGround" x1="0" y1="0" x2=".25" y2="1">
+                <stop offset="0" stop-color="#0e2129"/><stop offset=".5" stop-color="#081720"/><stop offset="1" stop-color="#040d13"/>
+              </linearGradient>
+              <radialGradient id="gHill" cx=".34" cy=".28" r=".82">
+                <stop offset="0" stop-color="#33595c" stop-opacity=".95"/>
+                <stop offset=".45" stop-color="#1d3a3e" stop-opacity=".8"/>
+                <stop offset=".78" stop-color="#102528" stop-opacity=".45"/>
+                <stop offset="1" stop-color="#0a1a1f" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="gEnemy" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ff5568" stop-opacity=".22"/>
+                <stop offset="1" stop-color="#ff5568" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="gFlash"><stop offset="0" stop-color="#fff8e6"/><stop offset=".35" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3c" stop-opacity="0"/></radialGradient>
               <pattern id="pgrid" width="20" height="20" patternUnits="userSpaceOnUse">
-                <path d="M20 0H0V20" fill="none" stroke="#2a5566" stroke-width=".5" opacity=".5"/>
+                <path d="M20 0H0V20" fill="none" stroke="#2a5566" stroke-width=".5" opacity=".45"/>
               </pattern>
               <pattern id="pgrid2" width="100" height="100" patternUnits="userSpaceOnUse">
-                <rect width="100" height="100" fill="none" stroke="#3a7d90" stroke-width=".6" opacity=".45"/>
+                <rect width="100" height="100" fill="none" stroke="#3a7d90" stroke-width=".7" opacity=".4"/>
               </pattern>
-              <pattern id="pthr" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="5" stroke="#ff4f61" stroke-width="1" opacity=".22"/>
+              <pattern id="pthr" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#ff5568" stroke-width="1.2" opacity=".2"/>
               </pattern>
-              <linearGradient id="genemy" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#ff4f61" stop-opacity=".17"/>
-                <stop offset="1" stop-color="#ff4f61" stop-opacity="0"/>
-              </linearGradient>
+              <pattern id="pforest" width="9" height="8" patternUnits="userSpaceOnUse">
+                <path d="M4.5,1 L7,6.2 L2,6.2 Z" fill="#1f6b4a" opacity=".55"/>
+              </pattern>
               <marker id="arw" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M0,0 L10,5 L0,10 z" fill="#ff4f61"/>
+                <path d="M0,0 L10,5 L0,10 z" fill="#ff5568"/>
               </marker>
-              <clipPath id="cl"><rect width="400" height="440"/></clipPath>
+              <clipPath id="cl"><rect width="400" height="470"/></clipPath>
             </defs>
+
             <g clip-path="url(#cl)">
-              <rect width="400" height="440" fill="#061019"/>
-              <rect width="400" height="440" fill="url(#pgrid)"/>
-              <rect width="400" height="440" fill="url(#pgrid2)"/>
-              <rect width="400" height="98" fill="url(#genemy)"/>
-              <rect width="400" height="98" fill="url(#pthr)" opacity=".55"/>
-              <text class="zone" x="12" y="17">ENEMY AREA</text>
-              <text class="zone fr" x="12" y="433">FRIENDLY REAR</text>
-              <g>
-                <path class="ctr" d="M298,16 C356,32 382,78 366,126 C350,172 300,182 264,156 C230,132 236,80 260,50 C270,34 284,22 298,16 Z"/>
-                <path class="ctr2" d="M316,40 C354,55 366,92 351,120 C336,148 304,152 285,133 C265,112 273,80 291,62 C299,54 307,44 316,40 Z"/>
-                <path class="ctr2" d="M330,60 C355,72 359,98 349,116 C339,134 317,136 304,124 C291,111 296,88 308,76 C314,69 322,63 330,60 Z"/>
-                <path class="ctr" d="M56,148 C108,138 150,170 145,206 C140,242 93,257 60,236 C28,215 24,168 56,148 Z"/>
-                <path class="ctr2" d="M76,168 C106,164 127,184 123,205 C119,226 94,233 75,221 C56,209 55,177 76,168 Z"/>
-                <path class="ctr" d="M244,318 C304,308 352,340 350,380 C348,418 285,432 244,412 C208,392 200,340 244,318 Z"/>
-                <path class="ctr2" d="M262,340 C300,334 330,356 328,380 C326,404 288,412 264,400 C242,389 238,355 262,340 Z"/>
+              <rect width="400" height="470" fill="url(#gGround)"/>
+              <rect width="400" height="470" fill="url(#pgrid)"/>
+              <rect width="400" height="470" fill="url(#pgrid2)"/>
+
+              <!-- 지형 기복·등고선 (스크립트가 생성) -->
+              <g id="terrain"></g>
+
+              <!-- 하천 -->
+              <path class="rivr" d="M-10,258 C48,238 96,270 150,254 C192,242 206,232 252,232 C302,232 352,226 410,244"/>
+              <path class="rivr2" d="M-10,258 C48,238 96,270 150,254 C192,242 206,232 252,232 C302,232 352,226 410,244"/>
+              <path class="rivr3" d="M-10,258 C48,238 96,270 150,254 C192,242 206,232 252,232 C302,232 352,226 410,244"/>
+              <path class="rivr2" d="M152,256 C146,288 138,308 118,326" style="stroke-width:4;opacity:.6"/>
+              <text class="rl" x="286" y="246" transform="rotate(-4 286 246)">HOYANG-CHON</text>
+
+              <!-- 숲 -->
+              <g opacity=".9">
+                <path d="M92,196 C118,184 152,190 168,206 C180,220 158,232 132,229 C106,226 78,210 92,196 Z" fill="#0b2a1e" opacity=".7"/>
+                <path d="M92,196 C118,184 152,190 168,206 C180,220 158,232 132,229 C106,226 78,210 92,196 Z" fill="url(#pforest)"/>
+                <path d="M228,300 C258,290 292,296 306,310 C318,324 294,334 264,331 C236,328 210,312 228,300 Z" fill="#0b2a1e" opacity=".7"/>
+                <path d="M228,300 C258,290 292,296 306,310 C318,324 294,334 264,331 C236,328 210,312 228,300 Z" fill="url(#pforest)"/>
+                <path d="M322,182 C344,176 364,182 370,192 C376,203 358,209 340,206 C322,203 308,190 322,182 Z" fill="#0b2a1e" opacity=".62"/>
+                <path d="M322,182 C344,176 364,182 370,192 C376,203 358,209 340,206 C322,203 308,190 322,182 Z" fill="url(#pforest)"/>
+                <path d="M28,286 C48,280 66,286 70,296 C74,306 56,312 40,309 C24,306 16,292 28,286 Z" fill="#0b2a1e" opacity=".6"/>
+                <path d="M28,286 C48,280 66,286 70,296 C74,306 56,312 40,309 C24,306 16,292 28,286 Z" fill="url(#pforest)"/>
               </g>
-              <path class="river" d="M-10,252 C60,232 100,264 150,246 C190,230 212,208 250,224 C300,246 350,224 410,242"/>
-              <path class="river2" d="M-10,252 C60,232 100,264 150,246 C190,230 212,208 250,224 C300,246 350,224 410,242"/>
-              <text class="rl" x="286" y="252" transform="rotate(6 286 252)">HOYANG-CHON</text>
+
+              <!-- 적/아군 구역 -->
+              <rect width="400" height="104" fill="url(#gEnemy)"/>
+              <rect width="400" height="104" fill="url(#pthr)" opacity=".6"/>
+              <text class="zone" x="12" y="20">ENEMY AREA</text>
+              <text class="zone fr" x="12" y="462">FRIENDLY REAR</text>
+
+              <!-- 고지 표기 -->
+              <text class="ht" x="44" y="110">△352</text>
+              <text class="ht" x="290" y="50">△480</text>
+              <text class="ht" x="206" y="140">△265</text>
+              <text class="ht" x="352" y="296">△318</text>
+              <text class="ht" x="62" y="352">△241</text>
+              <text class="ht" x="240" y="396">△186</text>
+
               <g id="routes"></g>
               <g id="paths"></g>
+              <g id="marks"></g>
               <g id="nodes"></g>
+              <g id="fx"></g>
+
               <g>
-                <g transform="translate(374,28)">
-                  <circle r="10" fill="rgba(6,20,28,.7)" stroke="#2f6b7b" stroke-width=".8"/>
-                  <path d="M0,-7 L3,1 L0,-1.5 L-3,1 Z" fill="#37e0cf"/>
-                  <text class="hudt" y="18" text-anchor="middle">N</text>
+                <g transform="translate(374,32)">
+                  <circle r="13" fill="rgba(6,20,28,.7)" stroke="#2f6b7b" stroke-width="1"/>
+                  <path d="M0,-8 L3.4,1.2 L0,-1.8 L-3.4,1.2 Z" fill="#37e0cf"/>
+                  <text class="ht" y="24" text-anchor="middle">N</text>
                 </g>
-                <g transform="translate(298,424)">
-                  <path class="hudl" d="M0,0 h58 M0,-3 v6 M58,-3 v6"/>
-                  <text class="hudt" y="-6" text-anchor="middle">500 m</text>
+                <g transform="translate(292,436)">
+                  <path d="M0,0 h62 M0,-4 v8 M62,-4 v8" stroke="#7fa5b0" stroke-width="1" opacity=".85" fill="none"/>
+                  <text class="ht" y="-8" text-anchor="middle">500 m</text>
                 </g>
               </g>
             </g>
           </svg>
           <div class="mapbadge" id="modeBadge">EDGE AI · 자체 추론</div>
+          <div class="ticker" id="ticker"></div>
         </div>
         <div class="legend">
           <span><i class="f"></i>아군</span>
           <span><i class="t"></i>위협</span>
           <span><i class="z"></i>위협 반경</span>
-          <span><i class="m"></i>주보급로 MSR</span>
-          <span class="mono" id="gridNote" style="margin-left:auto">N 37°56' E 126°52'</span>
+          <span><i class="m"></i>주보급로</span>
+          <span class="grid mono" id="gridNote">N 37°56' E 126°52'</span>
         </div>
-        <p class="pmsg" id="brief"></p>
+        <p class="briefp" id="brief"></p>
+      </section>
+
+      <section class="card" id="feedCard">
+        <div class="card-h">
+          <h2><span class="dot live" style="background:var(--red);box-shadow:0 0 9px var(--red)"></span>실시간 교전 피드 <span class="cond">ENGAGEMENT</span></h2>
+          <span class="tiny mono" id="feedCount">0</span>
+        </div>
+        <div class="feed" id="feed"><div class="fempty">아직 교전이 없습니다 — 방책을 고르고 [지휘관 승인 · MCP 실행]을 누르면 사격·명중 순간이 이곳에 실시간으로 올라옵니다.</div></div>
       </section>
 
       <section class="card" id="pipeCard">
         <div class="card-h">
           <h2>지휘결심 파이프라인 <span class="cond">KILL CHAIN</span></h2>
-          <span class="mono tiny" id="pipeState">대기</span>
+          <span class="tiny mono" id="pipeState">대기</span>
         </div>
         <div class="pipe" id="pipe"></div>
         <p class="pmsg" id="pipeMsg"></p>
       </section>
+    </div>
 
+    <div class="col">
       <section class="card" id="cardStat">
         <div class="card-h">
           <h2>선택 개체 상태 <span class="cond">ENTITY</span></h2>
-          <span class="mono tiny">탭하여 확인</span>
+          <span class="tiny">지도에서 탭</span>
         </div>
         <div class="nstat-h">
           <span class="tag" id="ntag">BN</span>
           <b id="nname">대대 지휘소</b>
-          <span class="coord mono" id="ncoord"></span>
+          <span class="coord" id="ncoord"></span>
         </div>
         <div class="bars" id="nbars"></div>
         <div class="nsrc" id="nsrc"></div>
@@ -554,18 +578,16 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;padding:11px 11px
 
       <section class="card" id="cardInj">
         <div class="card-h">
-          <h2><span class="dot" style="background:var(--red);box-shadow:0 0 8px var(--red)"></span>상황 주입 <span class="cond">INJECT</span></h2>
+          <h2><span class="dot" style="background:var(--red);box-shadow:0 0 9px var(--red)"></span>상황 주입 <span class="cond">INJECT</span></h2>
           <button class="resetbtn" id="resetBtn">초기화</button>
         </div>
         <div class="injrow">
-          <button class="inj" id="injReinforce"><b>＋ 적 증원 발생</b><span>위협 개체 추가 · 판단 재계산</span></button>
+          <button class="inj" id="injReinforce"><b>＋ 적 증원</b><span>위협 개체 추가 · 판단 재계산</span></button>
           <button class="inj" id="injJam"><b>＋ 통신 두절</b><span>엣지 추론 전환 · 위험도 상승</span></button>
         </div>
         <p class="pmsg" id="injMsg">주입하면 온톨로지가 즉시 다시 계산됩니다.</p>
       </section>
-    </div>
 
-    <div class="col" id="side">
       <div class="tabbar" id="tabbar">
         <button class="tabbtn on" data-tab="coa">지휘결심</button>
         <button class="tabbtn" data-tab="onto">온톨로지 근거</button>
@@ -574,7 +596,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;padding:11px 11px
       <section class="card panel" id="coaPanel">
         <div class="card-h">
           <h2>AI 에이전트 방책 <span class="cond">COA ×3</span></h2>
-          <span class="mono tiny" id="coaCond">조건 · 링크 정상</span>
+          <span class="tiny mono" id="coaCond">조건 · 링크 정상</span>
         </div>
         <div class="modebox" id="modeBox"></div>
         <div class="coas" id="coas"></div>
@@ -584,10 +606,10 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;padding:11px 11px
           <p class="gonote" id="goNote"></p>
         </div>
         <div class="result" id="result"></div>
-        <div class="bda" id="bda"></div>
+        <div id="bda"></div>
         <div class="hist" id="hist"></div>
         <div class="logcard">
-          <div class="logh"><span class="mono">MCP COMMAND BUS</span><span class="mono tiny" id="logcount">0</span></div>
+          <div class="logh"><span class="mono">MCP COMMAND BUS</span><span class="mono" id="logcount">0</span></div>
           <div class="log" id="log"><div class="empty">대기 중 — 방책을 선택하고 [지휘관 승인 · MCP 실행]을 누르십시오.</div></div>
         </div>
       </section>
@@ -595,7 +617,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;padding:11px 11px
       <section class="card panel off" id="ontoPanel">
         <div class="card-h">
           <h2>런타임 운영 온톨로지 <span class="cond">ONTO</span></h2>
-          <span class="mono tiny" id="ontoCount"></span>
+          <span class="tiny mono" id="ontoCount"></span>
         </div>
         <div class="rels" id="rels"></div>
         <p class="ontofoot" id="ontofoot"></p>
@@ -615,8 +637,10 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;padding:11px 11px
 (function(){
 'use strict';
 var $=function(s){return document.querySelector(s);};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
 var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
-var MSR='M 204,452 L 209,360 Q 214,296 206,252 L 202,224 Q 196,186 186,148 L 178,58';
+var NS='http://www.w3.org/2000/svg';
+var MSR='M 204,452 L 209,360 Q 214,296 206,252 L 202,232 Q 196,186 186,148 L 178,58';
 
 /* =========================================================
    시나리오 데이터
@@ -654,6 +678,10 @@ drone:{
     {id:'c1',nm:'신속 차단',en:'QUICK INTERCEPT',desc:'레이더 표적을 2중대 화기통제소로 즉시 핸드오프, 킬드론을 접근축에 투입해 MSR 진입 전 격추.',succ:78,time:12,risk:45,
      assets:['킬드론 1기','2중대 기관총조','대드론 레이더'],
      moves:[{node:'co2',pts:[[316,262],[276,214],[214,152],[184,116]],dur:2300},{node:'uav',pts:[[84,118],[118,152],[156,112]],dur:2000}],
+     fx:[
+       {f:'co2',t:'td1',w:'gun',tg:'표적 T-01',res:'명중 · 무력화율 82%'},
+       {f:'radar',t:'td1',w:'laser',tg:'표적 T-01 잔존',res:'완전 격추 · BDA 전송'}
+     ],
      steps:[
        {p:'mcp://ads-radar/track-handoff',m:'표적 TD-01 추적권한 → 2중대 화기통제소 이관'},
        {p:'mcp://c2-unit/reroute',m:'2중대 3소대 북측 300m 전개 명령 하달'},
@@ -662,9 +690,11 @@ drone:{
        {p:'mcp://onto/assess',m:'전장 개체·관계 재평가 · 위협 지수 갱신'}
      ],
      result:{text:'자폭드론 2기 중 1기 격추, 1기 회항. MSR 피해·아군 손실 없음.',down:['td1'],deltas:{radar:{1:-4}}}},
+
     {id:'c2',nm:'우회·분산 기동',en:'DISPERSED MANEUVER',desc:'1·3중대를 분산 배치하고 MSR 야간 통행을 차단, 접근축을 이탈시켜 피격 확률을 낮춘다.',succ:64,time:18,risk:28,
      assets:['1·3중대 분산','MSR 통제조','대드론 레이더'],
      moves:[{node:'co1',pts:[[105,318],[120,270],[156,236]],dur:2200},{node:'co3',pts:[[148,166],[122,190],[112,224]],dur:1800}],
+     fx:[{f:'co1',t:'td1',w:'gun',tg:'접근축 T-01',res:'회피 유도 · 편대 이탈 확인'}],
      steps:[
        {p:'mcp://c2-unit/reroute',m:'1·3중대 분산 배치 (200m 간격) 하달'},
        {p:'mcp://msr/route-close',m:'MSR ALPHA 야간 통행 차단 · 우회로 안내'},
@@ -672,15 +702,20 @@ drone:{
        {p:'mcp://onto/assess',m:'접근축 분산 · 위협 확률 재산정'}
      ],
      result:{text:'드론 편대 접근축 이탈. 우회로 개설로 보급 지연 18분 발생.',down:[],deltas:{co1:{1:-9},co3:{1:-12}}}},
+
     {id:'c3',nm:'정찰 보강 후 정밀 대응',en:'RECON-FIRST PRECISION',desc:'RQ-101 2기를 재투입해 영상으로 확인한 뒤 EO/IR 교차검증 후 킬드론 2기 동시 출격.',succ:86,time:24,risk:38,
      assets:['RQ-101 2기','킬드론 2기','대드론 레이더'],
      moves:[{node:'uav',pts:[[84,118],[140,92],[200,72],[232,104]],dur:2600},{node:'co2',pts:[[316,262],[290,220],[240,180]],dur:2400}],
+     fx:[
+       {f:'uav',t:'td1',w:'missile',tg:'표적 T-01',res:'명중 · 격추'},
+       {f:'radar',t:'td1',w:'laser',tg:'표적 T-02',res:'명중 · 격추 · BDA 전송'}
+     ],
      steps:[
        {p:'mcp://uav-recon/dispatch',m:'RQ-101 2기 정찰축 재설정 · 북측 8km'},
        {p:'mcp://uav-recon/track',m:'드론 편대 60초 추적 · 영상 확보'},
        {p:'mcp://ads-radar/verify',m:'EO/IR 교차 확인 · 오인식 0건'},
        {p:'mcp://uas-kill/dispatch',m:'킬드론 2기 동시 출격'},
-       {p:'mcp://onto/assess',m:'위협 91% → 8% · MSR 위험 해소'}
+       {p:'mcp://onto/assess',m:'위협 지수 재산정 · MSR 위험 해소'}
      ],
      result:{text:'드론 2기 전량 격추. 소요 24분, 아군 피해 없음. 정밀 교전 성공.',down:['td1'],deltas:{uav:{0:-22}}}}
   ]
@@ -717,17 +752,23 @@ supply:{
   coas:[
     {id:'c1',nm:'화력 우선 제압',en:'FIRE-FIRST SUPPRESS',desc:'표적 좌표를 검증한 뒤 지원포대 3발 급속사격으로 매복 진지를 제압하고 교량을 즉시 개통.',succ:74,time:10,risk:52,
      assets:['155mm 2문','표적검증조','MSR 통제조'],
-     strikes:[[214,238]],
+     fx:[
+       {f:'arty',t:[214,238],w:'arty',tg:'매복 진지 M-01',res:'명중 · 진지 제압'},
+       {f:'arty',t:[190,138],w:'arty',tg:'관측조 M-02',res:'명중 · 관측조 이탈'},
+       {f:'arty',t:[214,238],w:'arty',tg:'M-01 확인사격',res:'명중 · 진지 완전 제압'}
+     ],
      steps:[
        {p:'mcp://fires/target-verify',m:'매복 진지 좌표 검증 · 오차 12m'},
        {p:'mcp://fires/mission',m:'155mm 2문 · 3발 급속 사격 실시'},
        {p:'mcp://c2-unit/route-open',m:'MSR 교량 일시 통제 후 개통'},
-       {p:'mcp://onto/assess',m:'위협 84% → 31% · 통행 재개'}
+       {p:'mcp://onto/assess',m:'위협 지수 재산정 · MSR 통행 재개'}
      ],
      result:{text:'매복 진지 제압. 수송대 12대 통과 완료. 아군 피해 없음.',down:['amb'],deltas:{arty:{1:-12}}}},
+
     {id:'c2',nm:'우회로 전환',en:'ALTERNATE ROUTE',desc:'교량 구간을 30분 통제하고 동측 우회로로 수송대를 전환. 교전 없이 보급을 유지한다.',succ:81,time:26,risk:22,
      assets:['우회로 EAST','RQ-101 선도','수송통제소'],
      moves:[{node:'convoy',pts:[[206,436],[242,372],[300,330],[336,262]],dur:3000}],
+     fx:[{f:'uav',t:[214,238],w:'smoke',tg:'교량 구간',res:'연막 전개 완료 · 시야 차단'}],
      steps:[
        {p:'mcp://msr/route-close',m:'교량 구간 30분 통제 · 민간 통행 차단'},
        {p:'mcp://c2-unit/reroute',m:'수송대 우회로(EAST) 전환 명령'},
@@ -735,10 +776,14 @@ supply:{
        {p:'mcp://onto/assess',m:'우회로 위협 18% · 지연 26분'}
      ],
      result:{text:'수송대 12대 우회 통과. 보급 지연 26분, 교전 없음.',down:[],deltas:{convoy:{3:-6}}}},
+
     {id:'c3',nm:'정찰·분산 호송',en:'RECON ESCORT',desc:'RQ-101 2기로 호송로를 정찰하고 수송대를 2개 제대로 분할, 매복 징후 구역에 1발 제압사격.',succ:69,time:20,risk:33,
      assets:['RQ-101 2기','분산 호송','제압사격 1발'],
      moves:[{node:'co2',pts:[[350,268],[300,306],[250,352]],dur:2400},{node:'uav',pts:[[58,110],[120,140],[170,180]],dur:2400}],
-     strikes:[[214,238]],
+     fx:[
+       {f:'uav',t:'amb',w:'laser',tg:'매복조 M-01',res:'표적 지시 확보'},
+       {f:'arty',t:[214,238],w:'arty',tg:'매복 징후 구역',res:'명중 · 1발 제압'}
+     ],
      steps:[
        {p:'mcp://uav-recon/escort',m:'RQ-101 2기 호송 정찰 배치'},
        {p:'mcp://c2-unit/split-convoy',m:'수송대 2개 제대로 분할 (5분 간격)'},
@@ -780,6 +825,10 @@ jam:{
     {id:'c1',nm:'엣지 추론 단독 운영',en:'EDGE AUTONOMY',desc:'링크 복구를 기다리지 않고 엣지 노드가 자체 온톨로지로 방책을 생성·집행. 복구 후 이력을 일괄 동기화.',succ:83,time:8,risk:30,
      assets:['엣지 노드 2기','로컬 온톨로지','자율 보고'],
      moves:[{node:'co3',pts:[[150,172],[168,206],[178,238]],dur:2200}],
+     fx:[
+       {f:'radar',t:'jim',w:'laser',tg:'재밍 자산 E-01',res:'명중 · 부분 무력화'},
+       {f:'co3',t:'jim',w:'gun',tg:'재밍 자산 E-01',res:'명중 · 재밍 중단'}
+     ],
      steps:[
        {p:'mcp://edge-onto/infer',m:'엣지 노드 자체 추론 개시 (링크 없음)'},
        {p:'mcp://edge-agent/plan',m:'COA 3안 생성 · 로컬 모델 4.2초'},
@@ -788,9 +837,10 @@ jam:{
        {p:'mcp://onto/assess',m:'엣지 판단 신뢰도 74% · 임무 지속 가능'}
      ],
      result:{text:'링크 없이 8분 내 대응 완료. 위성 복구 후 판단 이력 자동 동기화.',down:[],deltas:{co1:{2:-14}}}},
+
     {id:'c2',nm:'중계국 재구성',en:'RELAY RECONSTITUTION',desc:'가용 주파수를 탐색해 중계소 2개소를 수동 재구성, 지휘망을 부분 복구한다.',succ:71,time:22,risk:40,
      assets:['중계소 2개소','주파수 관리반','유선 대체'],
-     strikes:[[362,186]],
+     fx:[{f:'co1',t:'jim',w:'gun',tg:'재밍 자산 E-01',res:'엄호사격 · 재구성 완료'}],
      steps:[
        {p:'mcp://relay/scan',m:'가용 중계 주파수 3개 탐지'},
        {p:'mcp://relay/rebuild',m:'중계소 2개소 수동 재구성'},
@@ -798,9 +848,14 @@ jam:{
        {p:'mcp://onto/assess',m:'통신 가용도 41% → 78%'}
      ],
      result:{text:'22분 후 부분 복구. 재밍 지속 시 재단절 위험 40%.',down:[],deltas:{relay:{1:0},co3:{2:'저하'}}}},
+
     {id:'c3',nm:'축소 운영·생존 우선',en:'DEGRADED OPS',desc:'전방 1km를 후퇴해 통신 복구 여력을 확보하고 전투력을 보존한다. 지역 통제는 일시 상실.',succ:62,time:15,risk:55,
      assets:['1중대 후퇴','최소 생존계획','엣지 추론'],
      moves:[{node:'co1',pts:[[110,322],[86,356],[66,392]],dur:2400}],
+     fx:[
+       {f:'co1',t:'jim',w:'gun',tg:'재밍 자산 E-01',res:'철수 엄호 · 접촉 차단'},
+       {f:'uav',t:[110,322],w:'smoke',tg:'1중대 철수로',res:'연막 전개 · 시야 차단'}
+     ],
      steps:[
        {p:'mcp://c2-bn/degrade-ops',m:'축소 운영 모드 선언'},
        {p:'mcp://c2-unit/pullback',m:'1중대 후방 1km 철수'},
@@ -817,7 +872,7 @@ jam:{
    ========================================================= */
 var S={scen:'drone',mode:'runtime',comms:'link',mods:{reinforce:0,jam:0},extra:[],sel:'bn',
        chosen:null,running:false,done:false,down:[],deltas:{},clock:0,manual:0,metrics:null,t0:0,
-       cycle:1,bda:null,bdaApplied:false,carry:{succ:0,risk:0},baseNow:null};
+       cycle:1,bda:null,bdaApplied:false,carry:{succ:0,risk:0},baseNow:null,feed:[],live:{}};
 
 var AMMO_LOG={
   'drone.c1':'킬드론 1발 · 5.56mm 180발',
@@ -829,6 +884,15 @@ var AMMO_LOG={
   'jam.c1':'엣지 노드 전력 6% · 대역폭 0',
   'jam.c2':'중계 장비 2세트 · 연료 40L',
   'jam.c3':'차량 4대 · 연료 80L'
+};
+
+/* 사격 제원: 비행시간(ms) · 탄도 높이 · 폭발 크기 · 화면 흔들림 */
+var W={
+  gun:{travel:330,arc:8,size:.55,shake:1,verb:'사격',name:'기관총'},
+  arty:{travel:1080,arc:88,size:1.4,shake:2,verb:'사격',name:'155mm 포'},
+  laser:{travel:0,arc:0,size:.75,shake:1,verb:'조사',name:'레이저'},
+  missile:{travel:760,arc:44,size:1.05,shake:2,verb:'사격',name:'유도탄'},
+  smoke:{travel:520,arc:26,size:0,shake:0,verb:'전개',name:'연막'}
 };
 
 function sc(){return SCEN[S.scen];}
@@ -881,12 +945,78 @@ function calc(c){
   return {succ:clamp(Math.round(succ),15,96),time:Math.round(time),risk:clamp(Math.round(risk),5,95),frozen:false};
 }
 
-/* ---------- clock ---------- */
+/* ---------- 시계 ---------- */
 function resetClock(){var p=(sc().t||'04:12').split(':');S.clock=(+p[0])*3600+(+p[1])*60;}
-function fmtT(sec){var h=Math.floor(sec/3600)%24,m=Math.floor(sec/60)%60,s=sec%60;
+function fmtT(sec){var h=Math.floor(sec/3600)%24,m=Math.floor(sec/60)%60,s=Math.floor(sec%60);
   var p=function(v){return (v<10?'0':'')+v;};return p(h)+':'+p(m)+':'+p(s);}
 function renderClock(){$('#clock').textContent=fmtT(S.clock);}
-function tick(n){S.clock+=n;renderClock();return fmtT(S.clock);}
+function tick(n){S.clock=(S.clock+n)%86400;renderClock();return fmtT(S.clock);}
+function nowMs(){return (window.performance&&performance.now)?performance.now():Date.now();}
+
+/* ---------- 타이머 (취소 가능) ---------- */
+var GEN=0;
+function later(fn,ms){
+  var g=GEN;
+  setTimeout(function(){if(g===GEN)fn();},ms||0);
+}
+function raf(fn){
+  if(typeof requestAnimationFrame==='function')requestAnimationFrame(fn);
+  else setTimeout(fn,16);
+}
+function tween(dur,fn,after){
+  var t0=nowMs();
+  function frame(){
+    var k=Math.min(1,(nowMs()-t0)/(dur||1));
+    try{fn(k);}catch(e){}
+    if(k<1)raf(frame);else if(after)after();
+  }
+  raf(frame);
+}
+
+/* =========================================================
+   지형 생성
+   ========================================================= */
+var PEAKS=[
+  {x:52,y:122,rx:92,ry:66,rot:-14,n:9,lv:'352'},
+  {x:298,y:58,rx:110,ry:60,rot:8,n:10,lv:'480'},
+  {x:214,y:148,rx:58,ry:36,rot:-4,n:7,lv:'265'},
+  {x:360,y:306,rx:72,ry:66,rot:-10,n:8,lv:'318'},
+  {x:70,y:362,rx:78,ry:50,rot:8,n:8,lv:'241'},
+  {x:248,y:404,rx:58,ry:30,rot:0,n:6,lv:'186'}
+];
+function ringPath(p,k,pts){
+  var s='',r=p.rot*Math.PI/180,cr=Math.cos(r),sr=Math.sin(r);
+  for(var i=0;i<=pts;i++){
+    var a=i/pts*Math.PI*2;
+    var j=1+0.10*Math.sin(a*3+p.x*0.05)+0.06*Math.sin(a*5+p.y*0.07)+0.035*Math.sin(a*8);
+    var x=Math.cos(a)*p.rx*k*j,y=Math.sin(a)*p.ry*k*j;
+    var X=p.x+x*cr-y*sr,Y=p.y+x*sr+y*cr;
+    s+=(i?'L':'M')+X.toFixed(1)+','+Y.toFixed(1);
+  }
+  return s+'Z';
+}
+function buildTerrain(){
+  var el=$('#terrain');
+  if(!el)return;
+  var h='';
+  PEAKS.forEach(function(p){
+    h+='<path d="'+ringPath(p,1.14,44)+'" fill="#000" opacity=".32" transform="translate(6,8)"/>';
+  });
+  PEAKS.forEach(function(p){
+    h+='<path d="'+ringPath(p,1.0,44)+'" fill="url(#gHill)"/>';
+  });
+  PEAKS.forEach(function(p){
+    var k=0.98,idx=0;
+    while(k>0.10){
+      h+='<path class="ctr'+(idx%3===0?' idx':'')+'" d="'+ringPath(p,k,40)+'"/>';
+      k-=0.105;idx++;
+    }
+  });
+  PEAKS.forEach(function(p){
+    h+='<path class="ridge" d="'+ringPath(p,0.7,40)+'" transform="translate(-2.5,-3)"/>';
+  });
+  el.innerHTML=h;
+}
 
 /* =========================================================
    렌더
@@ -896,43 +1026,40 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 function renderChips(){
   $('#scenbar').innerHTML=Object.keys(SCEN).map(function(k,i){
     var x=SCEN[k];
-    return '<button class="chip'+(k===S.scen?' on':'')+'" data-scen="'+k+'"><i>0'+(i+1)+'</i>'+x.nm+'</button>';
+    return '<button class="chip'+(k===S.scen?' on':'')+'" data-scen="'+k+'"><i>0'+(i+1)+'</i>'+esc(x.nm)+'</button>';
   }).join('');
 }
 function renderMode(){
-  var btns=document.querySelectorAll('.segbtn');
-  for(var i=0;i<btns.length;i++){
-    var b=btns[i];
-    b.className='segbtn'+(b.getAttribute('data-mode')==='dash'?' dash':'')+(b.getAttribute('data-mode')===S.mode?' on':'');
-  }
-  $('#modeHint').innerHTML=S.mode==='runtime'
-    ? '상황 → <b>추론</b> → COA → <b>결심</b> → MCP 실행 → <b>재계산</b> · 폐루프'
-    : '데이터 관제 전용 · 방책은 참고 표시, 실행은 수동';
+  $$('.segbtn').forEach(function(b){
+    var m=b.getAttribute('data-mode');
+    b.className='segbtn'+(m==='dash'?' dash':'')+(m===S.mode?' on':'');
+  });
   renderBadge();
 }
 function renderBadge(){
   var b=$('#modeBadge');
+  if(!b)return;
   if(S.comms==='edge'){b.textContent='EDGE AI · 자체 추론';b.classList.add('show');}
   else if(S.scen==='jam'){b.textContent='LINK 불안정 · 판단 지연';b.classList.add('show');}
   else{b.classList.remove('show');}
   var c=$('#commsBtn');
   if(c){
     c.className='comms'+(S.comms==='edge'?' edge':'');
-    c.innerHTML='<span class="led"></span><span class="cl">'+(S.comms==='edge'?'EDGE':'LINK')+'</span>'+
-                '<span class="cs">'+(S.comms==='edge'?'자체추론':'정상')+'</span>';
+    c.innerHTML='<span class="led"></span><span class="cl">'+(S.comms==='edge'?'EDGE':'LINK')+'</span>';
   }
 }
 function renderBrief(){
-  $('#brief').innerHTML='<span class="cond" style="color:var(--cyan);font-size:9px;margin-right:6px">'+esc(sc().code)+'</span>'+esc(sc().brief);
+  $('#brief').innerHTML='<b class="op">'+esc(sc().code)+'</b>'+esc(sc().brief);
   $('#gridNote').textContent='N 37°56\' E 126°52\'';
 }
 
-/* ---------- map ---------- */
+/* ---------- 지도 ---------- */
 function renderRoutes(){
   var r='<path class="msr" d="'+MSR+'"/>'+
-        '<text class="rl" x="216" y="316" transform="rotate(-88 216 316)" text-anchor="middle">MSR AXIS BLUE</text>'+
-        '<g class="br" transform="translate(202,224)"><rect x="-7" y="-3" width="14" height="6" rx="1"/><path class="hudl" d="M-7,-3 v6 M7,-3 v6"/></g>'+
-        '<text class="hudt" x="210" y="221" fill="#c9902f">BRIDGE</text>';
+        '<text class="rl" x="216" y="320" transform="rotate(-88 216 320)" text-anchor="middle">MSR AXIS BLUE</text>'+
+        '<path class="road2" d="M 60,300 L 140,268 L 214,238 L 300,206 L 358,168"/>'+
+        '<g class="br" transform="translate(204,232)"><rect x="-11" y="-4.5" width="22" height="9" rx="1.5"/><path d="M-11,-4.5 v9 M11,-4.5 v9" stroke="#e0a52f" stroke-width="1" fill="none"/></g>'+
+        '<text class="ht" x="218" y="228" fill="#d8a340">BRIDGE</text>';
   if(S.scen==='supply'){
     r+='<path class="alt" d="M 209,340 L 280,318 Q 330,304 338,238 L 340,150"/>'+
        '<text class="rl g" x="352" y="300" transform="rotate(-88 352 300)" text-anchor="middle">EAST BYPASS</text>';
@@ -944,76 +1071,74 @@ function symMarkup(n){
   if(t==='threat'){
     return '<circle class="rng" r="'+(n.rng||40)+'"/>'+
       '<line class="vec" x1="0" y1="0" x2="'+(n.vec?n.vec[0]:0)+'" y2="'+(n.vec?n.vec[1]:0)+'"/>'+
-      '<path class="diamond" d="M0,-10 L10,0 L0,10 L-10,0 Z"/>'+
-      '<path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#ff4f61" stroke-width="1.6"/>';
+      '<path class="diamond" d="M0,-15 L15,0 L0,15 L-15,0 Z"/>'+
+      '<path d="M-6,-6 L6,6 M6,-6 L-6,6" stroke="#ff5568" stroke-width="2.4"/>';
   }
   if(t==='jam'){
-    return '<circle class="rng" r="'+(n.rng||60)+'" style="stroke:#ff8a4f;fill:rgba(255,138,79,.08)"/>'+
-      '<path class="hexb" d="M0,-11 L9.5,-5.5 L9.5,5.5 L0,11 L-9.5,5.5 L-9.5,-5.5 Z"/>'+
-      '<path d="M-4,-2 a4,4 0 0 1 8,0 M-6.5,-4 a7,7 0 0 1 13,0" stroke="#ffb648" stroke-width="1.2" fill="none"/>';
+    return '<circle class="rng" r="'+(n.rng||60)+'" style="stroke:#ff8a4f;fill:rgba(255,138,79,.09)"/>'+
+      '<path class="hexb" d="M0,-16 L14,-8 L14,8 L0,16 L-14,8 L-14,-8 Z"/>'+
+      '<path d="M-6,-3 a6,6 0 0 1 12,0 M-9.5,-6.5 a11,11 0 0 1 19,0" stroke="#ffb648" stroke-width="1.8" fill="none"/>';
   }
   if(t==='radar'){
-    return '<circle class="symbox" r="9"/><path class="sweep" d="M0,0 L9,-4 A9,9 0 0 1 9,4 Z"/>'+
-      '<circle r="2" fill="#37e0cf"/>';
+    return '<circle class="symbox" r="13.5"/><path class="sweep" d="M0,0 L13.5,-5.4 A13.5,13.5 0 0 1 13.5,5.4 Z"/>'+
+      '<circle r="3" fill="#37e0cf"/>';
   }
   if(t==='uav'){
-    return '<path class="symbox" d="M0,-10 L9,6 L0,2.5 L-9,6 Z" style="fill:rgba(9,26,36,.92);stroke:#37e0cf;stroke-width:1.5"/>';
+    return '<path class="symbox" d="M0,-15 L14,9 L0,4 L-14,9 Z" style="fill:rgba(9,26,36,.95);stroke:#37e0cf;stroke-width:2.2"/>';
   }
   if(t==='arty'){
-    return '<rect class="symbox" x="-9" y="-7" width="18" height="14" rx="2"/>'+
-      '<path d="M2,-2 L12,-8" stroke="#37e0cf" stroke-width="1.4"/>'+
-      '<text class="symt" y="3" x="-1">FA</text>';
+    return '<rect class="symbox" x="-13" y="-10" width="26" height="20" rx="2.5"/>'+
+      '<path d="M3,-2 L18,-11" stroke="#37e0cf" stroke-width="2.2"/>'+
+      '<text class="symt" y="4.2" x="-1">FA</text>';
   }
   if(t==='convoy'){
-    return '<rect class="symbox" x="-11" y="-6" width="22" height="12" rx="2"/>'+
-      '<text class="symt" y="2.6">CV</text>';
+    return '<rect class="symbox" x="-16" y="-9" width="32" height="18" rx="2.5"/>'+
+      '<text class="symt" y="3.8">CV</text>';
   }
   if(t==='relay'){
-    return '<rect class="symbox" x="-8" y="-9" width="16" height="18" rx="2"/>'+
-      '<path d="M0,-9 v-6" stroke="#37e0cf" stroke-width="1.2"/><circle cy="-16" r="1.8" fill="#37e0cf"/>'+
-      '<text class="symt" y="3">RL</text>';
+    return '<rect class="symbox" x="-11" y="-12" width="22" height="24" rx="2.5"/>'+
+      '<path d="M0,-12 v-8" stroke="#37e0cf" stroke-width="1.8"/><circle cy="-23" r="2.6" fill="#37e0cf"/>'+
+      '<text class="symt" y="4.2">RL</text>';
   }
   if(t==='co'){
-    return '<rect class="symbox" x="-9" y="-7" width="18" height="14" rx="1.5"/>'+
-      '<text class="symt" y="3">'+esc(n.sym)+'</text>';
+    return '<rect class="symbox" x="-13" y="-10" width="26" height="20" rx="2"/>'+
+      '<text class="symt" y="4">'+esc(n.sym)+'</text>';
   }
-  return '<rect class="symbox" x="-9" y="-9" width="18" height="18" rx="2"/>'+
-         '<text class="symt" y="3">'+esc(n.sym||'BN')+'</text>';
+  return '<rect class="symbox" x="-13" y="-12" width="26" height="24" rx="2.5"/>'+
+         '<text class="symt" y="4.2">'+esc(n.sym||'BN')+'</text>';
 }
 function renderNodes(){
   var h='';
   allNodes().forEach(function(n){
     var thr=(n.ty==='threat'||n.ty==='jam');
+    var lp=S.live[n.id]||[n.x,n.y];
     var cls='node '+(thr?(n.ty==='jam'?'threat jam':'threat'):'friendly');
     if(S.sel===n.id)cls+=' sel';
     if(S.down.indexOf(n.id)>=0)cls+=' down';
-    var labY=(n.y<60||n.y>410)?-20:24;
-    h+='<g class="'+cls+'" data-id="'+n.id+'" transform="translate('+n.x+','+n.y+')">'+
-       '<circle class="hit" r="26"/>'+
-       (thr?'':'<circle class="halo" r="15"/>')+
+    var labY=(n.y<54)?29:(n.y>424?-24:29);
+    h+='<g class="'+cls+'" data-id="'+n.id+'" transform="translate('+lp[0]+','+lp[1]+')">'+
+       '<circle class="hit" r="34"/>'+
+       (thr?'':'<circle class="halo" r="21"/>')+
        symMarkup(n)+
-       (S.down.indexOf(n.id)>=0?'<path class="kx" d="M-9,-9 L9,9 M9,-9 L-9,9"/>':'')+
+       (S.down.indexOf(n.id)>=0?'<path class="kx" d="M-11,-11 L11,11 M11,-11 L-11,11"/>':'')+
        '<text class="nlab" y="'+labY+'">'+esc(n.nm)+'</text>'+
        '</g>';
   });
   $('#nodes').innerHTML=h;
 }
 function renderPaths(){
-  var el=$('#paths'),c=null;
+  var el=$('#paths'),c=null,i;
   var arr=sc().coas;
-  for(var i=0;i<arr.length;i++)if(arr[i].id===S.chosen)c=arr[i];
+  for(i=0;i<arr.length;i++)if(arr[i].id===S.chosen)c=arr[i];
   if(!c||S.done){el.innerHTML='';return;}
   var h='';
   (c.moves||[]).forEach(function(mv){
     var d='M'+mv.pts.map(function(p){return p[0]+','+p[1];}).join(' L');
     h+='<path class="pv" d="'+d+'"/>';
   });
-  (c.strikes||[]).forEach(function(s){
-    h+='<circle class="pvring" cx="'+s[0]+'" cy="'+s[1]+'" r="16"/>';
-  });
   el.innerHTML=h;
 }
-function barColor(v){return v>=70?'#79f2a5':(v>=40?'#ffb648':'#ff4f61');}
+function barColor(v){return v>=70?'#79f2a5':(v>=40?'#ffb648':'#ff5568');}
 function renderStat(){
   var n=nodeById(S.sel)||nodeById(firstNodeId());
   if(!n)return;
@@ -1023,7 +1148,7 @@ function renderStat(){
   tag.textContent=n.ty==='threat'?'THREAT':(n.ty==='jam'?'EW':(n.sym||'FRIEND'));
   tag.className='tag'+(thr?' t':'');
   $('#nname').textContent=n.nm;
-  $('#ncoord').textContent='MC '+(4000+Math.round(n.x*7.4))+' '+(7000+Math.round((440-n.y)*7.4));
+  $('#ncoord').textContent='MC '+(4000+Math.round(n.x*7.4))+' '+(7000+Math.round((470-n.y)*7.4));
   $('#nbars').innerHTML=statsOf(n).map(function(s){
     var v=s[1];
     if(typeof v==='number'){
@@ -1035,7 +1160,7 @@ function renderStat(){
   $('#nsrc').textContent='◎ '+n.src;
 }
 
-/* ---------- pipeline ---------- */
+/* ---------- 파이프라인 ---------- */
 function renderPipe(){
   var steps=['상황 인식','온톨로지 추론','COA 3안','지휘관 결심','MCP 실행','BDA 평가','재계산'];
   var lit=3,act=-1;
@@ -1057,10 +1182,10 @@ function renderPipe(){
   if(S.mode==='dash'){
     st='정적';
     msg='<b>관제 대시보드</b> — 데이터는 보이지만 지휘관 결심이 실행으로 이어지지 않습니다. 근거 추적·BDA·재계산 없음.';
-  }else if(S.running){st='실행 중';msg='<b>MCP 명령 하달 중</b> — 부대·드론·화력 자산에 실제 명령이 전파되고 있습니다.';}
+  }else if(S.running){st='실행 중';msg='<b>MCP 명령 하달 · 실사격</b> — 부대·드론·화력 자산에 실제 명령이 전파되고 있습니다.';}
   else if(S.done){st='BDA 대기';msg='<b>BDA 전투피해평가</b> — 평가 결과를 온톨로지 입력으로 넣으면 다음 사이클이 시작됩니다.';}
   else if(S.bdaApplied&&!S.chosen){st='사이클 전환';msg='<b>BDA 반영 완료</b> — '+S.cycle+'차 사이클에서 재산출된 방책으로 다시 결심하십시오.';}
-  else if(S.chosen){st='결심 대기';msg='방책이 선택되었습니다. <b>지휘관 승인</b>을 누르면 실행 단계로 넘어갑니다.';}
+  else if(S.chosen){st='결심 대기';msg='방책이 선택되었습니다. <b>지휘관 승인</b>을 누르면 실사격과 함께 실행 단계로 넘어갑니다.';}
   else{st='COA 생성';msg='온톨로지가 상황을 재구성하고 방책 3안을 산출했습니다. 하나를 선택하십시오.';}
   $('#pipeState').textContent='C'+S.cycle+' · '+st;
   $('#pipeMsg').innerHTML=msg;
@@ -1074,7 +1199,7 @@ function renderModeBox(){
     el.innerHTML='<b>관제 대시보드 모드 — K-DEX에서 본 방식</b><p>지도와 지표는 실시간으로 보이지만, 방책은 참고 표시일 뿐 실행되지 않습니다. 부대에는 유선·구두로 수동 전파하며, 실행 확인과 재계산은 없습니다.</p>';
   }else{
     el.className='modebox run';
-    el.innerHTML='<b>런타임 온톨로지 모드 — 폐루프</b><p>온톨로지가 상황을 재구성하고, 지휘관이 고른 방책이 MCP 명령으로 아군 자산에 실제 집행됩니다. 실행 직후 지도·위협도·가동률이 다시 계산됩니다.</p>';
+    el.innerHTML='<b>런타임 온톨로지 모드 — 폐루프</b><p>온톨로지가 상황을 재구성하고, 지휘관이 고른 방책이 MCP 명령으로 아군 자산에 실제 집행됩니다. 승인하면 지도 위에서 조준·사격·명중이 이어지고, 위협도·가동률이 다시 계산됩니다.</p>';
   }
 }
 function renderCOA(){
@@ -1097,7 +1222,7 @@ function renderCOA(){
       '<div class="mets">'+
         '<div class="met suc"><span>성공확률</span><b>'+m.succ+'<small>%</small></b><i><u style="width:'+m.succ+'%"></u></i></div>'+
         '<div class="met"><span>소요시간</span><b>'+m.time+'<small>분</small></b></div>'+
-        '<div class="met r-'+(m.risk>=55?'h':(m.risk>=35?'m':'l'))+'"><span>아군 위험</span><b>'+m.risk+'<small> '+riskLabel(m.risk)+'</small></b></div>'+
+        '<div class="met r-'+(m.risk>=55?'h':(m.risk>=35?'m':'l'))+'"><span>아군 위험</span><b>'+m.risk+'<small>'+riskLabel(m.risk)+'</small></b></div>'+
       '</div>'+
       '<div class="assets">'+c.assets.map(function(a){return '<span>'+esc(a)+'</span>';}).join('')+'</div>'+
       '</div>';
@@ -1127,14 +1252,14 @@ function renderCOA(){
     $('#goNote').textContent='아래 BDA 결과를 온톨로지에 반영한 뒤 다음 사이클로 진행합니다';
   }else{
     btn.disabled=S.running||!sel;
-    btn.textContent=S.running?'MCP 실행 중…':(S.bdaApplied?'지휘관 승인 · 다음 사이클 MCP 실행':'지휘관 승인 · MCP 실행');
-    $('#goNote').textContent=sel?'승인 즉시 MCP 명령이 부대 자산에 하달됩니다':'방책을 먼저 선택하십시오';
+    btn.textContent=S.running?'MCP 실행 중…':(S.bdaApplied?'지휘관 승인 · 다음 사이클 실행':'지휘관 승인 · MCP 실행');
+    $('#goNote').textContent=sel?'승인 즉시 MCP 명령이 하달되고 지도 위에서 사격이 시작됩니다':'방책을 먼저 선택하십시오';
   }
   renderModeBox();
   renderPaths();
 }
 
-/* ---------- ontology ---------- */
+/* ---------- 온톨로지 ---------- */
 function renderOnto(){
   var rels=sc().rels.slice();
   if(S.mods.reinforce>0&&sc().addRel&&sc().addRel.reinforce)rels.push(sc().addRel.reinforce);
@@ -1155,7 +1280,7 @@ function renderOnto(){
     : '모든 판단의 근거가 <b>개체·관계·센서 출처·신뢰도</b>로 남습니다. 평균 신뢰도 <b>'+avg+'%</b> · 실행 이력은 MCP 로그에 귀속됩니다.';
 }
 
-/* ---------- history ---------- */
+/* ---------- 결심 이력 ---------- */
 function loadHistory(){
   var out=[];
   try{
@@ -1188,7 +1313,7 @@ function renderHistory(){
   }).join('');
 }
 
-/* ---------- log ---------- */
+/* ---------- MCP 로그 ---------- */
 var logN=0;
 function clearLog(){
   logN=0;
@@ -1197,7 +1322,7 @@ function clearLog(){
 }
 function pushLog(cls,p,m){
   var el=$('#log');
-  var e=el.querySelector('.empty'); if(e)e.remove();
+  var e=el.querySelector('.empty'); if(e)e.parentNode.removeChild(e);
   logN++;
   el.insertAdjacentHTML('beforeend',
     '<div class="ln '+cls+'"><div class="l1"><span class="t">'+fmtT(S.clock)+'</span>'+
@@ -1208,19 +1333,45 @@ function pushLog(cls,p,m){
 }
 function logSys(msg){pushLog('sys','ONTOLOGY',msg);}
 
-/* ---------- toast ---------- */
-var toastT=null;
-function toast(msg){
-  var t=$('#toast');t.textContent=msg;t.classList.add('show');
-  if(toastT)clearTimeout(toastT);
-  toastT=setTimeout(function(){t.classList.remove('show');},2600);
+/* ---------- 교전 피드 ---------- */
+function clearFeed(){
+  S.feed=[];
+  $('#feed').innerHTML='<div class="fempty">아직 교전이 없습니다 — 방책을 고르고 [지휘관 승인 · MCP 실행]을 누르면 사격·명중 순간이 이곳에 실시간으로 올라옵니다.</div>';
+  $('#feedCount').textContent='0';
+  var tk=$('#ticker');if(tk)tk.className='ticker';
 }
+function renderFeed(){
+  var el=$('#feed');
+  if(!S.feed.length){
+    el.innerHTML='<div class="fempty">아직 교전이 없습니다 — 방책을 고르고 [지휘관 승인 · MCP 실행]을 누르면 사격·명중 순간이 이곳에 실시간으로 올라옵니다.</div>';
+    $('#feedCount').textContent='0';
+    return;
+  }
+  el.innerHTML=S.feed.map(function(f){
+    return '<div class="fl"><div class="fl1"><span class="ft">'+esc(f.t)+'</span>'+
+      '<span class="tagx '+f.cls+'">'+esc(f.tag)+'</span></div>'+
+      '<div class="ftext">'+esc(f.text)+'</div></div>';
+  }).join('');
+  el.scrollTop=el.scrollHeight;
+  $('#feedCount').textContent=String(S.feed.length);
+}
+function pushFeed(tag,cls,text){
+  S.feed.push({t:fmtT(S.clock),tag:tag,cls:cls,text:text});
+  if(S.feed.length>40)S.feed.shift();
+  renderFeed();
+  var tk=$('#ticker');
+  if(tk){
+    tk.innerHTML='<span class="tt">'+esc(fmtT(S.clock))+'</span><span class="tagx '+cls+'">'+esc(tag)+'</span>'+
+                 '<span>'+esc(text)+'</span>';
+    tk.className='ticker';
+    void tk.offsetWidth;
+    tk.className='ticker show';
+    if(tkT)clearTimeout(tkT);
+    tkT=setTimeout(function(){if(tk)tk.className='ticker';},3400);
+  }
+}
+var tkT=null;
 
-/* ---------- full render ---------- */
-function render(){
-  renderChips();renderMode();renderBrief();renderRoutes();renderNodes();renderStat();
-  renderPipe();renderCOA();renderOnto();renderInject();
-}
 function renderInject(){
   $('#injReinforce').className='inj'+(S.mods.reinforce>=2?' used':'');
   $('#injJam').className='inj'+(S.mods.jam>=2?' used':'');
@@ -1236,17 +1387,238 @@ function renderInject(){
     : '주입하면 온톨로지가 즉시 다시 계산됩니다.';
 }
 
+function render(){
+  renderChips();renderMode();renderBrief();renderRoutes();renderNodes();renderStat();
+  renderPipe();renderCOA();renderOnto();renderInject();
+}
+
+/* =========================================================
+   사격 연출
+   ========================================================= */
+var FXEL=null;
+function fxLayer(){if(!FXEL)FXEL=$('#fx');return FXEL;}
+function svgEl(t,attrs){
+  var e=document.createElementNS(NS,t);
+  if(attrs)for(var k in attrs)e.setAttribute(k,attrs[k]);
+  return e;
+}
+function rm(e){if(e&&e.parentNode)e.parentNode.removeChild(e);}
+function livePos(id){
+  if(Object.prototype.toString.call(id)==='[object Array]')return [id[0],id[1]];
+  if(typeof id!=='string')return [200,240];
+  if(S.live[id])return [S.live[id][0],S.live[id][1]];
+  var el=document.querySelector('.node[data-id="'+id+'"]');
+  if(el){
+    var tr=el.getAttribute('transform')||'';
+    var mm=/translate\(([-\d.]+)[ ,]([-\d.]+)\)/.exec(tr);
+    if(mm)return [+mm[1],+mm[2]];
+  }
+  var n=nodeById(id);
+  return n?[n.x,n.y]:[200,240];
+}
+function nodeName(id){
+  var n=nodeById(id);
+  return n?n.nm:'화력지원반';
+}
+function arcPoints(a,b,h,n){
+  var mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
+  var dx=b[0]-a[0],dy=b[1]-a[1],len=Math.sqrt(dx*dx+dy*dy)||1;
+  var cx=mx-dy/len*h, cy=my+dx/len*h;
+  var pts=[];
+  for(var i=0;i<=n;i++){
+    var k=i/n,ik=1-k;
+    pts.push([ik*ik*a[0]+2*ik*k*cx+k*k*b[0], ik*ik*a[1]+2*ik*k*cy+k*k*b[1]]);
+  }
+  return pts;
+}
+function shakeMap(big){
+  var w=$('#mapwrap');
+  if(!w)return;
+  w.classList.remove('shake','big');
+  void w.offsetWidth;
+  w.className='mapwrap'+(big?' shake big':' shake');
+  later(function(){w.className='mapwrap';},560);
+}
+function muzzleFlash(p,type){
+  var g=svgEl('g',{transform:'translate('+p[0]+','+p[1]+')'});
+  var big=(type==='arty'?1.9:(type==='missile'?1.2:(type==='gun'?0.9:1.5)));
+  var glow=svgEl('circle',{r:5*big,fill:'url(#gFlash)',opacity:'.95'});
+  g.appendChild(glow);
+  var core=svgEl('circle',{r:2.2*big,fill:'#fff8e6'});
+  g.appendChild(core);
+  for(var i=0;i<5;i++){
+    var ang=(i/5)*Math.PI*2-0.4;
+    var ln=svgEl('line',{x1:0,y1:0,x2:Math.cos(ang)*9*big,y2:Math.sin(ang)*9*big,
+      stroke:'#ffd27a','stroke-width':1.6,'stroke-linecap':'round',opacity:'.9'});
+    g.appendChild(ln);
+  }
+  fxLayer().appendChild(g);
+  tween(240,function(k){
+    g.setAttribute('opacity',(1-k).toFixed(2));
+    g.setAttribute('transform','translate('+p[0]+','+p[1]+') scale('+(1+k*0.7).toFixed(2)+')');
+  },function(){rm(g);});
+  if(type==='arty'||type==='missile'){
+    for(var s=0;s<3;s++)puff(p,(Math.random()-.5)*8,2,1.1,900,s*90);
+  }
+}
+function puff(p,dx,dy,scale,dur,delay){
+  later(function(){
+    var c=svgEl('circle',{cx:p[0]+dx,cy:p[1]+dy,r:3*scale,class:'smoke',opacity:'.5'});
+    fxLayer().appendChild(c);
+    tween(dur,function(k){
+      c.setAttribute('r',((3+11*k)*scale).toFixed(1));
+      c.setAttribute('cx',(p[0]+dx+dx*0.5*k).toFixed(1));
+      c.setAttribute('cy',(p[1]+dy-12*k*scale).toFixed(1));
+      c.setAttribute('opacity',(0.5*(1-k)).toFixed(2));
+    },function(){rm(c);});
+  },delay||0);
+}
+function lockOn(a,b,type){
+  var g=svgEl('g');
+  var line=svgEl('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:'lockline '+(type==='laser'?'laser':'')});
+  g.appendChild(line);
+  var r1=svgEl('circle',{cx:a[0],cy:a[1],r:8,class:'lockring'});
+  g.appendChild(r1);
+  var r2=svgEl('circle',{cx:b[0],cy:b[1],r:12,class:'lockret'});
+  g.appendChild(r2);
+  fxLayer().appendChild(g);
+  return g;
+}
+function beam(a,b){
+  var l=svgEl('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:'beam',opacity:'.95'});
+  fxLayer().appendChild(l);
+  tween(420,function(k){
+    l.setAttribute('opacity',(0.95*(1-k)).toFixed(2));
+    l.setAttribute('stroke-width',(3.4-2.4*k).toFixed(1));
+  },function(){rm(l);});
+}
+function addCrater(p,sz){
+  var g=svgEl('g',{class:'crater',transform:'translate('+p[0]+','+p[1]+')'});
+  var c1=svgEl('circle',{r:(9*sz).toFixed(1),class:'cs'});
+  var c2=svgEl('circle',{r:(3.4*sz).toFixed(1),class:'cc'});
+  g.appendChild(c1);g.appendChild(c2);
+  var mk=$('#marks');
+  if(mk)mk.appendChild(g);
+}
+function impact(p,type){
+  var w=W[type],sz=w.size||0.8;
+  var f=svgEl('circle',{cx:p[0],cy:p[1],r:(4*sz).toFixed(1),fill:'url(#gFlash)',opacity:'.95'});
+  fxLayer().appendChild(f);
+  tween(260,function(k){
+    f.setAttribute('r',((4+18*k)*sz).toFixed(1));
+    f.setAttribute('opacity',(1-k).toFixed(2));
+  },function(){rm(f);});
+
+  for(var r=0;r<3;r++){
+    (function(rr){
+      later(function(){
+        var c=svgEl('circle',{cx:p[0],cy:p[1],r:(2*sz).toFixed(1),class:'ring',
+          stroke:(rr===0?'#fff6e0':'#ffb648'),'stroke-width':(2.4-rr*0.6).toFixed(1)});
+        fxLayer().appendChild(c);
+        tween(720,function(k){
+          c.setAttribute('r',((2+(14+rr*9)*k)*sz).toFixed(1));
+          c.setAttribute('opacity',(0.95*(1-k)).toFixed(2));
+        },function(){rm(c);});
+      },rr*110);
+    })(r);
+  }
+
+  for(var d=0;d<8;d++){
+    (function(di){
+      var ang=di/8*Math.PI*2+0.3,len=(6+Math.random()*9)*sz;
+      var ln=svgEl('line',{x1:p[0],y1:p[1],x2:p[0],y2:p[1],stroke:'#ffd08a','stroke-width':1.2,'stroke-linecap':'round'});
+      fxLayer().appendChild(ln);
+      tween(480,function(k){
+        ln.setAttribute('x2',(p[0]+Math.cos(ang)*len*k).toFixed(1));
+        ln.setAttribute('y2',(p[1]+Math.sin(ang)*len*k).toFixed(1));
+        ln.setAttribute('opacity',(0.9*(1-k)).toFixed(2));
+      },function(){rm(ln);});
+    })(d);
+  }
+
+  for(var s=0;s<6;s++){
+    puff(p,(Math.random()-.5)*14,(Math.random()-.5)*10,0.8+Math.random()*0.7,1000+Math.random()*500,s*70);
+  }
+  addCrater(p,sz);
+  shakeMap(w.shake>=2);
+}
+function smokeScreen(p){
+  for(var i=0;i<10;i++){
+    puff(p,(Math.random()-.5)*36,(Math.random()-.5)*26,1.1+Math.random()*0.9,1500+Math.random()*700,i*60);
+  }
+}
+function fireShot(a,b,type,done){
+  var w=W[type];
+  var pts=arcPoints(a,b,w.arc,26);
+  var trail=svgEl('path',{d:'M'+a[0]+','+a[1],class:'trail '+(type==='arty'?'arty':(type==='missile'?'missile':''))});
+  fxLayer().appendChild(trail);
+  var head=svgEl('circle',{cx:a[0],cy:a[1],r:(type==='arty'?2.4:2),class:'proj '+type});
+  fxLayer().appendChild(head);
+  var poly=[[a[0],a[1]]],last=0;
+  tween(w.travel,function(k){
+    var idx=k*(pts.length-1),i0=Math.floor(idx),fr=idx-i0;
+    var p0=pts[Math.min(i0,pts.length-1)],p1=pts[Math.min(i0+1,pts.length-1)];
+    var px=p0[0]+(p1[0]-p0[0])*fr, py=p0[1]+(p1[1]-p0[1])*fr;
+    head.setAttribute('cx',px.toFixed(1));
+    head.setAttribute('cy',py.toFixed(1));
+    if(k-last>0.02){poly.push([px,py]);last=k;trail.setAttribute('d','M'+poly.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1);}).join(' L'));}
+  },function(){
+    rm(head);
+    if(type==='arty')puff(b,0,0,1.4,1200,0);
+    tween(520,function(k){trail.setAttribute('opacity',(0.9*(1-k)).toFixed(2));},function(){rm(trail);});
+    if(done)done();
+  });
+}
+function shotRun(fx){
+  var a=livePos(fx.f), b=livePos(fx.t);
+  var w=W[fx.w]||W.gun;
+  var lock=lockOn(a,b,fx.w);
+  later(function(){
+    rm(lock);
+    muzzleFlash(a,fx.w);
+    tick(1);
+    pushFeed('사격 개시','fire',nodeName(fx.f)+' → '+fx.tg+' · '+w.name+' '+w.verb);
+    if(fx.w==='laser'){
+      beam(a,b);
+      later(function(){impact(b,'laser');pushFeed('명중','hit',fx.tg+' '+fx.res);},260);
+    }else if(fx.w==='smoke'){
+      later(function(){
+        smokeScreen(b);
+        pushFeed('전개','smoke',fx.tg+' '+fx.res);
+      },w.travel);
+    }else{
+      fireShot(a,b,fx.w,function(){
+        impact(b,fx.w);
+        tick(2);
+        pushFeed('명중','hit',fx.tg+' '+fx.res);
+      });
+    }
+  },430);
+}
+function shotDur(fx){
+  var w=W[fx.w]||W.gun;
+  return 430+(fx.w==='laser'?300:(w.travel+140));
+}
+
 /* =========================================================
    동작
    ========================================================= */
+function clearFx(){
+  var fx=$('#fx');if(fx)fx.innerHTML='';
+  var mk=$('#marks');if(mk)mk.innerHTML='';
+  var pa=$('#paths');if(pa)pa.innerHTML='';
+  FXEL=fx;
+  var tk=$('#ticker');if(tk)tk.className='ticker';
+}
 function setScen(k){
   if(!SCEN[k]||S.running)return;
-  S.scen=k;S.chosen=null;S.done=false;S.down=[];S.deltas={};S.running=false;S.manual=0;
+  GEN++;
+  S.scen=k;S.chosen=null;S.done=false;S.down=[];S.deltas={};S.running=false;S.manual=0;S.live={};
   S.cycle=1;S.bda=null;S.bdaApplied=false;S.carry={succ:0,risk:0};
   S.baseNow={resp:SCEN[k].base.resp,threat:SCEN[k].base.threat,ready:SCEN[k].base.ready};
   S.mods=readMods(k);rebuildExtra();S.sel=firstNodeId();resetClock();
   try{sessionStorage.setItem('c2.scen',k);}catch(e){}
-  clearLog();
+  clearLog();clearFx();clearFeed();
   logSys('시나리오 전환 — '+sc().nm+' ('+sc().code+')');
   logSys('온톨로지 적재 · 개체 '+allNodes().length+' · 관계 '+sc().rels.length);
   $('#result').innerHTML='';$('#bda').innerHTML='';
@@ -1255,11 +1627,12 @@ function setScen(k){
 }
 function setMode(m){
   if(S.mode===m||S.running)return;
+  GEN++;
   S.mode=m;
-  S.chosen=null;S.done=false;S.down=[];S.deltas={};S.metrics=null;S.manual=0;
+  S.chosen=null;S.done=false;S.down=[];S.deltas={};S.metrics=null;S.manual=0;S.live={};
   S.cycle=1;S.bda=null;S.bdaApplied=false;S.carry={succ:0,risk:0};
   S.baseNow={resp:sc().base.resp,threat:sc().base.threat,ready:sc().base.ready};
-  $('#result').innerHTML='';$('#bda').innerHTML='';clearLog();
+  $('#result').innerHTML='';$('#bda').innerHTML='';clearLog();clearFx();clearFeed();
   logSys(m==='dash'?'모드 전환 — 관제 대시보드 (보기 전용)':'모드 전환 — 런타임 온톨로지 (폐루프 실행)');
   if(m==='dash')logSys('경고 · 방책 실행 불가 — 수동 전파만 지원');
   render();
@@ -1276,45 +1649,45 @@ function selectCOA(id){
   }
 }
 function resetBattle(){
-  S.done=false;S.down=[];S.deltas={};S.metrics=null;
+  GEN++;
+  S.done=false;S.down=[];S.deltas={};S.metrics=null;S.running=false;S.live={};
   S.cycle=1;S.bda=null;S.bdaApplied=false;S.carry={succ:0,risk:0};
   S.baseNow={resp:sc().base.resp,threat:sc().base.threat,ready:sc().base.ready};
   $('#result').innerHTML='';$('#bda').innerHTML='';
-  clearLog();
+  clearLog();clearFx();clearFeed();
   logSys('전장 상태 초기화 — '+sc().nm);
   renderNodes();renderStat();renderPipe();renderCOA();renderOnto();
 }
 function animateNode(id,pts,dur){
-  return new Promise(function(res){
-    var el=document.querySelector('.node[data-id="'+id+'"]');
-    if(!el||!pts||pts.length<2)return res();
-    var segs=[],total=0;
-    for(var i=1;i<pts.length;i++){
-      var d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
-      segs.push(d);total+=d;
-    }
-    var t0=performance.now();
-    function frame(t){
-      var k=Math.min(1,(t-t0)/dur),target=k*total,acc=0,p=pts[pts.length-1];
-      for(var j=0;j<segs.length;j++){
-        if(target<=acc+segs[j]){
-          var f=segs[j]?(target-acc)/segs[j]:0;
-          p=[pts[j][0]+(pts[j+1][0]-pts[j][0])*f,pts[j][1]+(pts[j+1][1]-pts[j][1])*f];
-          break;
-        }
-        acc+=segs[j];
+  var el=document.querySelector('.node[data-id="'+id+'"]');
+  if(!el||!pts||pts.length<2)return;
+  var segs=[],total=0,i;
+  for(i=1;i<pts.length;i++){
+    var d=Math.sqrt(Math.pow(pts[i][0]-pts[i-1][0],2)+Math.pow(pts[i][1]-pts[i-1][1],2));
+    segs.push(d);total+=d;
+  }
+  var g=GEN;
+  tween(dur,function(k){
+    if(g!==GEN)return;
+    var target=k*total,acc=0,p=pts[pts.length-1];
+    for(var j=0;j<segs.length;j++){
+      if(target<=acc+segs[j]){
+        var f=segs[j]?(target-acc)/segs[j]:0;
+        p=[pts[j][0]+(pts[j+1][0]-pts[j][0])*f,pts[j][1]+(pts[j+1][1]-pts[j][1])*f];
+        break;
       }
-      el.setAttribute('transform','translate('+p[0].toFixed(1)+','+p[1].toFixed(1)+')');
-      if(k<1)requestAnimationFrame(frame);else res();
+      acc+=segs[j];
     }
-    requestAnimationFrame(frame);
+    S.live[id]=[p[0],p[1]];
+    el.setAttribute('transform','translate('+p[0].toFixed(1)+','+p[1].toFixed(1)+')');
   });
 }
-function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
 function scrollToEl(sel){
   var el=document.querySelector(sel);
   if(!el||!el.getBoundingClientRect)return;
-  var y=el.getBoundingClientRect().top+(window.pageYOffset||0)-122;
+  var st=document.querySelector('.sticky');
+  var off=(st&&st.getBoundingClientRect)?(st.getBoundingClientRect().height+10):120;
+  var y=el.getBoundingClientRect().top+(window.pageYOffset||0)-off;
   try{window.scrollTo({top:y,behavior:'smooth'});}catch(e){window.scrollTo(0,y);}
 }
 
@@ -1334,33 +1707,63 @@ function manualTransmit(){
   toast('수동 전파 '+S.manual+'회 · 실행 확인 0건');
 }
 
-async function approve(){
+function approve(){
   if(S.running||!S.chosen||S.mode!=='runtime'||S.done)return;
-  var list=sc().coas,coa=null;
-  list.forEach(function(c){if(c.id===S.chosen)coa=c;});
+  var list=sc().coas,coa=null,i;
+  for(i=0;i<list.length;i++)if(list[i].id===S.chosen)coa=list[i];
+  if(!coa)return;
   var rank=list.indexOf(coa)+1;
   var m=calc(coa);
   var base=S.baseNow||sc().base;
 
-  S.running=true;S.t0=performance.now();
+  S.running=true;S.t0=nowMs();
   $('#result').innerHTML='';
-  if(window.innerWidth<920)scrollToEl('#cardMap');
+  clearFeed();
   renderPipe();renderCOA();renderInject();
   logSys('지휘관 승인 — 제'+rank+'안 '+coa.nm+' ('+m.succ+'%)');
+  if(window.innerWidth<920)scrollToEl('#cardMap');
 
-  var movers=(coa.moves||[]).map(function(mv){
-    return animateNode(mv.node,mv.pts,mv.dur||2200);
-  });
-  await sleep(200);
+  (coa.moves||[]).forEach(function(mv){animateNode(mv.node,mv.pts,mv.dur||2200);});
 
-  for(var i=0;i<coa.steps.length;i++){
-    tick(1+Math.floor(Math.random()*3));
-    pushLog('step',coa.steps[i].p,coa.steps[i].m);
-    await sleep(560);
+  var plan=[],steps=coa.steps.slice(),si=0;
+
+  /* 첫 MCP 명령 2건을 먼저 하달 */
+  for(var a0=0;a0<2&&si<steps.length;a0++,si++){
+    (function(st){plan.push({fn:function(){tick(1);pushLog('step',st.p,st.m);},d:340});})(steps[si]);
   }
-  await Promise.all(movers);
 
-  var elapsed=Math.max(0.6,(performance.now()-S.t0)/1000);
+  (coa.fx||[]).forEach(function(fx,fi){
+    plan.push({fn:function(){shotRun(fx);},d:shotDur(fx)+200});
+    if(si<steps.length){
+      (function(st){plan.push({fn:function(){tick(1);pushLog('step',st.p,st.m);},d:340});})(steps[si]);
+      si++;
+    }
+  });
+
+  while(si<steps.length){
+    (function(st){plan.push({fn:function(){tick(1);pushLog('step',st.p,st.m);},d:300});})(steps[si]);
+    si++;
+  }
+
+  plan.push({fn:function(){finishApproval(coa,rank,m,base);},d:0});
+
+  runPlan(plan);
+}
+
+var PLAN_GEN=0;
+function runPlan(plan){
+  var pg=++PLAN_GEN,gg=GEN,idx=0;
+  (function step(){
+    if(pg!==PLAN_GEN||gg!==GEN)return;
+    if(idx>=plan.length)return;
+    var it=plan[idx++];
+    try{if(it.fn)it.fn();}catch(e){}
+    setTimeout(step,it.d||0);
+  })();
+}
+
+function finishApproval(coa,rank,m,base){
+  var elapsed=Math.max(0.6,(nowMs()-S.t0)/1000);
   var verdict=verdictOf(m.succ);
   var ok=verdict!=='임무 실패';
 
@@ -1388,7 +1791,7 @@ async function approve(){
   var target=verdict==='임무 성공'?'무력화 · 격추 확인':(verdict==='부분 성공'?'손상 · 잔존 활동':'활동 지속 · 재타격 필요');
   S.bda={
     cycle:S.cycle,verdict:verdict,rank:rank,coa:coa,
-    target:target,targetShort:verdict==='임무 성공'?'격추 확인':(verdict==='부분 성공'?'손상':( '지속')),
+    target:target,targetShort:verdict==='임무 성공'?'격추 확인':(verdict==='부분 성공'?'손상':'지속'),
     ammo:AMMO_LOG[S.scen+'.'+coa.id]||'주 임무 자산 집행',
     loss:verdict==='임무 성공'?'없음':(verdict==='부분 성공'?'경상 1명 · 장비 정상':'부상 2명 · 장비 손상 1'),
     pos:verdict==='임무 성공'?'전개 위치 유지':(verdict==='부분 성공'?'1개 소대 후퇴':'원위치 복귀'),
@@ -1403,6 +1806,7 @@ async function approve(){
   tick(2);
   pushLog('step','mcp://bda/assess','BDA 전투피해평가 실시 · 잔존 위협 '+threatAfter+' · 평가 신뢰도 '+S.bda.conf+'%');
   pushLog('sys','BDA READY','C'+S.cycle+' 평가 완료 — 온톨로지 입력 반영 대기');
+  pushFeed('BDA','bda','교전 종료 · 잔존 위협 '+threatAfter+'% → BDA 전투피해평가 전송');
 
   renderNodes();renderStat();renderPipe();renderCOA();renderOnto();renderInject();
   renderResult(coa,rank,m,verdict,elapsed);
@@ -1410,7 +1814,7 @@ async function approve(){
   saveDecision({ts:Date.now(),scen:sc().nm,coa:coa.nm,rank:rank,verdict:verdict,succ:m.succ,time:m.time,risk:m.risk,cycle:S.cycle});
   renderHistory();
   toast(verdict+' · 위협 '+threatCut+'% 감소 · '+elapsed.toFixed(1)+'초');
-  if(window.innerWidth<920)setTimeout(function(){scrollToEl('#result');},700);
+  if(window.innerWidth<920)setTimeout(function(){scrollToEl('#result');},900);
 }
 
 function renderBDA(){
@@ -1427,10 +1831,10 @@ function renderBDA(){
   el.innerHTML='<div class="bda">'+
     '<div class="bda-h"><span class="cond">BDA · 전투피해평가</span><span class="s">C'+b.cycle+' · 자동 생성</span></div>'+
     '<div class="bda-row"><span class="k">표적 상태</span><span class="v"><b>'+esc(b.target)+'</b></span></div>'+
-    '<div class="bda-row"><span class="k">잔존 위협</span><span class="v"><b>'+b.threatAfter+'%</b> <span class="mono" style="color:var(--dim2);font-size:9.5px">('+b.baseThreat+' → '+b.threatAfter+')</span></span></div>'+
+    '<div class="bda-row"><span class="k">잔존 위협</span><span class="v"><b>'+b.threatAfter+'%</b> <span class="mono" style="color:var(--dim2);font-size:12.5px">('+b.baseThreat+' → '+b.threatAfter+')</span></span></div>'+
     '<div class="bda-row"><span class="k">탄약 소모</span><span class="v">'+esc(b.ammo)+'</span></div>'+
     '<div class="bda-row"><span class="k">아군 상태</span><span class="v">'+esc(b.loss)+' · '+esc(b.pos)+'</span></div>'+
-    '<div class="bda-row"><span class="k">평가 신뢰도</span><span class="v">'+b.conf+'% <span style="color:var(--dim2);font-size:9.5px">EO/IR · 레이더 교차</span></span></div>'+
+    '<div class="bda-row"><span class="k">평가 신뢰도</span><span class="v">'+b.conf+'% <span style="color:var(--dim2);font-size:12.5px">EO/IR · 레이더 교차</span></span></div>'+
     '<div class="bda-in"><h4>다음 사이클 온톨로지 입력</h4><ol>'+
       '<li>잔존 위협 <b>'+b.threatAfter+'%</b> → 위협 지수 갱신</li>'+
       '<li><b>'+esc(ammoLine)+'</b></li>'+
@@ -1459,9 +1863,11 @@ function applyBDA(){
   S.baseNow={resp:(S.metrics?S.metrics.time:S.baseNow.resp),threat:b.threatAfter,ready:b.readyAfter};
   S.bda=null;S.bdaApplied=true;S.chosen=null;S.done=false;
   $('#result').innerHTML='';$('#bda').innerHTML='';
+  clearFx();
   tick(2);
   pushLog('sys','BDA → ONTOLOGY','평가 결과 입력 반영 · 잔존 위협 '+b.threatAfter+'% · 탄약 -'+b.ammoLoss+'%');
   pushLog('sys','RECOMPUTE','온톨로지 재계산 완료 — '+S.cycle+'차 사이클 방책 3안 재산출');
+  pushFeed('재계산','bda','BDA 입력 반영 · '+S.cycle+'차 사이클 방책 3안 재산출');
   renderNodes();renderStat();renderPipe();renderCOA();renderOnto();renderInject();
   toast('BDA 반영 — '+S.cycle+'차 사이클 시작');
 }
@@ -1479,7 +1885,7 @@ function renderResult(coa,rank,m,verdict,elapsed){
   var dResp=mt.respCut>0?('▼ '+mt.respCut+'분 단축 ('+mt.respPct+'%)'):'변화 없음';
   var dThreat='▼ '+mt.threatCut+'% 감소';
   var dReady='▲ '+(mt.readyAfter-base.ready)+'%p';
-  var note=(verdict==='임무 실패')?'<p style="margin-top:6px;color:#ffb3ba">위협 완전 제거 실패 · 재결심이 필요합니다.</p>':'';
+  var note=(verdict==='임무 실패')?'<p style="margin-top:7px;color:#ffb3ba">위협 완전 제거 실패 · 재결심이 필요합니다.</p>':'';
   $('#result').innerHTML=
     '<div class="verdict '+cls+'">'+
       '<div class="vh"><span class="cond">MISSION RESULT</span><b>'+verdict+'</b></div>'+
@@ -1498,13 +1904,23 @@ function renderResult(coa,rank,m,verdict,elapsed){
 }
 function resetAll(){
   if(S.running)return;
-  S.mods={reinforce:0,jam:0};S.extra=[];S.chosen=null;S.done=false;S.down=[];S.deltas={};S.metrics=null;S.manual=0;
+  GEN++;
+  S.mods={reinforce:0,jam:0};S.extra=[];S.chosen=null;S.done=false;S.down=[];S.deltas={};S.metrics=null;S.manual=0;S.live={};
   S.cycle=1;S.bda=null;S.bdaApplied=false;S.carry={succ:0,risk:0};
   S.baseNow={resp:sc().base.resp,threat:sc().base.threat,ready:sc().base.ready};
   S.sel=firstNodeId();resetClock();saveMods();rebuildExtra();
   $('#result').innerHTML='';$('#bda').innerHTML='';
-  clearLog();logSys('상황 초기화 — '+sc().nm);
+  clearLog();clearFx();clearFeed();logSys('상황 초기화 — '+sc().nm);
   render();renderClock();
+}
+
+/* ---------- toast ---------- */
+var toastT=null;
+function toast(msg){
+  var t=$('#toast');if(!t)return;
+  t.textContent=msg;t.classList.add('show');
+  if(toastT)clearTimeout(toastT);
+  toastT=setTimeout(function(){t.classList.remove('show');},2800);
 }
 
 /* =========================================================
@@ -1562,10 +1978,10 @@ $('#injJam').addEventListener('click',function(){
 });
 $('#resetBtn').addEventListener('click',resetAll);
 
-document.querySelectorAll('.tabbtn').forEach(function(b){
+$$('.tabbtn').forEach(function(b){
   b.addEventListener('click',function(){
     var t=b.getAttribute('data-tab');
-    document.querySelectorAll('.tabbtn').forEach(function(x){x.classList.toggle('on',x===b);});
+    $$('.tabbtn').forEach(function(x){x.classList.toggle('on',x===b);});
     $('#coaPanel').classList.toggle('off',t!=='coa');
     $('#ontoPanel').classList.toggle('off',t!=='onto');
   });
@@ -1599,10 +2015,11 @@ function inject(kind){
   S.baseNow={resp:SCEN[S.scen].base.resp,threat:SCEN[S.scen].base.threat,ready:SCEN[S.scen].base.ready};
   S.mods=readMods(S.scen);rebuildExtra();
   S.sel=firstNodeId();resetClock();
+  buildTerrain();
   renderClock();
   renderHistory();
   render();
-  clearLog();
+  clearLog();clearFeed();
   logSys('시나리오 적재 — '+sc().nm+' ('+sc().code+')');
   logSys('온톨로지 적재 · 개체 '+allNodes().length+' · 관계 '+sc().rels.length);
   setInterval(function(){if(!S.running){S.clock=(S.clock+1)%86400;renderClock();}},1000);
