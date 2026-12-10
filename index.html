@@ -79,7 +79,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 12px
 
 .card{background:linear-gradient(180deg,#0a1724,#08131c);border:1px solid var(--line);border-radius:14px;
   overflow:hidden;box-shadow:0 16px 34px -30px #000}
-.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;flex-wrap:wrap;row-gap:4px;
   border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(24,74,90,.26),rgba(24,74,90,0))}
 .card-h h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:7px;min-width:0}
 .card-h h2 .cond{font-size:11px;color:var(--dim2);font-weight:500;letter-spacing:.14em}
@@ -162,6 +162,10 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 12px
 .node.down{opacity:.34}
 .node.alert .symbox{stroke:#ff5568;animation:blink 1.15s ease-in-out infinite}
 .node.alert .nlab{fill:#ffb9c1}
+.node.mmt .nlab{font-size:11.5px}
+.node.mmt .symbox{stroke-width:1.7}
+.dlink{fill:none;stroke:rgba(55,224,207,.22);stroke-width:.9;stroke-dasharray:3 5;animation:dash 2.8s linear infinite}
+.dlink.off{stroke:rgba(255,85,104,.5);stroke-dasharray:2 6}
 .node.down .kx{stroke:#ff5568;stroke-width:2.6}
 .node .dmg{fill:none;stroke:#ff5568;stroke-width:2;stroke-linecap:round}
 .pv{fill:none;stroke:#9ffbee;stroke-width:2;stroke-dasharray:7 5;opacity:.95;animation:dash 1.6s linear infinite}
@@ -201,6 +205,34 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 12px
 .tagx.bda{background:rgba(121,242,165,.16);color:#a9f7c4;border:1px solid rgba(121,242,165,.45)}
 .tagx.ev{background:rgba(255,85,104,.18);color:#ffc9cf;border:1px solid rgba(255,85,104,.55)}
 @keyframes fin{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* ================= MUM-T 정규화 ================= */
+.normcard{border-color:rgba(55,224,207,.35)}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:4px;padding:11px 11px 4px}
+.fstep{min-width:0;padding:8px 8px;border:1px solid var(--line);border-radius:9px;background:rgba(8,20,30,.8)}
+.fstep b{display:block;font-family:var(--mono);font-size:10.5px;color:var(--cyan);opacity:.8}
+.fstep span{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin-top:1px}
+.fstep i{display:block;font-style:normal;font-size:10.5px;color:var(--dim2);margin-top:3px;line-height:1.3}
+.fstep.on{border-color:rgba(55,224,207,.55);background:rgba(20,60,72,.55)}
+.fstep.act{border-color:rgba(255,182,72,.7);background:rgba(90,64,16,.5);animation:blink 1.6s ease-in-out infinite}
+.fstep.act b,.fstep.act i{color:#ffd08a}
+.farrow{display:flex;align-items:center;justify-content:center;color:var(--cyan);font-size:14px;opacity:.7}
+.normrows{display:flex;flex-direction:column;gap:5px;padding:8px 11px 4px}
+.nrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 8px;align-items:center;
+  padding:6px 8px;border:1px solid rgba(104,178,196,.18);border-radius:8px;background:rgba(8,20,30,.55)}
+.nrow .pr{font-family:var(--mono);font-size:9.5px;letter-spacing:.02em;color:#9ffbee;border:1px solid rgba(55,224,207,.35);
+  border-radius:4px;padding:1px 4px;white-space:nowrap;background:rgba(55,224,207,.08)}
+.nrow .nm{min-width:0;font-size:13px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nrow .nm small{font-family:var(--mono);font-size:9.5px;color:var(--dim2);font-weight:400;margin-left:4px}
+.nrow .stt{font-size:10.5px;font-family:var(--mono);color:var(--green);white-space:nowrap}
+.nrow .stt.bad{color:#ff8a95;font-weight:700}
+.nrow .raw{grid-column:1/-1;font-family:var(--mono);font-size:10.5px;color:#8fb0bc;line-height:1.3;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nrow.bad{border-color:rgba(255,85,104,.4);background:rgba(44,12,18,.5)}
+.nrow.bad .raw{color:#ffb3bb}
+.normfoot{margin:0;padding:9px 12px 12px;font-size:12.5px;line-height:1.55;color:var(--dim2);border-top:1px solid rgba(104,178,196,.1)}
+.normfoot b{color:var(--cyan2);font-family:var(--mono);font-weight:700}
+@media(max-width:420px){.fstep span{font-size:10.5px}.fstep i{font-size:9.5px}.farrow{font-size:11px}}
 
 /* ================= 파이프라인 ================= */
 .pipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:11px 12px;border-top:1px solid var(--line);background:rgba(6,16,24,.6)}
@@ -413,6 +445,37 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 12px
 .bda-btn:active{transform:translateY(1px)}
 .bda-skip{display:block;width:100%;margin-top:6px;min-height:46px;font-size:13.5px;color:var(--dim2);text-align:center}
 
+/* ================= 3계층 온톨로지 스택 ================= */
+.stackcard{border-color:rgba(55,224,207,.32);background:linear-gradient(180deg,#08161f,#071019)}
+.stackhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.stackhead b{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.stackhead span{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--cyan);opacity:.9;white-space:nowrap}
+.stack{display:flex;flex-direction:column;gap:4px;padding:9px 10px 3px}
+.tier{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;
+  text-align:left;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:rgba(8,22,31,.7);transition:.16s}
+.tier:active{transform:scale(.995)}
+.tier .tl{font-family:var(--mono);font-size:11px;font-weight:800;color:#03130f;background:linear-gradient(180deg,#4af0d8,#22b6a5);
+  border-radius:4px;padding:2px 6px;white-space:nowrap}
+.tier .tt{min-width:0}
+.tier .tt b{display:block;font-size:12.5px;font-weight:800;letter-spacing:.02em;line-height:1.2}
+.tier .tt i{display:block;font-style:normal;font-size:10.5px;color:var(--dim2);line-height:1.25;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tier .tv{font-family:var(--mono);font-size:10.5px;color:var(--cyan2);white-space:nowrap;text-align:right}
+.tier.t3{background:linear-gradient(90deg,rgba(24,86,92,.5),rgba(8,22,31,.7))}
+.tier.t2{background:linear-gradient(90deg,rgba(90,64,16,.35),rgba(8,22,31,.7))}
+.tier.t2 .tl{background:linear-gradient(180deg,#ffd27a,#eda52f);color:#231402}
+.tier.t2 .tv{color:#ffd08a}
+.tier.t1 .tl{background:linear-gradient(180deg,#9ffbee,#37e0cf)}
+.stackfoot{margin:0;padding:2px 12px 10px;font-size:11px;line-height:1.4;color:var(--dim2)}
+.lyr{font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.04em;padding:1px 5px;border-radius:4px;
+  background:rgba(55,224,207,.16);color:#9ffbee;border:1px solid rgba(55,224,207,.42);flex:0 0 auto}
+.lyr.l3{background:rgba(121,242,165,.14);color:#a9f7c4;border-color:rgba(121,242,165,.45)}
+.lyr.l1{background:rgba(55,224,207,.2);color:#c8fff8;border-color:rgba(55,224,207,.55)}
+.acthead{display:none;align-items:center;gap:6px;padding:9px 12px 0;font-size:10.5px;letter-spacing:.1em;
+  font-family:var(--cond);text-transform:uppercase;color:var(--amber)}
+.acthead.on{display:flex}
+.acthead b{color:#ffd08a;font-family:var(--mono);font-size:10px;letter-spacing:.02em;text-transform:none}
+
 /* ================= 실시간 하이드레이션 레이어 ================= */
 .hydcard{border-color:rgba(255,85,104,.42);background:linear-gradient(180deg,#100c13,#08131c)}
 .hydcard.live{border-color:rgba(255,85,104,.9);box-shadow:0 0 0 1px rgba(255,85,104,.3),0 18px 44px -30px rgba(255,85,104,.7)}
@@ -521,9 +584,18 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 12px
     <div class="col">
       <div class="scenbar" id="scenbar" role="tablist" aria-label="전술 시나리오"></div>
 
+      <section class="card stackcard" id="cardStack">
+        <div class="stackhead">
+          <b>런타임 운영 온톨로지 3계층</b>
+          <span>HYDRATE → ACTIVATE → WIELD</span>
+        </div>
+        <div class="stack" id="stack"></div>
+        <p class="stackfoot">▲ 아래층 데이터가 위층 결심을 만듭니다 — L1 원시 수신·정규화 → L2 관계·방책 활성화 → L3 지휘관 결심·집행</p>
+      </section>
+
       <section class="card hydcard" id="cardHyd">
         <div class="card-h">
-          <h2><span class="dot live" style="background:var(--red);box-shadow:0 0 9px var(--red)"></span>실시간 전장 이벤트 <span class="cond">RUNTIME HYDRATION</span></h2>
+          <h2><span class="dot live" style="background:var(--red);box-shadow:0 0 9px var(--red)"></span><span class="lyr">L1→L2</span>실시간 전장 이벤트 <span class="cond">HYDRATE → ACTIVATE</span></h2>
           <span class="tiny mono" id="hydState">HYDRATION 0/3</span>
         </div>
         <div class="hydbtns" id="hydBtns">
@@ -546,6 +618,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 12px
               <span class="st">● 반영됨 · 다시 누르면 해제</span></span>
           </button>
         </div>
+        <div class="acthead" id="actHead"></div>
         <div class="hydctx idle" id="hydCtx"></div>
         <div class="hydrels" id="hydRels"></div>
         <button class="hydreset" id="hydReset">이벤트 전체 해제 · 초기 상태로</button>
@@ -553,7 +626,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 12px
 
       <section class="card" id="cardMap">
         <div class="card-h">
-          <h2><span class="dot live"></span>전장상황도 <span class="cond">COP</span></h2>
+          <h2><span class="dot live"></span><span class="lyr l3">L3</span>전장상황도 <span class="cond">COP</span></h2>
           <span class="tiny mono">GRID 38S MC · 1:50K</span>
         </div>
         <div class="mapwrap" id="mapwrap">
@@ -635,6 +708,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 12px
               <g id="routes"></g>
               <g id="paths"></g>
               <g id="marks"></g>
+              <g id="links"></g>
               <g id="hydfx"></g>
               <g id="nodes"></g>
               <g id="fx"></g>
@@ -663,6 +737,16 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 12px
           <span class="grid mono" id="gridNote">N 37°56' E 126°52'</span>
         </div>
         <p class="briefp" id="brief"></p>
+      </section>
+
+      <section class="card normcard" id="cardNorm">
+        <div class="card-h">
+          <h2><span class="dot live"></span><span class="lyr l1">L1</span>유무인 데이터 정규화 <span class="cond">HYDRATE ONTOLOGY</span></h2>
+          <span class="tiny mono" id="normState">5종 프로토콜 · 6 자산</span>
+        </div>
+        <div class="flow" id="normFlow"></div>
+        <div class="normrows" id="normRows"></div>
+        <p class="normfoot" id="normFoot"></p>
       </section>
 
       <section class="card" id="feedCard">
@@ -717,7 +801,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 12px
 
       <section class="card panel" id="coaPanel">
         <div class="card-h">
-          <h2>AI 에이전트 방책 <span class="cond">COA ×3</span></h2>
+          <h2><span class="lyr l3">L3</span>AI 에이전트 방책 <span class="cond">COA ×3 · WIELD</span></h2>
           <span class="tiny mono" id="coaCond">조건 · 링크 정상</span>
         </div>
         <div class="modebox" id="modeBox"></div>
@@ -992,7 +1076,7 @@ jam:{
 /* =========================================================
    상태
    ========================================================= */
-var S={scen:'drone',mode:'runtime',comms:'link',mods:{reinforce:0,jam:0},extra:[],sel:'bn',
+var S={scen:'drone',mode:'runtime',comms:'link',mods:{reinforce:0,jam:0},extra:[],mumt:[],sel:'bn',
        hyd:{battery:0,comms:0,report:0},commsHyd:false,
        chosen:null,running:false,done:false,down:[],deltas:{},clock:0,manual:0,metrics:null,t0:0,
        cycle:1,bda:null,bdaApplied:false,carry:{succ:0,risk:0},baseNow:null,feed:[],live:{}};
@@ -1055,6 +1139,43 @@ var HYD={
 };
 var HYDEFF={battery:[-5,5,3],comms:[-6,7,2],report:[-3,4,6]};
 var HYDKEYS=['battery','comms','report'];
+
+/* =========================================================
+   유무인 통합전장(MUM-T) 자산 · 이기종 원시 텔레메트리
+   ========================================================= */
+var MUMDEF=[
+  {id:'mdr',nm:'공·정찰 드론 편대',en:'UAS ×4',ty:'drone',proto:'MAVLink v2',schema:'UAS-12',nf:12,
+   raw:'battery=87% · alt=1,180m · 4기 편조',
+   st:[['배터리',87],['링크',96],['편성','4기'],['상태','임무 중']],
+   imp:{battery:'배터리 15% · 임계 초과'}},
+  {id:'helo',nm:'전술항공',en:'AH-1S',ty:'helo',proto:'STANAG 4586',schema:'AIR-08',nf:8,
+   raw:'fuel=78% · alt=350ft · gun=20mm',
+   st:[['연료',78],['링크',94],['무장','70mm×14'],['상태','대기']],
+   imp:{comms:'링크 30% · 표적 공유 중단',report:'착륙장 차단 · 재출격 불가'}},
+  {id:'qrd',nm:'사족보행 로봇',en:'UGV-LEG',ty:'quad',proto:'ROS2 DDS',schema:'UGV-15',nf:15,
+   raw:'joint=12 · lidar=10Hz · batt=72%',
+   st:[['배터리',72],['관절','12축'],['링크',91],['상태','정찰']],
+   imp:{comms:'링크 30% · 자율 복귀',report:'통행 차단 · 경로 이탈'}},
+  {id:'ugv',nm:'무인수색차량',en:'UGV-W',ty:'ugv',proto:'ROS2 DDS',schema:'UGV-11',nf:11,
+   raw:'speed=0 · EO/IR=on · batt=81%',
+   st:[['배터리',81],['센서',88],['링크',93],['상태','전개']],
+   imp:{comms:'링크 30% · 원격 조종 불가',report:'도로 차단 · 우회 불가'}},
+  {id:'wp',nm:'워리어 플랫폼 분대',en:'WP ×9',ty:'warrior',proto:'생체·전술망',schema:'SOL-06',nf:6,
+   raw:'HR=82 · SpO₂=97 · 9명 · 탄약 88%',
+   st:[['생체',96],['탄약',88],['위치','정확'],['상태','경계']],
+   imp:{comms:'생체·위치 보고 8초 지연'}},
+  {id:'sho',nm:'대드론 방공차량',en:'SHORAD',ty:'shorad',proto:'STANAG 4609',schema:'ADA-09',nf:9,
+   raw:'track=2 · radar=활성 · 전력 93%',
+   st:[['전력',93],['탄약',86],['링크',95],['상태','감시']],
+   imp:{comms:'추적 공유 지연 · 교전 제한'}}
+];
+var MUMPOS={
+  drone:[[300,116],[338,58],[46,206],[58,384],[108,246],[330,330]],
+  supply:[[286,120],[336,60],[46,206],[240,300],[120,250],[272,352]],
+  jam:[[292,112],[344,64],[46,206],[52,410],[150,268],[352,320]]
+};
+function mumProtoCount(){var p={},n=0,i;for(i=0;i<MUMDEF.length;i++){if(!p[MUMDEF[i].proto]){p[MUMDEF[i].proto]=1;n++;}}return n;}
+function mumFields(){var n=0,i;for(i=0;i<MUMDEF.length;i++)n+=MUMDEF[i].nf;return n;}
 function hydActive(){return (S.hyd.battery||S.hyd.comms||S.hyd.report)?1:0;}
 function hydOn(){return S.mode==='runtime'&&hydActive();}
 function blockOf(c){
@@ -1096,8 +1217,14 @@ function rebuildExtra(){
   var a=sc().add||{};
   if(S.mods.reinforce>0&&a.reinforce)S.extra.push(a.reinforce);
   if(S.mods.jam>0&&a.jam)S.extra.push(a.jam);
+  var mp=MUMPOS[S.scen]||MUMPOS.drone;
+  S.mumt=MUMDEF.map(function(d,i){
+    var p=mp[i]||[60,200];
+    return {id:d.id,nm:d.nm,en:d.en,ty:d.ty,x:p[0],y:p[1],st:d.st,
+            src:d.proto+' · '+((sc().t)||'04:12')+':5'+(i%6),proto:d.proto,schema:d.schema,raw:d.raw,nf:d.nf,imp:d.imp,mmt:1};
+  });
 }
-function allNodes(){return sc().nodes.concat(S.extra);}
+function allNodes(){return sc().nodes.concat(S.mumt||[],S.extra);}
 function nodeById(id){var n=allNodes();for(var i=0;i<n.length;i++)if(n[i].id===id)return n[i];return null;}
 function firstNodeId(){var n=sc().nodes;for(var i=0;i<n.length;i++)if(n[i].ty==='bn')return n[i].id;return n[0].id;}
 
@@ -1108,8 +1235,8 @@ function statsOf(n){
     if(typeof v==='number'&&typeof d[i]==='number')v=clamp(v+d[i],0,100);
     if(typeof d[i]==='string')v=d[i];
     if(S.mods.jam>0&&n.ty!=='threat'&&n.ty!=='jam'&&s[0]==='통신'&&v==='정상')v='저하';
-    if(S.hyd.battery&&n.ty==='uav'&&s[0]==='배터리')v=15;
-    if(S.hyd.comms&&n.ty!=='threat'&&n.ty!=='jam'&&s[0]==='통신'&&v==='정상')v='저하';
+    if(S.hyd.battery&&(n.ty==='uav'||n.id==='mdr')&&s[0]==='배터리')v=15;
+    if(S.hyd.comms&&n.ty!=='threat'&&n.ty!=='jam'&&(s[0]==='통신'||s[0]==='링크')&&v==='정상')v='저하';
     return [s[0],v];
   });
 }
@@ -1260,8 +1387,44 @@ function renderRoutes(){
   }
   $('#routes').innerHTML=r;
 }
+function qdrone(x,y,s){
+  return '<g transform="translate('+x+','+y+') scale('+s+')">'+
+    '<path d="M-5,0 h10 M0,-5 v10" stroke="#37e0cf" stroke-width="1.5" stroke-linecap="round"/>'+
+    '<circle r="5.6" fill="none" stroke="rgba(55,224,207,.55)" stroke-width=".9"/></g>';
+}
 function symMarkup(n){
   var t=n.ty;
+  if(t==='drone'){
+    return qdrone(-11,-6,.85)+qdrone(4,-12,.85)+qdrone(11,3,.85)+qdrone(-2,9,.85);
+  }
+  if(t==='helo'){
+    return '<ellipse class="symbox" rx="11" ry="5" transform="rotate(-14)"/>'+
+      '<path d="M-14,-8 H14" stroke="#37e0cf" stroke-width="1.7" stroke-linecap="round"/>'+
+      '<path d="M0,-8 V-2" stroke="#37e0cf" stroke-width="1.3"/>'+
+      '<path d="M-12,0 L-19,-4" stroke="#37e0cf" stroke-width="1.5" stroke-linecap="round"/>';
+  }
+  if(t==='quad'){
+    return '<rect class="symbox" x="-8" y="-6" width="16" height="12" rx="2.5"/>'+
+      '<path d="M-8,-4 L-13,4 M8,-4 L13,4 M-8,4 L-13,-4 M8,4 L13,-4" stroke="#37e0cf" stroke-width="1.5" fill="none"/>'+
+      '<circle r="2.6" fill="#37e0cf"/>';
+  }
+  if(t==='ugv'){
+    return '<rect class="symbox" x="-13" y="-7" width="26" height="14" rx="3"/>'+
+      '<circle cx="-8" cy="8" r="2.6" fill="#0b2430" stroke="#37e0cf" stroke-width="1.2"/>'+
+      '<circle cx="8" cy="8" r="2.6" fill="#0b2430" stroke="#37e0cf" stroke-width="1.2"/>'+
+      '<path d="M8,-7 V-14" stroke="#37e0cf" stroke-width="1.4"/><circle cx="8" cy="-15" r="2" fill="#37e0cf"/>';
+  }
+  if(t==='warrior'){
+    return '<rect class="symbox" x="-13" y="-9" width="26" height="18" rx="2.5"/>'+
+      '<circle cx="-6" cy="0" r="1.9" fill="#37e0cf"/><circle cx="0" cy="0" r="1.9" fill="#37e0cf"/>'+
+      '<circle cx="6" cy="0" r="1.9" fill="#37e0cf"/>';
+  }
+  if(t==='shorad'){
+    return '<rect class="symbox" x="-13" y="-8" width="26" height="16" rx="2.5"/>'+
+      '<path d="M-4,-8 a7,7 0 0 1 8,0" stroke="#37e0cf" stroke-width="1.3" fill="none"/>'+
+      '<path d="M-7,-8 a11,11 0 0 1 14,0" stroke="#37e0cf" stroke-width="1.3" fill="none"/>'+
+      '<circle cy="-12" r="1.8" fill="#37e0cf"/>';
+  }
   if(t==='threat'){
     return '<circle class="rng" r="'+(n.rng||40)+'"/>'+
       '<line class="vec" x1="0" y1="0" x2="'+(n.vec?n.vec[0]:0)+'" y2="'+(n.vec?n.vec[1]:0)+'"/>'+
@@ -1307,10 +1470,11 @@ function renderNodes(){
     var thr=(n.ty==='threat'||n.ty==='jam');
     var lp=S.live[n.id]||[n.x,n.y];
     var cls='node '+(thr?(n.ty==='jam'?'threat jam':'threat'):'friendly');
+    if(n.mmt)cls+=' mmt';
     if(S.sel===n.id)cls+=' sel';
     if(S.down.indexOf(n.id)>=0)cls+=' down';
-    if(S.hyd.battery&&n.ty==='uav')cls+=' alert';
-    var labY=(n.y<54)?29:(n.y>424?-24:29);
+    if(S.hyd.battery&&(n.ty==='uav'||n.id==='mdr'))cls+=' alert';
+    var labY=(n.y<54)?29:(n.y>424?-24:(n.mmt?23:29));
     h+='<g class="'+cls+'" data-id="'+n.id+'" transform="translate('+lp[0]+','+lp[1]+')">'+
        '<circle class="hit" r="34"/>'+
        (thr?'':'<circle class="halo" r="21"/>')+
@@ -1517,6 +1681,83 @@ function renderOnto(){
       (dyn.length?' <b>하이드레이션 '+dyn.length+'개 관계</b>가 실시간 단절·대체되었습니다.':'');
 }
 
+function renderLinks(){
+  var el=$('#links');
+  if(!el)return;
+  var bn=nodeById(firstNodeId());
+  if(!bn){el.innerHTML='';return;}
+  var h='',off=(S.mode==='runtime'&&S.hyd.comms)?' off':'';
+  (S.mumt||[]).forEach(function(n){
+    h+='<path class="dlink'+off+'" d="M'+n.x+','+n.y+' L'+bn.x+','+bn.y+'"/>';
+  });
+  el.innerHTML=h;
+}
+function normRowsData(){
+  var out=[];
+  (S.mumt||[]).forEach(function(n,i){
+    var d=MUMDEF[i];
+    if(!d)return;
+    var ev=null;
+    if(S.hyd.battery&&d.imp.battery)ev='battery';
+    else if(S.hyd.report&&d.imp.report)ev='report';
+    else if(S.hyd.comms&&d.imp.comms)ev='comms';
+    out.push({n:n,d:d,ev:ev});
+  });
+  return out;
+}
+function renderNorm(){
+  var flow=$('#normFlow'),rowsEl=$('#normRows'),foot=$('#normFoot'),stateEl=$('#normState');
+  if(!flow||!rowsEl)return;
+  var act=hydActive(),dyn=0;
+  if(S.mode==='runtime')HYDKEYS.forEach(function(k){if(S.hyd[k])dyn+=HYD[k].rels.length;});
+  if(stateEl)stateEl.textContent=mumProtoCount()+'종 · '+MUMDEF.length+'자산';
+  var ad=act?' act':'';
+  var actTxt=(S.mode==='runtime')
+    ? (allNodes().length+'개체 · '+(sc().rels.length+dyn)+'관계'+(dyn?' · 단절 '+dyn:''))
+    : (allNodes().length+'개체 · <정지> 재구성 없음');
+  flow.innerHTML=
+    '<div class="fstep on'+ad+'"><b>01</b><span>HYDRATION</span><i>원시 텔레메트리 '+MUMDEF.length+'종 수신</i></div>'+
+    '<div class="farrow">→</div>'+
+    '<div class="fstep on"><b>02</b><span>NORMALIZE</span><i>스키마 v2.1 · '+mumFields()+'필드 매핑</i></div>'+
+    '<div class="farrow">→</div>'+
+    '<div class="fstep on'+ad+'"><b>03</b><span>ACTIVATE ONTOLOGY</span><i>'+actTxt+'</i></div>';
+  rowsEl.innerHTML=normRowsData().map(function(r){
+    var bad=!!r.ev;
+    var txt=bad?r.d.imp[r.ev]:'정상 수신';
+    var raw=r.d.raw;
+    if(r.ev==='battery'&&r.d.id==='mdr')raw='battery=87% → 15% · 임계 40% 미달';
+    if(r.ev==='comms')raw=r.d.raw+' → 링크 30%';
+    if(r.ev==='report')raw=r.d.raw+' → 통행로 폐쇄';
+    return '<div class="nrow'+(bad?' bad':'')+'">'+
+      '<span class="pr">'+esc(r.d.proto)+'</span>'+
+      '<span class="nm">'+esc(r.d.nm)+'<small>'+esc(r.d.en)+'</small></span>'+
+      '<span class="stt'+(bad?' bad':'')+'">'+(bad?'⚠ ':'✓ ')+esc(txt)+'</span>'+
+      '<span class="raw">'+esc(raw)+'</span></div>';
+  }).join('');
+  if(foot){
+    var protos=[];
+    MUMDEF.forEach(function(d){if(protos.indexOf(d.proto)<0)protos.push(d.proto);});
+    foot.innerHTML='표준 온톨로지 스키마 <b>v2.1</b> — '+protos.map(function(p){return esc(p);}).join(' · ')+
+      ' → 개체 <b>'+allNodes().length+'</b> · 관계 <b>'+(sc().rels.length+dyn)+'</b> 활성'+
+      (dyn?' · 하이드레이션으로 관계 <b>'+dyn+'</b> 단절·대체':(S.mode!=='runtime'&&act?' · <b>대시보드: 정규화만, 관계 재구성 없음</b>':''));
+  }
+}
+
+/* ---------- 3계층 온톨로지 ---------- */
+function renderStack(){
+  var el=$('#stack');
+  if(!el)return;
+  var dyn=0;
+  if(S.mode==='runtime')HYDKEYS.forEach(function(k){if(S.hyd[k])dyn+=HYD[k].rels.length;});
+  var rels=sc().rels.length+dyn;
+  var st=hydStats();
+  var rec=(S.mode==='runtime'&&st.best)?('추천 제'+(st.best.i+1)+'안'):'3안 비교';
+  el.innerHTML=
+    '<button class="tier t3" data-tier="wield"><span class="tl">L3</span><span class="tt"><b>WIELD ONTOLOGY</b><i>지휘관 대시보드 · COP · COA · MCP · BDA 폐루프</i></span><span class="tv">'+allNodes().length+'개체 · '+rec+'</span></button>'+
+    '<button class="tier t2" data-tier="activate"><span class="tl">L2</span><span class="tt"><b>ACTIVATE ONTOLOGY</b><i>이벤트 → 개체·관계 활성화 · 방책 가용성/우선순위</i></span><span class="tv">'+rels+'관계'+(dyn?' · 단절 '+dyn:'')+(dyn?'':(hydActive()?' · 정지':''))+'</span></button>'+
+    '<button class="tier t1" data-tier="hydrate"><span class="tl">L1</span><span class="tt"><b>HYDRATE ONTOLOGY</b><i>유무인 원시 텔레메트리 수신 · 표준 스키마 정규화</i></span><span class="tv">'+mumProtoCount()+'종 · '+mumFields()+'필드</span></button>';
+}
+
 /* ---------- 실시간 하이드레이션 ---------- */
 function renderHyd(){
   var card=$('#cardHyd');
@@ -1553,6 +1794,12 @@ function renderHyd(){
   var st=hydStats();
   var nrel=0;
   on.forEach(function(k){nrel+=HYD[k].rels.length;});
+  var ah=$('#actHead');
+  if(ah){
+    ah.className='acthead on';
+    ah.innerHTML='L2 ACTIVATE · 관계 재구성 <b>'+nrel+'건</b> · 실행 불가 <b>'+st.dead.length+'안</b>'+
+      (st.best?' · 추천 <b>제'+(st.best.i+1)+'안</b>':' · <b>가용 0</b>');
+  }
   var body=on.map(function(k){return HYD[k].ctx;}).join(' ');
   var tail=st.best
     ? '실행 가능 <b>'+st.live.length+'안</b> · 실행 불가 <b>'+st.dead.length+'안</b> — <b>제'+(st.best.i+1)+'안 '+esc(st.best.c.nm)+'</b>으로 추천을 자동 전환했습니다.'
@@ -1698,8 +1945,8 @@ function renderInject(){
 }
 
 function render(){
-  renderChips();renderMode();renderBrief();renderRoutes();renderNodes();renderStat();
-  renderPipe();renderCOA();renderOnto();renderInject();renderHyd();renderHydMap();
+  renderChips();renderMode();renderBrief();renderRoutes();renderLinks();renderNodes();renderStat();
+  renderPipe();renderCOA();renderOnto();renderInject();renderHyd();renderHydMap();renderNorm();renderStack();
 }
 
 /* =========================================================
@@ -2349,6 +2596,12 @@ $('#hydBtns').addEventListener('click',function(e){
   if(b)toggleHyd(b.getAttribute('data-hyd'));
 });
 $('#hydReset').addEventListener('click',hydReset);
+$('#stack').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('.tier'):null;
+  if(!b)return;
+  var t=b.getAttribute('data-tier');
+  scrollToEl(t==='wield'?'#cardMap':(t==='activate'?'#cardHyd':'#cardNorm'));
+});
 
 $$('.tabbtn').forEach(function(b){
   b.addEventListener('click',function(){
