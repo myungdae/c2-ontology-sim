@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050a10">
+<meta name="color-scheme" content="dark">
+<title>대대급 C2 지휘결심 시뮬레이션</title>
+<style>
+:root{
+  --bg:#050a10; --p1:#08131d; --p2:#0a1a27;
+  --line:rgba(104,178,196,.16); --line2:rgba(104,178,196,.34);
+  --cyan:#37e0cf; --cyan2:#93f7e8; --green:#79f2a5; --amber:#ffb648; --red:#ff4f61;
+  --ink:#e2f3f7; --dim:#86a4b1; --dim2:#5d7885;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --cond:'Barlow Condensed','Pretendard',-apple-system,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:#050a10;color-scheme:dark;-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);
+  font:15px/1.55 'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  background:radial-gradient(900px 460px at 50% -12%, rgba(20,86,102,.34), transparent 70%), #050a10;
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:repeating-linear-gradient(0deg, rgba(120,220,235,.03) 0 1px, transparent 1px 3px);
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cond{font-family:var(--cond);text-transform:uppercase;letter-spacing:.13em;font-weight:500}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.tiny{font-size:10.5px;color:var(--dim2)}
+a{color:inherit}
+
+/* ---------- sticky top ---------- */
+.sticky{position:sticky;top:0;z-index:40}
+.top{
+  background:linear-gradient(180deg,rgba(6,14,21,.99),rgba(6,14,21,.93));
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  padding:calc(7px + env(safe-area-inset-top)) 14px 7px;
+  box-shadow:0 12px 26px -22px #000;
+}
+.hb{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hunit{display:flex;align-items:center;gap:9px;min-width:0}
+.emblem{
+  width:30px;height:30px;flex:0 0 auto;border:1px solid rgba(55,224,207,.45);border-radius:7px;
+  display:grid;place-items:center;background:linear-gradient(160deg,rgba(55,224,207,.18),rgba(55,224,207,.02));
+  box-shadow:0 0 14px -6px rgba(55,224,207,.9) inset;
+}
+.emblem svg{width:18px;height:18px;display:block}
+.hlabel{font-size:9.5px;color:var(--dim2);letter-spacing:.16em}
+.hname{font-size:14.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.hname span{font-size:10px;color:var(--dim);letter-spacing:.14em;font-weight:500;margin-left:4px}
+.hright{text-align:right;flex:0 0 auto}
+.clock{font-size:15px;color:var(--cyan2);letter-spacing:.02em;line-height:1.15;text-shadow:0 0 12px rgba(55,224,207,.35)}
+.dtg{font-size:9px;color:var(--dim2);letter-spacing:.09em}
+
+/* ---------- mode bar ---------- */
+.modebar{
+  display:flex;align-items:center;gap:8px;padding:6px 12px 7px;
+  background:rgba(6,14,21,.97);border-bottom:1px solid var(--line);
+}
+.seg{display:flex;flex:0 0 auto;gap:3px;padding:3px;border:1px solid var(--line);border-radius:9px;background:#050d14}
+.segbtn{
+  display:flex;align-items:center;gap:5px;padding:5px 9px;border-radius:6px;
+  font-size:11.5px;color:var(--dim2);white-space:nowrap;letter-spacing:-.01em;transition:.16s;
+}
+.segbtn .dotg{width:5px;height:5px;border-radius:50%;background:#3a525e}
+.segbtn.on{color:#04140f;background:linear-gradient(180deg,#4af0d8,#20b3a2);font-weight:700}
+.segbtn.on .dotg{background:#04140f;box-shadow:0 0 0 2px rgba(4,20,15,.15)}
+.segbtn.on.dash{background:linear-gradient(180deg,#ffd27a,#e8a02e);color:#221302}
+.segbtn.on.dash .dotg{background:#221302}
+.modehint{
+  font-size:10px;color:var(--dim2);line-height:1.35;flex:1 1 auto;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:none;
+}
+.modehint b{color:var(--cyan);font-weight:600}
+@media(min-width:780px){.modehint{display:block}}
+.comms{
+  display:flex;align-items:center;gap:5px;padding:5px 9px;border:1px solid rgba(55,224,207,.35);
+  border-radius:999px;font-size:10.5px;color:var(--cyan2);background:rgba(10,30,38,.85);flex:0 0 auto;
+  margin-left:auto;transition:.16s;white-space:nowrap;
+}
+.comms .led{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 2.6s ease-in-out infinite}
+.comms .cl{font-family:var(--mono);font-size:9px;letter-spacing:.1em;font-weight:600}
+.comms .cs{font-size:9.5px;color:var(--dim)}
+.comms.edge{border-color:rgba(255,182,72,.55);color:#ffd08a}
+.comms.edge .led{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+@media(min-width:780px){.comms{margin-left:0}}
+
+/* ---------- scenarios ---------- */
+.scenbar{
+  display:flex;gap:7px;padding:8px 12px;overflow-x:auto;scrollbar-width:none;
+  background:rgba(5,11,17,.96);border-bottom:1px solid var(--line);
+}
+.scenbar::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:6px 10px;
+  border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--dim);
+  white-space:nowrap;transition:.16s;background:rgba(10,26,39,.6);
+}
+.chip i{font-style:normal;font-family:var(--mono);font-size:9px;opacity:.65}
+.chip.on{color:#03130f;background:linear-gradient(180deg,#4bf0d9,#22b6a5);border-color:#5ff3dc;font-weight:700;box-shadow:0 0 18px -6px rgba(55,224,207,.85)}
+
+/* ---------- layout ---------- */
+.app{max-width:1480px;margin:0 auto;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;padding:11px 11px 0}
+.col{min-width:0;display:flex;flex-direction:column;gap:11px}
+@media(max-width:919px){
+  main>.col:first-of-type{display:contents}
+  #cardMap{order:1}#pipeCard{order:2}#side{order:3}#cardStat{order:4}#cardInj{order:5}
+}
+@media(min-width:920px){
+  main{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:14px;padding:14px 16px 0;align-items:start}
+  .col{gap:14px}
+}
+
+.card{
+  background:linear-gradient(180deg,#0a1724,#08131c);
+  border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  box-shadow:0 16px 34px -30px #000;
+}
+.card-h{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 11px;border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,rgba(24,74,90,.28),rgba(24,74,90,0));
+}
+.card-h h2{
+  margin:0;font-size:12px;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:6px;
+}
+.card-h h2 .cond{font-size:9.5px;color:var(--dim2);font-weight:500;letter-spacing:.16em}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.dot.live{animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ---------- map ---------- */
+.mapwrap{position:relative;padding:0;background:#061019}
+#map{display:block;width:100%;height:auto;max-height:58vh}
+@media(min-width:920px){#map{max-height:70vh}}
+.mapbadge{
+  position:absolute;left:9px;top:9px;display:none;align-items:center;gap:5px;
+  padding:3px 7px;border-radius:5px;font-family:var(--mono);font-size:9.5px;letter-spacing:.02em;
+  color:#03130f;background:linear-gradient(180deg,#6bf7c2,#2fbf8f);box-shadow:0 4px 14px -6px rgba(0,0,0,.9);
+}
+.mapbadge.show{display:flex}
+.legend{display:flex;flex-wrap:wrap;gap:10px;padding:6px 11px;border-top:1px solid var(--line);font-size:10.5px;color:var(--dim2)}
+.legend span{display:flex;align-items:center;gap:4px}
+.legend i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.legend i.f{background:var(--cyan);box-shadow:0 0 6px var(--cyan)}
+.legend i.t{background:var(--red);box-shadow:0 0 6px var(--red)}
+.legend i.z{background:transparent;border:1px dashed rgba(255,79,97,.7)}
+.legend i.m{width:12px;height:2px;border-radius:0;background:var(--amber)}
+
+/* svg */
+.ctr{fill:none;stroke:#2d6b7b;stroke-width:.8;opacity:.5}
+.ctr2{fill:none;stroke:#2d6b7b;stroke-width:.6;opacity:.32}
+.river{fill:none;stroke:#0f3a4f;stroke-width:8;opacity:.75}
+.river2{fill:none;stroke:#1b5f7d;stroke-width:2.4;opacity:.55}
+.msr{fill:none;stroke:#ffb648;stroke-width:2.2;stroke-dasharray:8 4;opacity:.62}
+.alt{fill:none;stroke:#79f2a5;stroke-width:1.6;stroke-dasharray:3 4;opacity:.5}
+.rl{font-family:var(--mono);font-size:6.4px;fill:#c9902f;letter-spacing:.12em;opacity:.9}
+.rl.g{fill:#5ec489}
+.zone{font-family:var(--cond);font-size:7px;fill:#ff8a95;letter-spacing:.28em;opacity:.55}
+.zone.fr{fill:#5fd8c8;opacity:.42}
+.br{fill:#0b2430;stroke:#c9902f;stroke-width:.7;opacity:.9}
+.node{cursor:pointer}
+.node .symbox{fill:rgba(9,26,36,.92);stroke:#37e0cf;stroke-width:1.5}
+.node .symt{font-family:var(--mono);font-size:6.4px;fill:#8ff5e8;text-anchor:middle;font-weight:700}
+.node .halo{fill:rgba(55,224,207,.14);stroke:none}
+.node .hit{fill:transparent}
+.node .nlab{
+  font-family:'Pretendard',sans-serif;font-size:10px;fill:#bfe6ee;text-anchor:middle;
+  paint-order:stroke;stroke:#04101a;stroke-width:2.6px;stroke-linejoin:round;pointer-events:none;
+}
+.node.threat .symbox,.node.threat .diamond{fill:rgba(51,10,16,.85);stroke:#ff4f61;stroke-width:1.5}
+.node.threat .nlab{fill:#ffb3ba}
+.node.threat .rng{fill:rgba(255,79,97,.09);stroke:rgba(255,79,97,.5);stroke-width:.9;stroke-dasharray:3 3;animation:rngp 3.6s ease-in-out infinite}
+@keyframes rngp{0%,100%{opacity:.5}50%{opacity:1}}
+.node.threat .vec{stroke:#ff4f61;stroke-width:1.2;stroke-dasharray:4 3;opacity:.85;marker-end:url(#arw)}
+.node.jam .hexb{fill:rgba(60,20,8,.8);stroke:#ff8a4f;stroke-width:1.4}
+.node .sweep{fill:rgba(55,224,207,.32);transform-origin:0 0;animation:spin 3.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.node.sel .halo{fill:none;stroke:#93f7e8;stroke-width:1.2;stroke-dasharray:2.5 2.5;animation:spin 9s linear infinite}
+.node.sel .symbox,.node.sel .diamond,.node.sel .hexb{stroke:#ffffff;stroke-width:2}
+.node.down{opacity:.32}
+.node.down .kx{stroke:#ff4f61;stroke-width:2}
+.pv{fill:none;stroke:#93f7e8;stroke-width:1.4;stroke-dasharray:5 4;opacity:.9;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-18}}
+.pvring{fill:none;stroke:#ffb648;stroke-width:1.2;stroke-dasharray:3 3;opacity:.75}
+.hudt{font-family:var(--mono);font-size:6px;fill:#5f8794;letter-spacing:.1em}
+.hudl{stroke:#5f8794;stroke-width:.8;opacity:.8}
+.trace{fill:none;stroke:#37e0cf;stroke-width:1;opacity:.35;stroke-dasharray:2 3}
+
+/* ---------- pipeline ---------- */
+.pipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:9px 10px;border-top:1px solid var(--line);background:rgba(6,16,24,.6)}
+@media(min-width:920px){.pipe{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(min-width:920px){.pstep{font-size:9.5px;gap:3px;padding:5px 4px}}
+.pstep{
+  display:flex;align-items:center;gap:5px;padding:5px 6px;border:1px solid var(--line);border-radius:6px;
+  font-size:10.5px;color:var(--dim2);background:rgba(8,20,30,.7);min-width:0;
+}
+.pstep b{font-family:var(--mono);font-size:8.5px;opacity:.6;font-weight:500}
+.pstep span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pstep.on{color:#03130f;background:linear-gradient(180deg,#4bf0d9,#25b9a7);border-color:#5ff3dc;font-weight:700}
+.pstep.on b{opacity:.8}
+.pstep.act{color:#221302;background:linear-gradient(180deg,#ffd27a,#eda52f);border-color:#ffd27a;font-weight:700;animation:blink 1.4s ease-in-out infinite}
+.pstep.off{opacity:.4;border-style:dashed}
+.pmsg{padding:0 11px 9px;font-size:10.5px;color:var(--dim2);line-height:1.4}
+.pmsg b{color:var(--amber);font-weight:600}
+
+/* ---------- node status ---------- */
+.nstat-h{display:flex;align-items:center;gap:7px;padding:9px 11px 6px;flex-wrap:wrap}
+.tag{
+  font-family:var(--mono);font-size:9px;font-weight:700;padding:2px 5px;border-radius:4px;
+  background:rgba(55,224,207,.14);color:var(--cyan2);border:1px solid rgba(55,224,207,.3);
+}
+.tag.t{background:rgba(255,79,97,.14);color:#ffb3ba;border-color:rgba(255,79,97,.35)}
+.nstat-h b{font-size:13.5px}
+.nstat-h .coord{margin-left:auto;font-size:9.5px;color:var(--dim2)}
+.bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 13px;padding:2px 11px 8px}
+@media(min-width:920px){.bars{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bstat{min-width:0}
+.bstat .bl{display:block;font-size:9.5px;color:var(--dim2);letter-spacing:.05em}
+.bstat .bv{font-family:var(--mono);font-size:12px;font-weight:600;color:#d6eef4}
+.bstat .bb{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.07);margin-top:3px;overflow:hidden}
+.bstat .bb u{display:block;height:100%;border-radius:2px;text-decoration:none;transition:width .5s ease}
+.nsrc{padding:0 11px 9px;font-size:9.5px;color:var(--dim2);font-family:var(--mono)}
+
+/* ---------- inject ---------- */
+.injrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:9px 10px}
+.inj{
+  text-align:left;padding:9px 10px;border:1px solid rgba(255,79,97,.3);border-radius:9px;
+  background:linear-gradient(180deg,rgba(255,79,97,.13),rgba(255,79,97,.03));transition:.16s;
+}
+.inj b{display:block;font-size:12.5px;color:#ffc3c9;margin-bottom:1px}
+.inj span{display:block;font-size:9.5px;color:var(--dim2);line-height:1.35}
+.inj:active{transform:scale(.985)}
+.inj.used{opacity:.45;border-color:var(--line)}
+.inj:disabled{cursor:default}
+.resetbtn{margin-left:auto;font-size:10px;color:var(--dim);border:1px solid var(--line);padding:3px 7px;border-radius:5px}
+
+/* ---------- tabs / panels ---------- */
+.tabbar{display:flex;gap:5px;padding:3px;background:#071320;border:1px solid var(--line);border-radius:9px}
+.tabbtn{flex:1;padding:7px 4px;border-radius:6px;font-size:12px;color:var(--dim2);text-align:center}
+.tabbtn.on{color:#04140f;background:linear-gradient(180deg,#4af0d8,#22b6a5);font-weight:700}
+.panel.off{display:none}
+@media(min-width:920px){.panel.off{display:block}.tabbar{display:none}}
+
+/* ---------- COA ---------- */
+.modebox{padding:9px 11px;font-size:11px;line-height:1.5;border-bottom:1px solid var(--line);background:rgba(8,20,30,.55)}
+.modebox b{display:block;font-size:11.5px;margin-bottom:2px}
+.modebox.dash b{color:var(--amber)}
+.modebox.run b{color:var(--cyan)}
+.modebox p{margin:0;color:var(--dim)}
+.coas{display:flex;flex-direction:column;gap:8px;padding:10px}
+.coa{
+  border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:rgba(9,22,32,.85);
+  transition:.16s;position:relative;cursor:pointer;
+}
+.coa:active{transform:scale(.995)}
+.coa.on{border-color:rgba(55,224,207,.75);background:linear-gradient(180deg,rgba(24,86,92,.5),rgba(9,22,32,.9));box-shadow:0 0 0 1px rgba(55,224,207,.25),0 0 22px -12px rgba(55,224,207,.9)}
+.coa.frozen{opacity:.72}
+.coa-h{display:flex;align-items:center;gap:8px}
+.rk{font-family:var(--mono);font-size:10px;color:var(--dim2);border:1px solid var(--line);border-radius:4px;padding:1px 4px}
+.coa.on .rk{color:var(--cyan);border-color:rgba(55,224,207,.5)}
+.cnt{min-width:0;flex:1}
+.cnt b{display:block;font-size:13.5px;line-height:1.25}
+.cnt .en{font-family:var(--cond);font-size:9.5px;letter-spacing:.14em;color:var(--dim2)}
+.rec{
+  font-size:9px;font-weight:700;color:#221302;background:linear-gradient(180deg,#ffd27a,#eda52f);
+  padding:2px 5px;border-radius:4px;white-space:nowrap;
+}
+.pick{width:13px;height:13px;border-radius:50%;border:1px solid var(--line2);flex:0 0 auto;position:relative}
+.coa.on .pick{border-color:var(--cyan);background:radial-gradient(circle,var(--cyan) 0 40%,transparent 45%)}
+.cdesc{margin:6px 0 8px;font-size:11.5px;line-height:1.45;color:#a7c3cd}
+.mets{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
+.met{min-width:0}
+.met span{display:block;font-size:9px;color:var(--dim2);letter-spacing:.04em}
+.met b{font-family:var(--mono);font-size:14px;font-weight:600;color:#dff4f8;display:block;line-height:1.2}
+.met b small{font-size:9px;color:var(--dim2);margin-left:1px;font-weight:500}
+.met.suc b{color:var(--green)}
+.met i{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.07);margin-top:3px;overflow:hidden}
+.met i u{display:block;height:100%;background:linear-gradient(90deg,#2fa87f,#79f2a5);text-decoration:none;transition:width .5s}
+.met.r-l b{color:var(--dim)}
+.met.r-m b{color:var(--amber)}
+.met.r-h b{color:var(--red)}
+.assets{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.assets span{font-size:9.5px;color:var(--dim);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+
+/* ---------- approve ---------- */
+.approve{padding:10px 11px 11px;border-top:1px solid var(--line);background:rgba(6,16,24,.6)}
+.apmeta{display:flex;align-items:baseline;justify-content:space-between;font-size:10.5px;color:var(--dim2);margin-bottom:6px;gap:8px}
+.apmeta b{color:var(--ink);font-size:11.5px;text-align:right}
+.go{
+  width:100%;padding:12px;border-radius:9px;font-size:14px;font-weight:800;letter-spacing:-.01em;
+  color:#03130f;background:linear-gradient(180deg,#5cf3db,#1fb2a0);
+  border:1px solid #7bf9e5;box-shadow:0 6px 22px -12px rgba(55,224,207,.95);
+  display:flex;align-items:center;justify-content:center;gap:7px;transition:.16s;
+}
+.go:disabled{opacity:.42;box-shadow:none;background:#1d3a44;color:#8fb4bd;border-color:rgba(120,180,195,.3)}
+.go:not(:disabled):active{transform:translateY(1px)}
+.go.manual{background:linear-gradient(180deg,#ffd27a,#e3a02c);border-color:#ffe2a1;box-shadow:0 6px 22px -14px rgba(255,182,72,.9)}
+.gonote{margin:7px 0 0;font-size:9.5px;color:var(--dim2);line-height:1.4;text-align:center}
+
+/* ---------- result / KPIs ---------- */
+.result{padding:0 10px}
+.verdict{margin:10px 0 0;padding:10px 11px;border-radius:10px;border:1px solid;animation:fin .35s ease}
+@keyframes fin{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.verdict.good{border-color:rgba(121,242,165,.5);background:linear-gradient(180deg,rgba(36,120,80,.35),rgba(10,30,24,.7))}
+.verdict.warn{border-color:rgba(255,182,72,.5);background:linear-gradient(180deg,rgba(120,86,26,.32),rgba(30,24,10,.7))}
+.verdict.bad{border-color:rgba(255,79,97,.5);background:linear-gradient(180deg,rgba(120,30,42,.32),rgba(30,10,14,.7))}
+.vh{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+.vh .cond{font-size:9px;color:var(--dim2)}
+.vh b{font-size:15px}
+.verdict.good .vh b{color:var(--green)}
+.verdict.warn .vh b{color:var(--amber)}
+.verdict.bad .vh b{color:var(--red)}
+.verdict p{margin:0;font-size:11.5px;line-height:1.45;color:#b9d4dd}
+.vrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:7px;font-size:9.5px;color:var(--dim2)}
+.vrow b{font-family:var(--mono);color:#d9eff4;font-size:10.5px}
+
+.kpi{margin:9px 0 0;border:1px solid rgba(55,224,207,.28);border-radius:10px;overflow:hidden;background:rgba(6,22,28,.8)}
+.kpi-h{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:rgba(20,80,86,.4);border-bottom:1px solid rgba(55,224,207,.22)}
+.kpi-h .cond{font-size:9px;color:var(--cyan)}
+.kpi-h span.s{font-family:var(--mono);font-size:9px;color:var(--dim2)}
+.kpi-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:7px 10px;border-top:1px solid rgba(104,178,196,.1);font-size:10.5px}
+.kpi-row:first-of-type{border-top:0}
+.kpi-row .k{color:var(--dim)}
+.kpi-row .v{font-family:var(--mono);font-size:10.5px;color:#cfe9f0;text-align:right;white-space:nowrap}
+.kpi-row .v b{color:#fff;font-weight:600}
+.kpi-row .d{grid-column:1/-1;font-family:var(--mono);font-size:9.5px;color:var(--green);letter-spacing:.01em}
+.kpi-row .d.down{color:var(--green)}
+.kpi-row .d.bad{color:var(--dim2)}
+.kpi-row .d span{color:var(--dim2);font-family:'Pretendard',sans-serif}
+.kpi.empty p{margin:0;padding:9px 10px;font-size:10.5px;color:var(--dim2);line-height:1.45}
+
+/* ---------- log ---------- */
+.logcard{margin:0;border-top:1px solid var(--line);background:#03080c}
+.logh{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;border-bottom:1px solid rgba(104,178,196,.14);background:rgba(10,26,38,.7)}
+.logh .mono{font-size:9px;letter-spacing:.13em;color:var(--cyan);opacity:.85}
+.log{max-height:186px;overflow-y:auto;padding:7px 10px;font-family:var(--mono);font-size:10px;line-height:1.4;-webkit-overflow-scrolling:touch}
+.log .empty{color:var(--dim2);font-family:'Pretendard',sans-serif;font-size:10.5px;padding:4px 0;line-height:1.5}
+.ln{padding:3px 0;border-bottom:1px dashed rgba(104,178,196,.08);animation:fin .25s ease}
+.ln:last-child{border-bottom:0}
+.l1{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.l1 .t{color:#4f7683;font-size:9px}
+.l1 .p{color:var(--cyan2);word-break:break-all}
+.l1 .ack{margin-left:auto;color:var(--green);font-size:8.5px;border:1px solid rgba(121,242,165,.4);border-radius:3px;padding:0 3px}
+.l2{color:#8fb0bb;font-size:9.5px;margin-top:1px}
+.ln.sys .l1 .p{color:var(--amber)}
+.ln.man .l1 .p{color:#ffd27a}
+.ln.bad .l1 .p{color:#ff8a95}
+.hist{padding:8px 11px 10px;border-top:1px solid var(--line)}
+.hist h3{margin:0 0 5px;font-size:9.5px;color:var(--dim2);letter-spacing:.13em;font-family:var(--cond);text-transform:uppercase;font-weight:500}
+.hist .hrow{display:flex;gap:6px;align-items:baseline;font-size:10.5px;color:var(--dim);padding:2px 0}
+.hist .hrow b{color:#cfe8ee;font-weight:600}
+.hist .hrow .hr{margin-left:auto;font-family:var(--mono);font-size:9px;color:var(--dim2)}
+.hist .none{font-size:10.5px;color:var(--dim2)}
+
+/* ---------- ontology ---------- */
+.rels{display:flex;flex-direction:column;gap:7px;padding:10px 10px 4px}
+.rel{border:1px solid var(--line);border-radius:9px;padding:8px 9px;background:rgba(8,22,31,.8)}
+.rel-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ent{font-size:11px;color:#d8eef4;border:1px solid rgba(104,178,196,.28);border-radius:5px;padding:2px 6px;background:rgba(20,60,72,.45)}
+.arrow{display:flex;align-items:center;gap:3px;flex:1 1 40px;min-width:60px}
+.arrow i{font-style:normal;font-size:9px;color:var(--amber);white-space:nowrap;letter-spacing:.02em}
+.arrow .ln-a{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,182,72,.55),transparent);position:relative}
+.arrow .ln-a::after{content:'';position:absolute;right:-1px;top:-2.5px;border-left:4px solid rgba(255,182,72,.75);border-top:2.5px solid transparent;border-bottom:2.5px solid transparent}
+.rel-meta{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:9px;color:var(--dim2);font-family:var(--mono)}
+.rel-meta .src{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.conf{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.conf u{display:block;width:34px;height:3px;border-radius:2px;background:rgba(255,255,255,.08);text-decoration:none;overflow:hidden}
+.conf u s{display:block;height:100%;background:linear-gradient(90deg,#2fa87f,#79f2a5);text-decoration:none}
+.conf.low u s{background:linear-gradient(90deg,#b8791f,#ffb648)}
+.ontofoot{padding:8px 11px 11px;margin:0;font-size:9.5px;color:var(--dim2);line-height:1.5;border-top:1px solid rgba(104,178,196,.1)}
+.ontofoot b{color:var(--cyan);font-weight:600}
+
+/* ---------- BDA ---------- */
+.bda{margin:9px 0 0;border:1px solid rgba(255,182,72,.38);border-radius:10px;overflow:hidden;background:linear-gradient(180deg,rgba(40,28,10,.62),rgba(12,18,24,.75));animation:fin .35s ease}
+.bda-h{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 10px;background:rgba(96,66,14,.45);border-bottom:1px solid rgba(255,182,72,.25)}
+.bda-h .cond{font-size:9px;color:var(--amber);font-weight:600}
+.bda-h .s{font-family:var(--mono);font-size:9px;color:var(--dim2);white-space:nowrap}
+.bda-row{display:grid;grid-template-columns:74px 1fr;gap:6px;padding:6px 10px;border-top:1px solid rgba(255,182,72,.1);align-items:baseline}
+.bda-row:nth-of-type(2){border-top:0}
+.bda-row .k{color:var(--dim2);font-size:9.5px}
+.bda-row .v{color:#e2f3f7;font-size:11px;line-height:1.45}
+.bda-row .v b{color:#fff;font-weight:700}
+.bda-in{padding:8px 10px 10px;border-top:1px solid rgba(255,182,72,.28);background:rgba(8,18,24,.6)}
+.bda-in h4{margin:0 0 5px;font-size:9px;letter-spacing:.12em;color:var(--amber);font-family:var(--cond);text-transform:uppercase;font-weight:500}
+.bda-in ol{margin:0;padding-left:17px;font-size:10.5px;color:#a9c6d0;line-height:1.6}
+.bda-in ol b{color:var(--cyan2);font-family:var(--mono);font-size:10px;font-weight:600}
+.bda-btn{display:block;width:100%;margin-top:9px;padding:10px;border-radius:8px;font-size:12.5px;font-weight:800;color:#221302;background:linear-gradient(180deg,#ffd27a,#eda52f);border:1px solid #ffe2a1;box-shadow:0 6px 20px -14px rgba(255,182,72,.9)}
+.bda-btn:active{transform:translateY(1px)}
+.bda-skip{display:block;width:100%;margin-top:5px;font-size:10px;color:var(--dim2);text-align:center;padding:3px}
+.bda-done{padding:8px 10px;font-size:10.5px;color:var(--green);border-top:1px solid rgba(121,242,165,.3);background:rgba(12,38,28,.55);line-height:1.45}
+
+/* ---------- footer ---------- */
+.foot{padding:15px 12px calc(16px + env(safe-area-inset-bottom));text-align:center}
+.promptlink{
+  display:inline-flex;align-items:center;gap:6px;padding:10px 15px;border-radius:999px;
+  border:1px solid rgba(55,224,207,.4);background:linear-gradient(180deg,rgba(55,224,207,.14),rgba(55,224,207,.04));
+  color:var(--cyan2);font-size:12.5px;text-decoration:none;font-weight:600;
+}
+.disc{margin:9px 0 0;font-size:9.5px;color:#466270;line-height:1.5}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+  z-index:70;max-width:90vw;padding:9px 14px;border-radius:9px;font-size:12px;
+  background:rgba(10,30,40,.97);border:1px solid rgba(55,224,207,.5);color:#d9f6fb;
+  box-shadow:0 18px 40px -18px #000;opacity:0;pointer-events:none;transition:.25s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="sticky">
+    <header class="top">
+      <div class="hb">
+        <div class="hunit">
+          <div class="emblem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#37e0cf" stroke-width="1.6" stroke-linecap="round">
+              <path d="M12 2.6 20 6v6.2c0 4.3-3.4 7.6-8 9.2-4.6-1.6-8-4.9-8-9.2V6l8-3.4Z"/>
+              <path d="M8.6 12.2 11 14.6l4.6-4.9"/>
+            </svg>
+          </div>
+          <div>
+            <div class="hlabel cond">ROK ARMY · C2 CONSOLE</div>
+            <div class="hname">제1보병대대 <span class="cond">1ST INF BN</span></div>
+          </div>
+        </div>
+        <div class="hright">
+          <div class="clock mono" id="clock">04:12:00</div>
+          <div class="dtg mono">11DEC26 · KST</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="modebar">
+      <div class="seg" id="seg">
+        <button class="segbtn dash" data-mode="dash"><span class="dotg"></span>관제 대시보드</button>
+        <button class="segbtn on" data-mode="runtime"><span class="dotg"></span>런타임 온톨로지</button>
+      </div>
+      <div class="modehint" id="modeHint"></div>
+      <button class="comms" id="commsBtn" title="통신 상태 전환"><span class="led"></span><span class="cl">LINK</span><span class="cs">정상</span></button>
+    </div>
+
+    <div class="scenbar" id="scenbar" role="tablist" aria-label="전술 시나리오"></div>
+  </div>
+
+  <main>
+    <div class="col">
+      <section class="card" id="cardMap">
+        <div class="card-h">
+          <h2><span class="dot live"></span>전장상황도 <span class="cond">COP</span></h2>
+          <span class="mono tiny">GRID 38S MC · 1:50K</span>
+        </div>
+        <div class="mapwrap">
+          <svg id="map" viewBox="0 0 400 440" preserveAspectRatio="xMidYMid meet" xmlns:xlink="http://www.w3.org/1999/xlink" aria-label="대대 전장상황도">
+            <defs>
+              <pattern id="pgrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M20 0H0V20" fill="none" stroke="#2a5566" stroke-width=".5" opacity=".5"/>
+              </pattern>
+              <pattern id="pgrid2" width="100" height="100" patternUnits="userSpaceOnUse">
+                <rect width="100" height="100" fill="none" stroke="#3a7d90" stroke-width=".6" opacity=".45"/>
+              </pattern>
+              <pattern id="pthr" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="5" stroke="#ff4f61" stroke-width="1" opacity=".22"/>
+              </pattern>
+              <linearGradient id="genemy" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ff4f61" stop-opacity=".17"/>
+                <stop offset="1" stop-color="#ff4f61" stop-opacity="0"/>
+              </linearGradient>
+              <marker id="arw" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#ff4f61"/>
+              </marker>
+              <clipPath id="cl"><rect width="400" height="440"/></clipPath>
+            </defs>
+            <g clip-path="url(#cl)">
+              <rect width="400" height="440" fill="#061019"/>
+              <rect width="400" height="440" fill="url(#pgrid)"/>
+              <rect width="400" height="440" fill="url(#pgrid2)"/>
+              <rect width="400" height="98" fill="url(#genemy)"/>
+              <rect width="400" height="98" fill="url(#pthr)" opacity=".55"/>
+              <text class="zone" x="12" y="17">ENEMY AREA</text>
+              <text class="zone fr" x="12" y="433">FRIENDLY REAR</text>
+              <g>
+                <path class="ctr" d="M298,16 C356,32 382,78 366,126 C350,172 300,182 264,156 C230,132 236,80 260,50 C270,34 284,22 298,16 Z"/>
+                <path class="ctr2" d="M316,40 C354,55 366,92 351,120 C336,148 304,152 285,133 C265,112 273,80 291,62 C299,54 307,44 316,40 Z"/>
+                <path class="ctr2" d="M330,60 C355,72 359,98 349,116 C339,134 317,136 304,124 C291,111 296,88 308,76 C314,69 322,63 330,60 Z"/>
+                <path class="ctr" d="M56,148 C108,138 150,170 145,206 C140,242 93,257 60,236 C28,215 24,168 56,148 Z"/>
+                <path class="ctr2" d="M76,168 C106,164 127,184 123,205 C119,226 94,233 75,221 C56,209 55,177 76,168 Z"/>
+                <path class="ctr" d="M244,318 C304,308 352,340 350,380 C348,418 285,432 244,412 C208,392 200,340 244,318 Z"/>
+                <path class="ctr2" d="M262,340 C300,334 330,356 328,380 C326,404 288,412 264,400 C242,389 238,355 262,340 Z"/>
+              </g>
+              <path class="river" d="M-10,252 C60,232 100,264 150,246 C190,230 212,208 250,224 C300,246 350,224 410,242"/>
+              <path class="river2" d="M-10,252 C60,232 100,264 150,246 C190,230 212,208 250,224 C300,246 350,224 410,242"/>
+              <text class="rl" x="286" y="252" transform="rotate(6 286 252)">HOYANG-CHON</text>
+              <g id="routes"></g>
+              <g id="paths"></g>
+              <g id="nodes"></g>
+              <g>
+                <g transform="translate(374,28)">
+                  <circle r="10" fill="rgba(6,20,28,.7)" stroke="#2f6b7b" stroke-width=".8"/>
+                  <path d="M0,-7 L3,1 L0,-1.5 L-3,1 Z" fill="#37e0cf"/>
+                  <text class="hudt" y="18" text-anchor="middle">N</text>
+                </g>
+                <g transform="translate(298,424)">
+                  <path class="hudl" d="M0,0 h58 M0,-3 v6 M58,-3 v6"/>
+                  <text class="hudt" y="-6" text-anchor="middle">500 m</text>
+                </g>
+              </g>
+            </g>
+          </svg>
+          <div class="mapbadge" id="modeBadge">EDGE AI · 자체 추론</div>
+        </div>
+        <div class="legend">
+          <span><i class="f"></i>아군</span>
+          <span><i class="t"></i>위협</span>
+          <span><i class="z"></i>위협 반경</span>
+          <span><i class="m"></i>주보급로 MSR</span>
+          <span class="mono" id="gridNote" style="margin-left:auto">N 37°56' E 126°52'</span>
+        </div>
+        <p class="pmsg" id="brief"></p>
+      </section>
+
+      <section class="card" id="pipeCard">
+        <div class="card-h">
+          <h2>지휘결심 파이프라인 <span class="cond">KILL CHAIN</span></h2>
+          <span class="mono tiny" id="pipeState">대기</span>
+        </div>
+        <div class="pipe" id="pipe"></div>
+        <p class="pmsg" id="pipeMsg"></p>
+      </section>
+
+      <section class="card" id="cardStat">
+        <div class="card-h">
+          <h2>선택 개체 상태 <span class="cond">ENTITY</span></h2>
+          <span class="mono tiny">탭하여 확인</span>
+        </div>
+        <div class="nstat-h">
+          <span class="tag" id="ntag">BN</span>
+          <b id="nname">대대 지휘소</b>
+          <span class="coord mono" id="ncoord"></span>
+        </div>
+        <div class="bars" id="nbars"></div>
+        <div class="nsrc" id="nsrc"></div>
+      </section>
+
+      <section class="card" id="cardInj">
+        <div class="card-h">
+          <h2><span class="dot" style="background:var(--red);box-shadow:0 0 8px var(--red)"></span>상황 주입 <span class="cond">INJECT</span></h2>
+          <button class="resetbtn" id="resetBtn">초기화</button>
+        </div>
+        <div class="injrow">
+          <button class="inj" id="injReinforce"><b>＋ 적 증원 발생</b><span>위협 개체 추가 · 판단 재계산</span></button>
+          <button class="inj" id="injJam"><b>＋ 통신 두절</b><span>엣지 추론 전환 · 위험도 상승</span></button>
+        </div>
+        <p class="pmsg" id="injMsg">주입하면 온톨로지가 즉시 다시 계산됩니다.</p>
+      </section>
+    </div>
+
+    <div class="col" id="side">
+      <div class="tabbar" id="tabbar">
+        <button class="tabbtn on" data-tab="coa">지휘결심</button>
+        <button class="tabbtn" data-tab="onto">온톨로지 근거</button>
+      </div>
+
+      <section class="card panel" id="coaPanel">
+        <div class="card-h">
+          <h2>AI 에이전트 방책 <span class="cond">COA ×3</span></h2>
+          <span class="mono tiny" id="coaCond">조건 · 링크 정상</span>
+        </div>
+        <div class="modebox" id="modeBox"></div>
+        <div class="coas" id="coas"></div>
+        <div class="approve">
+          <div class="apmeta"><span>선택 방책</span><b id="apsel">미선택</b></div>
+          <button class="go" id="approveBtn" disabled>지휘관 승인 · MCP 실행</button>
+          <p class="gonote" id="goNote"></p>
+        </div>
+        <div class="result" id="result"></div>
+        <div class="bda" id="bda"></div>
+        <div class="hist" id="hist"></div>
+        <div class="logcard">
+          <div class="logh"><span class="mono">MCP COMMAND BUS</span><span class="mono tiny" id="logcount">0</span></div>
+          <div class="log" id="log"><div class="empty">대기 중 — 방책을 선택하고 [지휘관 승인 · MCP 실행]을 누르십시오.</div></div>
+        </div>
+      </section>
+
+      <section class="card panel off" id="ontoPanel">
+        <div class="card-h">
+          <h2>런타임 운영 온톨로지 <span class="cond">ONTO</span></h2>
+          <span class="mono tiny" id="ontoCount"></span>
+        </div>
+        <div class="rels" id="rels"></div>
+        <p class="ontofoot" id="ontofoot"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <a class="promptlink" href="prompt:C2 시뮬레이션 미니앱에 기능 추가하고 싶어요">＋ 이 시뮬레이션에 원하는 기능 말씀하기</a>
+    <p class="disc">시연용 프로토타입 · K-DEX 2026 LIG D&amp;A 부스 C2 콘셉트 참고<br>표시된 수치는 시나리오 가정값이며 실제 작전 데이터가 아닙니다.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s);};
+var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
+var MSR='M 204,452 L 209,360 Q 214,296 206,252 L 202,224 Q 196,186 186,148 L 178,58';
+
+/* =========================================================
+   시나리오 데이터
+   ========================================================= */
+var SCEN={
+drone:{
+  k:'drone', nm:'적 드론 침투', en:'HOSTILE UAS INCURSION', code:'OP IRON SENTINEL', t:'04:12',
+  brief:'적 정찰·자폭 드론 2기가 북측에서 남하, MSR 상공으로 진입 중. 대드론 레이더 접촉 2건 — 1중대 방어구역 정면 위협.',
+  base:{resp:31, threat:91, ready:62},
+  nodes:[
+    {id:'bn',nm:'대대 지휘소',en:'BN HQ',sym:'BN',ty:'bn',x:300,y:396,st:[['전력',94],['인원',96],['통신','정상'],['센서',88]],src:'대대 전술망 · 04:11:52'},
+    {id:'co1',nm:'1중대',en:'A CO',sym:'A',ty:'co',x:105,y:318,st:[['전력',91],['탄약',78],['통신','정상'],['센서',74]],src:'중대 전술망 · 04:11:40'},
+    {id:'co2',nm:'2중대',en:'B CO',sym:'B',ty:'co',x:316,y:262,st:[['전력',88],['탄약',83],['통신','정상'],['센서',81]],src:'중대 전술망 · 04:11:44'},
+    {id:'co3',nm:'3중대',en:'C CO',sym:'C',ty:'co',x:148,y:166,st:[['전력',84],['탄약',71],['통신','저하'],['센서',68]],src:'중대 전술망 · 04:11:31'},
+    {id:'radar',nm:'대드론 레이더',en:'TPQ-50',sym:'R',ty:'radar',x:233,y:350,st:[['전력',88],['가동률',100],['통신','정상'],['센서',92]],src:'대드론 감시체계 · 04:11:58'},
+    {id:'uav',nm:'정찰 UAV',en:'RQ-101',sym:'U',ty:'uav',x:84,y:118,st:[['배터리',64],['고도','1,200m'],['통신','정상'],['센서',86]],src:'UAV 데이터링크 · 04:11:47'},
+    {id:'arty',nm:'지원포대',en:'155MM',sym:'FA',ty:'arty',x:186,y:424,st:[['전력',97],['탄약',88],['통신','정상'],['사거리','18km']],src:'화력지원망 · 04:10:20'},
+    {id:'td1',nm:'적 자폭드론 편대',en:'OWA UAS ×2',sym:'',ty:'threat',x:170,y:88,rng:60,vec:[38,64],st:[['위협도',87],['속도','140km/h'],['탐지',91],['상태','접근']],src:'AN/TPQ-50 · 04:09:12'}
+  ],
+  rels:[
+    {a:'적 자폭드론 편대',r:'위협',b:'1중대 방어구역',c:91,s:'AN/TPQ-50 대드론 레이더 · 04:09:12'},
+    {a:'1중대 방어구역',r:'의존',b:'MSR 탄약 수송로',c:84,s:'대대 보급계획 DB · 03:00'},
+    {a:'RQ-101',r:'관측',b:'적 드론 접근축',c:73,s:'EO/IR 영상 · 04:10:41'},
+    {a:'대드론 레이더',r:'탐지',b:'적 자폭드론 편대',c:92,s:'표적 추적 · 04:11:58'}
+  ],
+  add:{
+    reinforce:{id:'td2',nm:'적 증원 편대',en:'OWA UAS ×3',sym:'',ty:'threat',x:247,y:80,rng:52,vec:[30,58],st:[['위협도',79],['속도','150km/h'],['탐지',84],['상태','접근']],src:'AN/TPQ-50 · 증원 접촉'},
+    jam:{id:'jimz',nm:'재밍 구역',en:'EW ZONE',sym:'',ty:'jam',x:118,y:104,rng:78,st:[['위협도',66],['대역','UHF'],['탐지',57],['상태','재밍 중']],src:'스펙트럼 감시 · 신규'}
+  },
+  addRel:{
+    reinforce:{a:'적 증원 편대',r:'위협',b:'MSR 상공',c:88,s:'AN/TPQ-50 · 방향탐지'},
+    jam:{a:'적 재밍 자산',r:'차단',b:'대대 지휘망',c:64,s:'스펙트럼 분석 · 04:12'}
+  },
+  coas:[
+    {id:'c1',nm:'신속 차단',en:'QUICK INTERCEPT',desc:'레이더 표적을 2중대 화기통제소로 즉시 핸드오프, 킬드론을 접근축에 투입해 MSR 진입 전 격추.',succ:78,time:12,risk:45,
+     assets:['킬드론 1기','2중대 기관총조','대드론 레이더'],
+     moves:[{node:'co2',pts:[[316,262],[276,214],[214,152],[184,116]],dur:2300},{node:'uav',pts:[[84,118],[118,152],[156,112]],dur:2000}],
+     steps:[
+       {p:'mcp://ads-radar/track-handoff',m:'표적 TD-01 추적권한 → 2중대 화기통제소 이관'},
+       {p:'mcp://c2-unit/reroute',m:'2중대 3소대 북측 300m 전개 명령 하달'},
+       {p:'mcp://uas-kill/dispatch',m:'킬드론 1기 출격 · 교전 개시 40초'},
+       {p:'mcp://c2-bn/fires-clear',m:'지원포대 대공 협조사격 통제 해제'},
+       {p:'mcp://onto/assess',m:'전장 개체·관계 재평가 · 위협 지수 갱신'}
+     ],
+     result:{text:'자폭드론 2기 중 1기 격추, 1기 회항. MSR 피해·아군 손실 없음.',down:['td1'],deltas:{radar:{1:-4}}}},
+    {id:'c2',nm:'우회·분산 기동',en:'DISPERSED MANEUVER',desc:'1·3중대를 분산 배치하고 MSR 야간 통행을 차단, 접근축을 이탈시켜 피격 확률을 낮춘다.',succ:64,time:18,risk:28,
+     assets:['1·3중대 분산','MSR 통제조','대드론 레이더'],
+     moves:[{node:'co1',pts:[[105,318],[120,270],[156,236]],dur:2200},{node:'co3',pts:[[148,166],[122,190],[112,224]],dur:1800}],
+     steps:[
+       {p:'mcp://c2-unit/reroute',m:'1·3중대 분산 배치 (200m 간격) 하달'},
+       {p:'mcp://msr/route-close',m:'MSR ALPHA 야간 통행 차단 · 우회로 안내'},
+       {p:'mcp://ads-radar/sector-scan',m:'저고도 탐지 구역 확장 (360°)'},
+       {p:'mcp://onto/assess',m:'접근축 분산 · 위협 확률 재산정'}
+     ],
+     result:{text:'드론 편대 접근축 이탈. 우회로 개설로 보급 지연 18분 발생.',down:[],deltas:{co1:{1:-9},co3:{1:-12}}}},
+    {id:'c3',nm:'정찰 보강 후 정밀 대응',en:'RECON-FIRST PRECISION',desc:'RQ-101 2기를 재투입해 영상으로 확인한 뒤 EO/IR 교차검증 후 킬드론 2기 동시 출격.',succ:86,time:24,risk:38,
+     assets:['RQ-101 2기','킬드론 2기','대드론 레이더'],
+     moves:[{node:'uav',pts:[[84,118],[140,92],[200,72],[232,104]],dur:2600},{node:'co2',pts:[[316,262],[290,220],[240,180]],dur:2400}],
+     steps:[
+       {p:'mcp://uav-recon/dispatch',m:'RQ-101 2기 정찰축 재설정 · 북측 8km'},
+       {p:'mcp://uav-recon/track',m:'드론 편대 60초 추적 · 영상 확보'},
+       {p:'mcp://ads-radar/verify',m:'EO/IR 교차 확인 · 오인식 0건'},
+       {p:'mcp://uas-kill/dispatch',m:'킬드론 2기 동시 출격'},
+       {p:'mcp://onto/assess',m:'위협 91% → 8% · MSR 위험 해소'}
+     ],
+     result:{text:'드론 2기 전량 격추. 소요 24분, 아군 피해 없음. 정밀 교전 성공.',down:['td1'],deltas:{uav:{0:-22}}}}
+  ]
+},
+supply:{
+  k:'supply', nm:'보급로 차단·매복', en:'MSR AMBUSH', code:'OP OPEN ROAD', t:'02:40',
+  brief:'MSR ALPHA 교량 구간에서 매복 징후 3건 포착. 수송대 12대 북상 대기 중 — 30분 내 출발 예정.',
+  base:{resp:26, threat:84, ready:66},
+  nodes:[
+    {id:'bn',nm:'대대 지휘소',en:'BN HQ',sym:'BN',ty:'bn',x:330,y:404,st:[['전력',96],['인원',94],['통신','정상'],['센서',90]],src:'대대 전술망 · 02:39:40'},
+    {id:'co1',nm:'1중대',en:'A CO',sym:'A',ty:'co',x:120,y:304,st:[['전력',89],['탄약',74],['통신','정상'],['센서',70]],src:'중대 전술망 · 02:39:12'},
+    {id:'co2',nm:'2중대',en:'B CO',sym:'B',ty:'co',x:350,y:268,st:[['전력',92],['탄약',81],['통신','정상'],['센서',77]],src:'중대 전술망 · 02:39:20'},
+    {id:'convoy',nm:'수송대 12대',en:'CONVOY',sym:'CV',ty:'convoy',x:206,y:436,st:[['차량','12대'],['적재',92],['통신','정상'],['센서',70]],src:'수송통제소 · 02:38:55'},
+    {id:'arty',nm:'지원포대',en:'155MM',sym:'FA',ty:'arty',x:80,y:420,st:[['전력',95],['탄약',86],['통신','정상'],['사거리','18km']],src:'화력지원망 · 02:36:10'},
+    {id:'radar',nm:'대드론 레이더',en:'TPQ-50',sym:'R',ty:'radar',x:150,y:352,st:[['전력',90],['가동률',100],['통신','정상'],['센서',85]],src:'대드론 감시체계 · 02:39:51'},
+    {id:'uav',nm:'정찰 UAV',en:'RQ-101',sym:'U',ty:'uav',x:58,y:110,st:[['배터리',71],['고도','1,500m'],['통신','정상'],['센서',83]],src:'UAV 데이터링크 · 02:39:33'},
+    {id:'amb',nm:'적 매복조',en:'AMBUSH',sym:'',ty:'threat',x:214,y:238,rng:62,vec:[-2,48],st:[['위협도',84],['추정병력','20~30명'],['탐지',76],['상태','대기']],src:'열영상 정찰 · 02:37:22'},
+    {id:'obs',nm:'적 관측조',en:'RECON TEAM',sym:'',ty:'threat',x:190,y:138,rng:40,vec:[10,34],st:[['위협도',58],['추정병력','3~5명'],['탐지',62],['상태','관측']],src:'SIGINT 방향탐지 · 02:35'}
+  ],
+  rels:[
+    {a:'적 매복조',r:'위협',b:'MSR 교량 구간',c:76,s:'열영상 정찰 · 02:37:22'},
+    {a:'수송대 12대',r:'의존',b:'MSR 교량 구간',c:96,s:'수송계획 DB · 02:00'},
+    {a:'적 관측조',r:'관측',b:'수송대 접근로',c:62,s:'SIGINT 방향탐지 · 02:35'},
+    {a:'지원포대',r:'지원 가능',b:'매복 진지',c:88,s:'사거리·탄약 계산 · 02:38'}
+  ],
+  add:{
+    reinforce:{id:'amb2',nm:'적 증원 매복조',en:'AMBUSH ×2',sym:'',ty:'threat',x:286,y:196,rng:48,vec:[-26,50],st:[['위협도',74],['추정병력','15~20명'],['탐지',69],['상태','이동']],src:'열영상 · 신규 접촉'},
+    jam:{id:'jimz',nm:'재밍 구역',en:'EW ZONE',sym:'',ty:'jam',x:96,y:126,rng:84,st:[['위협도',61],['대역','VHF'],['탐지',52],['상태','재밍 중']],src:'스펙트럼 감시 · 신규'}
+  },
+  addRel:{
+    reinforce:{a:'적 증원 매복조',r:'위협',b:'MSR 우회로',c:81,s:'열영상 · 신규 접촉'},
+    jam:{a:'적 재밍 자산',r:'차단',b:'수송 통제망',c:59,s:'스펙트럼 분석 · 02:40'}
+  },
+  coas:[
+    {id:'c1',nm:'화력 우선 제압',en:'FIRE-FIRST SUPPRESS',desc:'표적 좌표를 검증한 뒤 지원포대 3발 급속사격으로 매복 진지를 제압하고 교량을 즉시 개통.',succ:74,time:10,risk:52,
+     assets:['155mm 2문','표적검증조','MSR 통제조'],
+     strikes:[[214,238]],
+     steps:[
+       {p:'mcp://fires/target-verify',m:'매복 진지 좌표 검증 · 오차 12m'},
+       {p:'mcp://fires/mission',m:'155mm 2문 · 3발 급속 사격 실시'},
+       {p:'mcp://c2-unit/route-open',m:'MSR 교량 일시 통제 후 개통'},
+       {p:'mcp://onto/assess',m:'위협 84% → 31% · 통행 재개'}
+     ],
+     result:{text:'매복 진지 제압. 수송대 12대 통과 완료. 아군 피해 없음.',down:['amb'],deltas:{arty:{1:-12}}}},
+    {id:'c2',nm:'우회로 전환',en:'ALTERNATE ROUTE',desc:'교량 구간을 30분 통제하고 동측 우회로로 수송대를 전환. 교전 없이 보급을 유지한다.',succ:81,time:26,risk:22,
+     assets:['우회로 EAST','RQ-101 선도','수송통제소'],
+     moves:[{node:'convoy',pts:[[206,436],[242,372],[300,330],[336,262]],dur:3000}],
+     steps:[
+       {p:'mcp://msr/route-close',m:'교량 구간 30분 통제 · 민간 통행 차단'},
+       {p:'mcp://c2-unit/reroute',m:'수송대 우회로(EAST) 전환 명령'},
+       {p:'mcp://uav-recon/escort',m:'RQ-101 우회로 선도 정찰'},
+       {p:'mcp://onto/assess',m:'우회로 위협 18% · 지연 26분'}
+     ],
+     result:{text:'수송대 12대 우회 통과. 보급 지연 26분, 교전 없음.',down:[],deltas:{convoy:{3:-6}}}},
+    {id:'c3',nm:'정찰·분산 호송',en:'RECON ESCORT',desc:'RQ-101 2기로 호송로를 정찰하고 수송대를 2개 제대로 분할, 매복 징후 구역에 1발 제압사격.',succ:69,time:20,risk:33,
+     assets:['RQ-101 2기','분산 호송','제압사격 1발'],
+     moves:[{node:'co2',pts:[[350,268],[300,306],[250,352]],dur:2400},{node:'uav',pts:[[58,110],[120,140],[170,180]],dur:2400}],
+     strikes:[[214,238]],
+     steps:[
+       {p:'mcp://uav-recon/escort',m:'RQ-101 2기 호송 정찰 배치'},
+       {p:'mcp://c2-unit/split-convoy',m:'수송대 2개 제대로 분할 (5분 간격)'},
+       {p:'mcp://fires/counter-prep',m:'매복 징후 구역 1발 제압사격'},
+       {p:'mcp://onto/assess',m:'분산 호송 · 위험 33% → 19%'}
+     ],
+     result:{text:'수송대 분할 통과. 매복조 접촉 회피, 지연 20분.',down:[],deltas:{convoy:{0:'11대'},amb:{0:-18}}}}
+  ]
+},
+jam:{
+  k:'jam', nm:'통신 재밍·단절', en:'COMMS DENIAL', code:'OP DARK EDGE', t:'23:15',
+  brief:'광대역 재밍으로 위성·중계 링크 손실. 대대 지휘망 두절 — 엣지 온톨로지 자체 추론으로 전환.',
+  base:{resp:19, threat:82, ready:58},
+  nodes:[
+    {id:'bn',nm:'대대 지휘소',en:'BN HQ',sym:'BN',ty:'bn',x:300,y:390,st:[['전력',93],['인원',95],['통신','엣지'],['센서',81]],src:'엣지 노드 · 로컬'},
+    {id:'co1',nm:'1중대',en:'A CO',sym:'A',ty:'co',x:110,y:322,st:[['전력',90],['탄약',76],['통신','저하'],['센서',64]],src:'근거리 무선 · 23:14'},
+    {id:'co2',nm:'2중대',en:'B CO',sym:'B',ty:'co',x:306,y:254,st:[['전력',87],['탄약',80],['통신','저하'],['센서',69]],src:'근거리 무선 · 23:14'},
+    {id:'co3',nm:'3중대',en:'C CO',sym:'C',ty:'co',x:150,y:172,st:[['전력',82],['탄약',68],['통신','단절'],['센서',41]],src:'링크 없음 · 23:12'},
+    {id:'radar',nm:'대드론 레이더',en:'TPQ-50',sym:'R',ty:'radar',x:230,y:348,st:[['전력',86],['가동률',100],['통신','저하'],['센서',88]],src:'자체 저장 · 로컬'},
+    {id:'uav',nm:'정찰 UAV',en:'RQ-101',sym:'U',ty:'uav',x:80,y:142,st:[['배터리',52],['고도','900m'],['통신','단절'],['센서',58]],src:'링크 없음 · 자율 모드'},
+    {id:'relay',nm:'중계소',en:'RELAY',sym:'RL',ty:'relay',x:362,y:186,st:[['전력',64],['가동률',0],['통신','단절'],['센서',30]],src:'링크 손실 · 23:11'},
+    {id:'jim',nm:'적 재밍 자산',en:'EW COMPLEX',sym:'',ty:'jam',x:200,y:130,rng:130,st:[['위협도',82],['대역','UHF/VHF'],['탐지',68],['상태','재밍 중']],src:'스펙트럼 분석 · 23:13:02'}
+  ],
+  rels:[
+    {a:'적 재밍 자산',r:'차단',b:'대대 지휘망',c:68,s:'스펙트럼 분석 · 23:13:02'},
+    {a:'엣지 노드',r:'대체 추론',b:'대대 COP',c:74,s:'엣지 온톨로지 v0.9 · 로컬'},
+    {a:'1중대',r:'의존',b:'중계소 링크',c:41,s:'링크 품질 측정 · 23:14:58'},
+    {a:'대드론 레이더',r:'국지 탐지',b:'적 재밍 자산',c:57,s:'로컬 신호 분석 · 23:14'}
+  ],
+  add:{
+    reinforce:{id:'jim2',nm:'적 증원 재머',en:'EW ×2',sym:'',ty:'jam',x:300,y:104,rng:96,st:[['위협도',76],['대역','광대역'],['탐지',61],['상태','재밍 중']],src:'스펙트럼 · 신규 접촉'},
+    jam:{id:'jimz',nm:'추가 재밍 구역',en:'EW ZONE',sym:'',ty:'jam',x:110,y:250,rng:88,st:[['위협도',64],['대역','HF'],['탐지',44],['상태','재밍 중']],src:'스펙트럼 감시 · 신규'}
+  },
+  addRel:{
+    reinforce:{a:'적 증원 재머',r:'차단',b:'2중대 회선',c:72,s:'스펙트럼 분석 · 23:15'},
+    jam:{a:'적 재밍 자산',r:'차단',b:'1중대 근거리망',c:58,s:'스펙트럼 감시 · 23:15'}
+  },
+  coas:[
+    {id:'c1',nm:'엣지 추론 단독 운영',en:'EDGE AUTONOMY',desc:'링크 복구를 기다리지 않고 엣지 노드가 자체 온톨로지로 방책을 생성·집행. 복구 후 이력을 일괄 동기화.',succ:83,time:8,risk:30,
+     assets:['엣지 노드 2기','로컬 온톨로지','자율 보고'],
+     moves:[{node:'co3',pts:[[150,172],[168,206],[178,238]],dur:2200}],
+     steps:[
+       {p:'mcp://edge-onto/infer',m:'엣지 노드 자체 추론 개시 (링크 없음)'},
+       {p:'mcp://edge-agent/plan',m:'COA 3안 생성 · 로컬 모델 4.2초'},
+       {p:'mcp://c2-unit/reroute',m:'1중대 차단선 유지 명령 (엣지 서명)'},
+       {p:'mcp://relay/sync-deferred',m:'중계소 동기화 보류 · 복구 시 일괄 전송'},
+       {p:'mcp://onto/assess',m:'엣지 판단 신뢰도 74% · 임무 지속 가능'}
+     ],
+     result:{text:'링크 없이 8분 내 대응 완료. 위성 복구 후 판단 이력 자동 동기화.',down:[],deltas:{co1:{2:-14}}}},
+    {id:'c2',nm:'중계국 재구성',en:'RELAY RECONSTITUTION',desc:'가용 주파수를 탐색해 중계소 2개소를 수동 재구성, 지휘망을 부분 복구한다.',succ:71,time:22,risk:40,
+     assets:['중계소 2개소','주파수 관리반','유선 대체'],
+     strikes:[[362,186]],
+     steps:[
+       {p:'mcp://relay/scan',m:'가용 중계 주파수 3개 탐지'},
+       {p:'mcp://relay/rebuild',m:'중계소 2개소 수동 재구성'},
+       {p:'mcp://c2-unit/report',m:'대대 지휘망 부분 복구 보고'},
+       {p:'mcp://onto/assess',m:'통신 가용도 41% → 78%'}
+     ],
+     result:{text:'22분 후 부분 복구. 재밍 지속 시 재단절 위험 40%.',down:[],deltas:{relay:{1:0},co3:{2:'저하'}}}},
+    {id:'c3',nm:'축소 운영·생존 우선',en:'DEGRADED OPS',desc:'전방 1km를 후퇴해 통신 복구 여력을 확보하고 전투력을 보존한다. 지역 통제는 일시 상실.',succ:62,time:15,risk:55,
+     assets:['1중대 후퇴','최소 생존계획','엣지 추론'],
+     moves:[{node:'co1',pts:[[110,322],[86,356],[66,392]],dur:2400}],
+     steps:[
+       {p:'mcp://c2-bn/degrade-ops',m:'축소 운영 모드 선언'},
+       {p:'mcp://c2-unit/pullback',m:'1중대 후방 1km 철수'},
+       {p:'mcp://edge-onto/infer',m:'최소 생존 계획 수립 (로컬)'},
+       {p:'mcp://onto/assess',m:'전투력 보존 92% · 지역 통제 상실'}
+     ],
+     result:{text:'전투력 보존 성공, 전방 1km 통제 상실. 재개 공격 준비 완료.',down:[],deltas:{co1:{0:-6}}}}
+  ]
+}
+};
+
+/* =========================================================
+   상태
+   ========================================================= */
+var S={scen:'drone',mode:'runtime',comms:'link',mods:{reinforce:0,jam:0},extra:[],sel:'bn',
+       chosen:null,running:false,done:false,down:[],deltas:{},clock:0,manual:0,metrics:null,t0:0,
+       cycle:1,bda:null,bdaApplied:false,carry:{succ:0,risk:0},baseNow:null};
+
+var AMMO_LOG={
+  'drone.c1':'킬드론 1발 · 5.56mm 180발',
+  'drone.c2':'차단 자재 40m · 연료 60L',
+  'drone.c3':'킬드론 2발 · UAV 배터리 2세트',
+  'supply.c1':'155mm 3발 · 관측탄 1발',
+  'supply.c2':'연료 120L · 통제 30분',
+  'supply.c3':'155mm 1발 · UAV 배터리 1세트',
+  'jam.c1':'엣지 노드 전력 6% · 대역폭 0',
+  'jam.c2':'중계 장비 2세트 · 연료 40L',
+  'jam.c3':'차량 4대 · 연료 80L'
+};
+
+function sc(){return SCEN[S.scen];}
+function readMods(k){
+  try{var o=JSON.parse(sessionStorage.getItem('c2.mods.'+k)||'null');
+      if(o&&typeof o.reinforce==='number'&&typeof o.jam==='number')return {reinforce:o.reinforce,jam:o.jam};}catch(e){}
+  return {reinforce:0,jam:0};
+}
+function saveMods(){try{sessionStorage.setItem('c2.mods.'+S.scen,JSON.stringify(S.mods));}catch(e){}}
+function rebuildExtra(){
+  S.extra=[];
+  var a=sc().add||{};
+  if(S.mods.reinforce>0&&a.reinforce)S.extra.push(a.reinforce);
+  if(S.mods.jam>0&&a.jam)S.extra.push(a.jam);
+}
+function allNodes(){return sc().nodes.concat(S.extra);}
+function nodeById(id){var n=allNodes();for(var i=0;i<n.length;i++)if(n[i].id===id)return n[i];return null;}
+function firstNodeId(){var n=sc().nodes;for(var i=0;i<n.length;i++)if(n[i].ty==='bn')return n[i].id;return n[0].id;}
+
+function statsOf(n){
+  var d=S.deltas[n.id]||{};
+  return n.st.map(function(s,i){
+    var v=s[1];
+    if(typeof v==='number'&&typeof d[i]==='number')v=clamp(v+d[i],0,100);
+    if(typeof d[i]==='string')v=d[i];
+    if(S.mods.jam>0&&n.ty!=='threat'&&n.ty!=='jam'&&s[0]==='통신'&&v==='정상')v='저하';
+    return [s[0],v];
+  });
+}
+function riskLabel(v){return v>=55?'높음':(v>=35?'중':'낮음');}
+function ammoIdx(n){
+  for(var i=0;i<n.st.length;i++){
+    if((n.st[i][0]==='탄약'||n.st[i][0]==='배터리')&&typeof n.st[i][1]==='number')return i;
+  }
+  for(var j=0;j<n.st.length;j++){if(typeof n.st[j][1]==='number')return j;}
+  return -1;
+}
+function verdictOf(succ){return succ>=75?'임무 성공':(succ>=55?'부분 성공':'임무 실패');}
+
+function calc(c){
+  if(S.mode==='dash')return {succ:c.succ,time:c.time,risk:c.risk,frozen:true};
+  var m=S.mods,succ=c.succ,time=c.time,risk=c.risk;
+  succ-=m.reinforce*14; time+=m.reinforce*4; risk+=m.reinforce*12;
+  succ-=m.jam*8;       time+=m.jam*6;       risk+=m.jam*9;
+  if(S.scen==='jam'){
+    if(S.comms==='link'){succ-=12;risk+=8;}
+    else{succ+=2;}
+  }else if(S.comms==='edge'){succ-=3;}
+  succ+=S.carry.succ; risk+=S.carry.risk;
+  return {succ:clamp(Math.round(succ),15,96),time:Math.round(time),risk:clamp(Math.round(risk),5,95),frozen:false};
+}
+
+/* ---------- clock ---------- */
+function resetClock(){var p=(sc().t||'04:12').split(':');S.clock=(+p[0])*3600+(+p[1])*60;}
+function fmtT(sec){var h=Math.floor(sec/3600)%24,m=Math.floor(sec/60)%60,s=sec%60;
+  var p=function(v){return (v<10?'0':'')+v;};return p(h)+':'+p(m)+':'+p(s);}
+function renderClock(){$('#clock').textContent=fmtT(S.clock);}
+function tick(n){S.clock+=n;renderClock();return fmtT(S.clock);}
+
+/* =========================================================
+   렌더
+   ========================================================= */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function renderChips(){
+  $('#scenbar').innerHTML=Object.keys(SCEN).map(function(k,i){
+    var x=SCEN[k];
+    return '<button class="chip'+(k===S.scen?' on':'')+'" data-scen="'+k+'"><i>0'+(i+1)+'</i>'+x.nm+'</button>';
+  }).join('');
+}
+function renderMode(){
+  var btns=document.querySelectorAll('.segbtn');
+  for(var i=0;i<btns.length;i++){
+    var b=btns[i];
+    b.className='segbtn'+(b.getAttribute('data-mode')==='dash'?' dash':'')+(b.getAttribute('data-mode')===S.mode?' on':'');
+  }
+  $('#modeHint').innerHTML=S.mode==='runtime'
+    ? '상황 → <b>추론</b> → COA → <b>결심</b> → MCP 실행 → <b>재계산</b> · 폐루프'
+    : '데이터 관제 전용 · 방책은 참고 표시, 실행은 수동';
+  renderBadge();
+}
+function renderBadge(){
+  var b=$('#modeBadge');
+  if(S.comms==='edge'){b.textContent='EDGE AI · 자체 추론';b.classList.add('show');}
+  else if(S.scen==='jam'){b.textContent='LINK 불안정 · 판단 지연';b.classList.add('show');}
+  else{b.classList.remove('show');}
+  var c=$('#commsBtn');
+  if(c){
+    c.className='comms'+(S.comms==='edge'?' edge':'');
+    c.innerHTML='<span class="led"></span><span class="cl">'+(S.comms==='edge'?'EDGE':'LINK')+'</span>'+
+                '<span class="cs">'+(S.comms==='edge'?'자체추론':'정상')+'</span>';
+  }
+}
+function renderBrief(){
+  $('#brief').innerHTML='<span class="cond" style="color:var(--cyan);font-size:9px;margin-right:6px">'+esc(sc().code)+'</span>'+esc(sc().brief);
+  $('#gridNote').textContent='N 37°56\' E 126°52\'';
+}
+
+/* ---------- map ---------- */
+function renderRoutes(){
+  var r='<path class="msr" d="'+MSR+'"/>'+
+        '<text class="rl" x="216" y="316" transform="rotate(-88 216 316)" text-anchor="middle">MSR AXIS BLUE</text>'+
+        '<g class="br" transform="translate(202,224)"><rect x="-7" y="-3" width="14" height="6" rx="1"/><path class="hudl" d="M-7,-3 v6 M7,-3 v6"/></g>'+
+        '<text class="hudt" x="210" y="221" fill="#c9902f">BRIDGE</text>';
+  if(S.scen==='supply'){
+    r+='<path class="alt" d="M 209,340 L 280,318 Q 330,304 338,238 L 340,150"/>'+
+       '<text class="rl g" x="352" y="300" transform="rotate(-88 352 300)" text-anchor="middle">EAST BYPASS</text>';
+  }
+  $('#routes').innerHTML=r;
+}
+function symMarkup(n){
+  var t=n.ty;
+  if(t==='threat'){
+    return '<circle class="rng" r="'+(n.rng||40)+'"/>'+
+      '<line class="vec" x1="0" y1="0" x2="'+(n.vec?n.vec[0]:0)+'" y2="'+(n.vec?n.vec[1]:0)+'"/>'+
+      '<path class="diamond" d="M0,-10 L10,0 L0,10 L-10,0 Z"/>'+
+      '<path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#ff4f61" stroke-width="1.6"/>';
+  }
+  if(t==='jam'){
+    return '<circle class="rng" r="'+(n.rng||60)+'" style="stroke:#ff8a4f;fill:rgba(255,138,79,.08)"/>'+
+      '<path class="hexb" d="M0,-11 L9.5,-5.5 L9.5,5.5 L0,11 L-9.5,5.5 L-9.5,-5.5 Z"/>'+
+      '<path d="M-4,-2 a4,4 0 0 1 8,0 M-6.5,-4 a7,7 0 0 1 13,0" stroke="#ffb648" stroke-width="1.2" fill="none"/>';
+  }
+  if(t==='radar'){
+    return '<circle class="symbox" r="9"/><path class="sweep" d="M0,0 L9,-4 A9,9 0 0 1 9,4 Z"/>'+
+      '<circle r="2" fill="#37e0cf"/>';
+  }
+  if(t==='uav'){
+    return '<path class="symbox" d="M0,-10 L9,6 L0,2.5 L-9,6 Z" style="fill:rgba(9,26,36,.92);stroke:#37e0cf;stroke-width:1.5"/>';
+  }
+  if(t==='arty'){
+    return '<rect class="symbox" x="-9" y="-7" width="18" height="14" rx="2"/>'+
+      '<path d="M2,-2 L12,-8" stroke="#37e0cf" stroke-width="1.4"/>'+
+      '<text class="symt" y="3" x="-1">FA</text>';
+  }
+  if(t==='convoy'){
+    return '<rect class="symbox" x="-11" y="-6" width="22" height="12" rx="2"/>'+
+      '<text class="symt" y="2.6">CV</text>';
+  }
+  if(t==='relay'){
+    return '<rect class="symbox" x="-8" y="-9" width="16" height="18" rx="2"/>'+
+      '<path d="M0,-9 v-6" stroke="#37e0cf" stroke-width="1.2"/><circle cy="-16" r="1.8" fill="#37e0cf"/>'+
+      '<text class="symt" y="3">RL</text>';
+  }
+  if(t==='co'){
+    return '<rect class="symbox" x="-9" y="-7" width="18" height="14" rx="1.5"/>'+
+      '<text class="symt" y="3">'+esc(n.sym)+'</text>';
+  }
+  return '<rect class="symbox" x="-9" y="-9" width="18" height="18" rx="2"/>'+
+         '<text class="symt" y="3">'+esc(n.sym||'BN')+'</text>';
+}
+function renderNodes(){
+  var h='';
+  allNodes().forEach(function(n){
+    var thr=(n.ty==='threat'||n.ty==='jam');
+    var cls='node '+(thr?(n.ty==='jam'?'threat jam':'threat'):'friendly');
+    if(S.sel===n.id)cls+=' sel';
+    if(S.down.indexOf(n.id)>=0)cls+=' down';
+    var labY=(n.y<60||n.y>410)?-20:24;
+    h+='<g class="'+cls+'" data-id="'+n.id+'" transform="translate('+n.x+','+n.y+')">'+
+       '<circle class="hit" r="26"/>'+
+       (thr?'':'<circle class="halo" r="15"/>')+
+       symMarkup(n)+
+       (S.down.indexOf(n.id)>=0?'<path class="kx" d="M-9,-9 L9,9 M9,-9 L-9,9"/>':'')+
+       '<text class="nlab" y="'+labY+'">'+esc(n.nm)+'</text>'+
+       '</g>';
+  });
+  $('#nodes').innerHTML=h;
+}
+function renderPaths(){
+  var el=$('#paths'),c=null;
+  var arr=sc().coas;
+  for(var i=0;i<arr.length;i++)if(arr[i].id===S.chosen)c=arr[i];
+  if(!c||S.done){el.innerHTML='';return;}
+  var h='';
+  (c.moves||[]).forEach(function(mv){
+    var d='M'+mv.pts.map(function(p){return p[0]+','+p[1];}).join(' L');
+    h+='<path class="pv" d="'+d+'"/>';
+  });
+  (c.strikes||[]).forEach(function(s){
+    h+='<circle class="pvring" cx="'+s[0]+'" cy="'+s[1]+'" r="16"/>';
+  });
+  el.innerHTML=h;
+}
+function barColor(v){return v>=70?'#79f2a5':(v>=40?'#ffb648':'#ff4f61');}
+function renderStat(){
+  var n=nodeById(S.sel)||nodeById(firstNodeId());
+  if(!n)return;
+  S.sel=n.id;
+  var thr=(n.ty==='threat'||n.ty==='jam');
+  var tag=$('#ntag');
+  tag.textContent=n.ty==='threat'?'THREAT':(n.ty==='jam'?'EW':(n.sym||'FRIEND'));
+  tag.className='tag'+(thr?' t':'');
+  $('#nname').textContent=n.nm;
+  $('#ncoord').textContent='MC '+(4000+Math.round(n.x*7.4))+' '+(7000+Math.round((440-n.y)*7.4));
+  $('#nbars').innerHTML=statsOf(n).map(function(s){
+    var v=s[1];
+    if(typeof v==='number'){
+      return '<div class="bstat"><span class="bl">'+esc(s[0])+'</span><b class="bv">'+v+'%</b>'+
+             '<i class="bb"><u style="width:'+v+'%;background:'+barColor(v)+'"></u></i></div>';
+    }
+    return '<div class="bstat"><span class="bl">'+esc(s[0])+'</span><b class="bv">'+esc(v)+'</b><i class="bb"><u style="width:100%;background:rgba(104,178,196,.25)"></u></i></div>';
+  }).join('');
+  $('#nsrc').textContent='◎ '+n.src;
+}
+
+/* ---------- pipeline ---------- */
+function renderPipe(){
+  var steps=['상황 인식','온톨로지 추론','COA 3안','지휘관 결심','MCP 실행','BDA 평가','재계산'];
+  var lit=3,act=-1;
+  if(S.mode==='dash'){lit=1;}
+  else if(S.running){lit=5;act=4;}
+  else if(S.done){lit=6;act=5;}
+  else if(S.chosen)lit=4;
+  else if(S.bdaApplied)lit=7;
+  var out='';
+  for(var j=0;j<steps.length;j++){
+    var c2='pstep';
+    if(S.mode==='dash'&&j>0)c2+=' off';
+    else if(j<lit)c2+=' on';
+    if(j===act)c2+=' act';
+    out+='<div class="'+c2+'"><b>0'+(j+1)+'</b><span>'+steps[j]+'</span></div>';
+  }
+  $('#pipe').innerHTML=out;
+  var st='',msg='';
+  if(S.mode==='dash'){
+    st='정적';
+    msg='<b>관제 대시보드</b> — 데이터는 보이지만 지휘관 결심이 실행으로 이어지지 않습니다. 근거 추적·BDA·재계산 없음.';
+  }else if(S.running){st='실행 중';msg='<b>MCP 명령 하달 중</b> — 부대·드론·화력 자산에 실제 명령이 전파되고 있습니다.';}
+  else if(S.done){st='BDA 대기';msg='<b>BDA 전투피해평가</b> — 평가 결과를 온톨로지 입력으로 넣으면 다음 사이클이 시작됩니다.';}
+  else if(S.bdaApplied&&!S.chosen){st='사이클 전환';msg='<b>BDA 반영 완료</b> — '+S.cycle+'차 사이클에서 재산출된 방책으로 다시 결심하십시오.';}
+  else if(S.chosen){st='결심 대기';msg='방책이 선택되었습니다. <b>지휘관 승인</b>을 누르면 실행 단계로 넘어갑니다.';}
+  else{st='COA 생성';msg='온톨로지가 상황을 재구성하고 방책 3안을 산출했습니다. 하나를 선택하십시오.';}
+  $('#pipeState').textContent='C'+S.cycle+' · '+st;
+  $('#pipeMsg').innerHTML=msg;
+}
+
+/* ---------- COA ---------- */
+function renderModeBox(){
+  var el=$('#modeBox');
+  if(S.mode==='dash'){
+    el.className='modebox dash';
+    el.innerHTML='<b>관제 대시보드 모드 — K-DEX에서 본 방식</b><p>지도와 지표는 실시간으로 보이지만, 방책은 참고 표시일 뿐 실행되지 않습니다. 부대에는 유선·구두로 수동 전파하며, 실행 확인과 재계산은 없습니다.</p>';
+  }else{
+    el.className='modebox run';
+    el.innerHTML='<b>런타임 온톨로지 모드 — 폐루프</b><p>온톨로지가 상황을 재구성하고, 지휘관이 고른 방책이 MCP 명령으로 아군 자산에 실제 집행됩니다. 실행 직후 지도·위협도·가동률이 다시 계산됩니다.</p>';
+  }
+}
+function renderCOA(){
+  var list=sc().coas,best=null,bm=-1;
+  var rows=list.map(function(c,i){
+    var m=calc(c);
+    if(S.mode==='runtime'&&m.succ>bm){bm=m.succ;best=c.id;}
+    return {c:c,m:m,i:i};
+  });
+  $('#coas').innerHTML=rows.map(function(r){
+    var c=r.c,m=r.m;
+    var on=S.chosen===c.id?' on':'';
+    var frozen=(S.mode==='dash')?' frozen':'';
+    var rec=(best===c.id)?'<span class="rec">AI 권고</span>':'';
+    return '<div class="coa'+on+frozen+'" data-coa="'+c.id+'" role="button" tabindex="0">'+
+      '<div class="coa-h"><span class="rk">0'+(r.i+1)+'</span>'+
+      '<div class="cnt"><b>'+esc(c.nm)+'</b><span class="en">'+esc(c.en)+'</span></div>'+rec+
+      '<span class="pick"></span></div>'+
+      '<p class="cdesc">'+esc(c.desc)+'</p>'+
+      '<div class="mets">'+
+        '<div class="met suc"><span>성공확률</span><b>'+m.succ+'<small>%</small></b><i><u style="width:'+m.succ+'%"></u></i></div>'+
+        '<div class="met"><span>소요시간</span><b>'+m.time+'<small>분</small></b></div>'+
+        '<div class="met r-'+(m.risk>=55?'h':(m.risk>=35?'m':'l'))+'"><span>아군 위험</span><b>'+m.risk+'<small> '+riskLabel(m.risk)+'</small></b></div>'+
+      '</div>'+
+      '<div class="assets">'+c.assets.map(function(a){return '<span>'+esc(a)+'</span>';}).join('')+'</div>'+
+      '</div>';
+  }).join('');
+
+  var sel=null;
+  list.forEach(function(c){if(c.id===S.chosen)sel=c;});
+  $('#apsel').textContent=sel?('제'+(list.indexOf(sel)+1)+'안 '+sel.nm):'미선택';
+
+  var cond=[];
+  cond.push(S.comms==='edge'?'엣지 추론':'링크 정상');
+  if(S.mods.reinforce)cond.push('위협 +'+S.mods.reinforce);
+  if(S.mods.jam)cond.push('통신 저하 +'+S.mods.jam);
+  if(S.carry.succ||S.carry.risk)cond.push('BDA 반영');
+  if(S.mode==='dash')cond.push('정적 값');
+  $('#coaCond').textContent='C'+S.cycle+' · '+cond.join(' · ');
+
+  var btn=$('#approveBtn');
+  btn.className='go'+(S.mode==='dash'?' manual':'');
+  if(S.mode==='dash'){
+    btn.disabled=S.running||!sel;
+    btn.textContent='수동 전파 (실행 확인 불가)';
+    $('#goNote').textContent='유선 통보만 가능 · 실행 여부 확인 0건 · 재계산 없음';
+  }else if(S.done){
+    btn.disabled=true;
+    btn.textContent='BDA 피해평가 대기 중';
+    $('#goNote').textContent='아래 BDA 결과를 온톨로지에 반영한 뒤 다음 사이클로 진행합니다';
+  }else{
+    btn.disabled=S.running||!sel;
+    btn.textContent=S.running?'MCP 실행 중…':(S.bdaApplied?'지휘관 승인 · 다음 사이클 MCP 실행':'지휘관 승인 · MCP 실행');
+    $('#goNote').textContent=sel?'승인 즉시 MCP 명령이 부대 자산에 하달됩니다':'방책을 먼저 선택하십시오';
+  }
+  renderModeBox();
+  renderPaths();
+}
+
+/* ---------- ontology ---------- */
+function renderOnto(){
+  var rels=sc().rels.slice();
+  if(S.mods.reinforce>0&&sc().addRel&&sc().addRel.reinforce)rels.push(sc().addRel.reinforce);
+  if(S.mods.jam>0&&sc().addRel&&sc().addRel.jam)rels.push(sc().addRel.jam);
+  $('#rels').innerHTML=rels.map(function(r){
+    var low=r.c<70?' low':'';
+    return '<div class="rel"><div class="rel-line">'+
+      '<span class="ent">'+esc(r.a)+'</span>'+
+      '<span class="arrow"><i class="ln-a"></i><i>'+esc(r.r)+'</i><i class="ln-a"></i></span>'+
+      '<span class="ent">'+esc(r.b)+'</span></div>'+
+      '<div class="rel-meta"><span class="src">◎ '+esc(r.s)+'</span>'+
+      '<span class="conf'+low+'"><u><s style="width:'+r.c+'%"></s></u>'+r.c+'%</span></div></div>';
+  }).join('');
+  var avg=Math.round(rels.reduce(function(a,r){return a+r.c;},0)/rels.length);
+  $('#ontoCount').textContent=allNodes().length+' 개체 · '+rels.length+' 관계';
+  $('#ontofoot').innerHTML=S.mode==='dash'
+    ? '정적 스키마 뷰 — 데이터만 갱신되며, 관계 재계산·실행 근거 추적은 되지 않습니다.'
+    : '모든 판단의 근거가 <b>개체·관계·센서 출처·신뢰도</b>로 남습니다. 평균 신뢰도 <b>'+avg+'%</b> · 실행 이력은 MCP 로그에 귀속됩니다.';
+}
+
+/* ---------- history ---------- */
+function loadHistory(){
+  var out=[];
+  try{
+    for(var i=0;i<localStorage.length;i++){
+      var k=localStorage.key(i);
+      if(k&&k.indexOf('c2d.')===0){
+        try{out.push(JSON.parse(localStorage.getItem(k)));}catch(e){}
+      }
+    }
+  }catch(e){}
+  out.sort(function(a,b){return (b.ts||0)-(a.ts||0);});
+  return out.slice(0,4);
+}
+function saveDecision(rec){
+  try{
+    var n=parseInt(localStorage.getItem('c2seq')||'0',10)+1;
+    localStorage.setItem('c2seq',String(n));
+    localStorage.setItem('c2d.'+n,JSON.stringify(rec));
+  }catch(e){}
+}
+function renderHistory(){
+  var h=loadHistory();
+  var el=$('#hist');
+  if(!h.length){el.innerHTML='<h3>최근 결심 이력</h3><div class="none">아직 결심 이력이 없습니다.</div>';return;}
+  el.innerHTML='<h3>최근 결심 이력</h3>'+h.map(function(r){
+    var d=new Date(r.ts);
+    var t=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+    return '<div class="hrow"><b>제'+r.rank+'안 '+esc(r.coa)+'</b><span>'+esc(r.scen)+'</span>'+
+           '<span class="hr">'+t+' · '+esc(r.verdict)+' · '+r.succ+'%</span></div>';
+  }).join('');
+}
+
+/* ---------- log ---------- */
+var logN=0;
+function clearLog(){
+  logN=0;
+  $('#log').innerHTML='<div class="empty">대기 중 — 방책을 선택하고 [지휘관 승인 · MCP 실행]을 누르십시오.</div>';
+  $('#logcount').textContent='0';
+}
+function pushLog(cls,p,m){
+  var el=$('#log');
+  var e=el.querySelector('.empty'); if(e)e.remove();
+  logN++;
+  el.insertAdjacentHTML('beforeend',
+    '<div class="ln '+cls+'"><div class="l1"><span class="t">'+fmtT(S.clock)+'</span>'+
+    '<span class="p">'+esc(p)+'</span>'+(cls==='step'?'<span class="ack">ACK</span>':'')+'</div>'+
+    (m?'<div class="l2">'+esc(m)+'</div>':'')+'</div>');
+  el.scrollTop=el.scrollHeight;
+  $('#logcount').textContent=String(logN);
+}
+function logSys(msg){pushLog('sys','ONTOLOGY',msg);}
+
+/* ---------- toast ---------- */
+var toastT=null;
+function toast(msg){
+  var t=$('#toast');t.textContent=msg;t.classList.add('show');
+  if(toastT)clearTimeout(toastT);
+  toastT=setTimeout(function(){t.classList.remove('show');},2600);
+}
+
+/* ---------- full render ---------- */
+function render(){
+  renderChips();renderMode();renderBrief();renderRoutes();renderNodes();renderStat();
+  renderPipe();renderCOA();renderOnto();renderInject();
+}
+function renderInject(){
+  $('#injReinforce').className='inj'+(S.mods.reinforce>=2?' used':'');
+  $('#injJam').className='inj'+(S.mods.jam>=2?' used':'');
+  $('#injReinforce').disabled=S.running||S.mods.reinforce>=2;
+  $('#injJam').disabled=S.running||S.mods.jam>=2;
+  var parts=[];
+  if(S.mods.reinforce)parts.push('적 증원 '+S.mods.reinforce+'회 반영');
+  if(S.mods.jam)parts.push('통신 두절 '+S.mods.jam+'회 반영');
+  $('#injMsg').innerHTML = parts.length
+    ? (S.mode==='dash'
+        ? parts.join(' · ')+' — <b>대시보드 모드: 수치만 갱신, 방책 재계산 없음</b>'
+        : parts.join(' · ')+' — 온톨로지 재계산 완료, 방책 수치가 갱신되었습니다.')
+    : '주입하면 온톨로지가 즉시 다시 계산됩니다.';
+}
+
+/* =========================================================
+   동작
+   ========================================================= */
+function setScen(k){
+  if(!SCEN[k]||S.running)return;
+  S.scen=k;S.chosen=null;S.done=false;S.down=[];S.deltas={};S.running=false;S.manual=0;
+  S.cycle=1;S.bda=null;S.bdaApplied=false;S.carry={succ:0,risk:0};
+  S.baseNow={resp:SCEN[k].base.resp,threat:SCEN[k].base.threat,ready:SCEN[k].base.ready};
+  S.mods=readMods(k);rebuildExtra();S.sel=firstNodeId();resetClock();
+  try{sessionStorage.setItem('c2.scen',k);}catch(e){}
+  clearLog();
+  logSys('시나리오 전환 — '+sc().nm+' ('+sc().code+')');
+  logSys('온톨로지 적재 · 개체 '+allNodes().length+' · 관계 '+sc().rels.length);
+  $('#result').innerHTML='';$('#bda').innerHTML='';
+  S.metrics=null;
+  render();renderClock();
+}
+function setMode(m){
+  if(S.mode===m||S.running)return;
+  S.mode=m;
+  S.chosen=null;S.done=false;S.down=[];S.deltas={};S.metrics=null;S.manual=0;
+  S.cycle=1;S.bda=null;S.bdaApplied=false;S.carry={succ:0,risk:0};
+  S.baseNow={resp:sc().base.resp,threat:sc().base.threat,ready:sc().base.ready};
+  $('#result').innerHTML='';$('#bda').innerHTML='';clearLog();
+  logSys(m==='dash'?'모드 전환 — 관제 대시보드 (보기 전용)':'모드 전환 — 런타임 온톨로지 (폐루프 실행)');
+  if(m==='dash')logSys('경고 · 방책 실행 불가 — 수동 전파만 지원');
+  render();
+}
+function selectCOA(id){
+  if(S.running)return;
+  if(S.done){toast('BDA 피해평가를 먼저 반영하십시오');return;}
+  S.chosen=(S.chosen===id)?null:id;
+  renderPipe();renderCOA();
+  if(S.chosen){
+    var c=null;
+    sc().coas.forEach(function(x){if(x.id===S.chosen)c=x;});
+    logSys('방책 선택 — 제'+(sc().coas.indexOf(c)+1)+'안 '+c.nm);
+  }
+}
+function resetBattle(){
+  S.done=false;S.down=[];S.deltas={};S.metrics=null;
+  S.cycle=1;S.bda=null;S.bdaApplied=false;S.carry={succ:0,risk:0};
+  S.baseNow={resp:sc().base.resp,threat:sc().base.threat,ready:sc().base.ready};
+  $('#result').innerHTML='';$('#bda').innerHTML='';
+  clearLog();
+  logSys('전장 상태 초기화 — '+sc().nm);
+  renderNodes();renderStat();renderPipe();renderCOA();renderOnto();
+}
+function animateNode(id,pts,dur){
+  return new Promise(function(res){
+    var el=document.querySelector('.node[data-id="'+id+'"]');
+    if(!el||!pts||pts.length<2)return res();
+    var segs=[],total=0;
+    for(var i=1;i<pts.length;i++){
+      var d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+      segs.push(d);total+=d;
+    }
+    var t0=performance.now();
+    function frame(t){
+      var k=Math.min(1,(t-t0)/dur),target=k*total,acc=0,p=pts[pts.length-1];
+      for(var j=0;j<segs.length;j++){
+        if(target<=acc+segs[j]){
+          var f=segs[j]?(target-acc)/segs[j]:0;
+          p=[pts[j][0]+(pts[j+1][0]-pts[j][0])*f,pts[j][1]+(pts[j+1][1]-pts[j][1])*f];
+          break;
+        }
+        acc+=segs[j];
+      }
+      el.setAttribute('transform','translate('+p[0].toFixed(1)+','+p[1].toFixed(1)+')');
+      if(k<1)requestAnimationFrame(frame);else res();
+    }
+    requestAnimationFrame(frame);
+  });
+}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+function scrollToEl(sel){
+  var el=document.querySelector(sel);
+  if(!el||!el.getBoundingClientRect)return;
+  var y=el.getBoundingClientRect().top+(window.pageYOffset||0)-122;
+  try{window.scrollTo({top:y,behavior:'smooth'});}catch(e){window.scrollTo(0,y);}
+}
+
+function manualTransmit(){
+  if(S.running||!S.chosen||S.mode!=='dash')return;
+  var list=sc().coas,sel=null;
+  list.forEach(function(c){if(c.id===S.chosen)sel=c;});
+  var rank=list.indexOf(sel)+1;
+  S.manual++;
+  tick(4);
+  pushLog('man','MANUAL › 제'+rank+'안 유선 통보','1중대·2중대 전화 통보 · 부대 확인 대기');
+  tick(6);
+  pushLog('man','MANUAL › 실행 확인 미수신','0/2 부대 응답 없음 · 재계산 없음');
+  $('#result').innerHTML=
+    '<div class="verdict bad"><div class="vh"><span class="cond">DASHBOARD</span><b>실행 확인 불가</b></div>'+
+    '<p>수동 전파 '+S.manual+'회 · 부대 확인 0건. 지도·위협도·가동률은 변하지 않았습니다. 결심이 실행으로 이어지지 않습니다.</p></div>';
+  toast('수동 전파 '+S.manual+'회 · 실행 확인 0건');
+}
+
+async function approve(){
+  if(S.running||!S.chosen||S.mode!=='runtime'||S.done)return;
+  var list=sc().coas,coa=null;
+  list.forEach(function(c){if(c.id===S.chosen)coa=c;});
+  var rank=list.indexOf(coa)+1;
+  var m=calc(coa);
+  var base=S.baseNow||sc().base;
+
+  S.running=true;S.t0=performance.now();
+  $('#result').innerHTML='';
+  if(window.innerWidth<920)scrollToEl('#cardMap');
+  renderPipe();renderCOA();renderInject();
+  logSys('지휘관 승인 — 제'+rank+'안 '+coa.nm+' ('+m.succ+'%)');
+
+  var movers=(coa.moves||[]).map(function(mv){
+    return animateNode(mv.node,mv.pts,mv.dur||2200);
+  });
+  await sleep(200);
+
+  for(var i=0;i<coa.steps.length;i++){
+    tick(1+Math.floor(Math.random()*3));
+    pushLog('step',coa.steps[i].p,coa.steps[i].m);
+    await sleep(560);
+  }
+  await Promise.all(movers);
+
+  var elapsed=Math.max(0.6,(performance.now()-S.t0)/1000);
+  var verdict=verdictOf(m.succ);
+  var ok=verdict!=='임무 실패';
+
+  if(ok&&coa.result.down)coa.result.down.forEach(function(id){if(S.down.indexOf(id)<0)S.down.push(id);});
+  if(ok&&coa.result.deltas){
+    Object.keys(coa.result.deltas).forEach(function(id){
+      S.deltas[id]=S.deltas[id]||{};
+      Object.keys(coa.result.deltas[id]).forEach(function(k){S.deltas[id][k]=coa.result.deltas[id][k];});
+    });
+  }
+
+  var red=verdict==='임무 성공'?0.26:(verdict==='부분 성공'?0.58:0.86);
+  var threatAfter=Math.round(base.threat*red);
+  var readyAfter=Math.min(98,base.ready+(verdict==='임무 성공'?22:(verdict==='부분 성공'?14:6)));
+  var respCut=Math.max(0,base.resp-m.time);
+  var respPct=Math.round(respCut/base.resp*100);
+  var threatCut=Math.round((base.threat-threatAfter)/base.threat*100);
+
+  S.metrics={verdict:verdict,elapsed:elapsed,threatAfter:threatAfter,readyAfter:readyAfter,
+             respCut:respCut,respPct:respPct,threatCut:threatCut,base:base,time:m.time};
+
+  S.done=true;S.running=false;S.bdaApplied=false;
+
+  var primary=(coa.moves&&coa.moves[0])?coa.moves[0].node:'co1';
+  var target=verdict==='임무 성공'?'무력화 · 격추 확인':(verdict==='부분 성공'?'손상 · 잔존 활동':'활동 지속 · 재타격 필요');
+  S.bda={
+    cycle:S.cycle,verdict:verdict,rank:rank,coa:coa,
+    target:target,targetShort:verdict==='임무 성공'?'격추 확인':(verdict==='부분 성공'?'손상':( '지속')),
+    ammo:AMMO_LOG[S.scen+'.'+coa.id]||'주 임무 자산 집행',
+    loss:verdict==='임무 성공'?'없음':(verdict==='부분 성공'?'경상 1명 · 장비 정상':'부상 2명 · 장비 손상 1'),
+    pos:verdict==='임무 성공'?'전개 위치 유지':(verdict==='부분 성공'?'1개 소대 후퇴':'원위치 복귀'),
+    conf:verdict==='임무 성공'?91:(verdict==='부분 성공'?84:76),
+    threatAfter:threatAfter,readyAfter:readyAfter,baseThreat:base.threat,baseReady:base.ready,
+    primary:primary,
+    ammoLoss:verdict==='임무 성공'?9:(verdict==='부분 성공'?14:12),
+    carry:verdict==='임무 성공'?{succ:5,risk:-10}:(verdict==='부분 성공'?{succ:-6,risk:-2}:{succ:-14,risk:6}),
+    applied:false
+  };
+
+  tick(2);
+  pushLog('step','mcp://bda/assess','BDA 전투피해평가 실시 · 잔존 위협 '+threatAfter+' · 평가 신뢰도 '+S.bda.conf+'%');
+  pushLog('sys','BDA READY','C'+S.cycle+' 평가 완료 — 온톨로지 입력 반영 대기');
+
+  renderNodes();renderStat();renderPipe();renderCOA();renderOnto();renderInject();
+  renderResult(coa,rank,m,verdict,elapsed);
+  renderBDA();
+  saveDecision({ts:Date.now(),scen:sc().nm,coa:coa.nm,rank:rank,verdict:verdict,succ:m.succ,time:m.time,risk:m.risk,cycle:S.cycle});
+  renderHistory();
+  toast(verdict+' · 위협 '+threatCut+'% 감소 · '+elapsed.toFixed(1)+'초');
+  if(window.innerWidth<920)setTimeout(function(){scrollToEl('#result');},700);
+}
+
+function renderBDA(){
+  var b=S.bda,el=$('#bda');
+  if(!b){el.innerHTML='';return;}
+  var pn=nodeById(b.primary),ammoLine='탄약 소모 반영';
+  if(pn){
+    var ai=ammoIdx(pn);
+    if(ai>=0){
+      var v=statsOf(pn)[ai][1];
+      if(typeof v==='number')ammoLine=pn.nm+' '+pn.st[ai][0]+' '+v+'% → '+(v-b.ammoLoss)+'%';
+    }
+  }
+  el.innerHTML='<div class="bda">'+
+    '<div class="bda-h"><span class="cond">BDA · 전투피해평가</span><span class="s">C'+b.cycle+' · 자동 생성</span></div>'+
+    '<div class="bda-row"><span class="k">표적 상태</span><span class="v"><b>'+esc(b.target)+'</b></span></div>'+
+    '<div class="bda-row"><span class="k">잔존 위협</span><span class="v"><b>'+b.threatAfter+'%</b> <span class="mono" style="color:var(--dim2);font-size:9.5px">('+b.baseThreat+' → '+b.threatAfter+')</span></span></div>'+
+    '<div class="bda-row"><span class="k">탄약 소모</span><span class="v">'+esc(b.ammo)+'</span></div>'+
+    '<div class="bda-row"><span class="k">아군 상태</span><span class="v">'+esc(b.loss)+' · '+esc(b.pos)+'</span></div>'+
+    '<div class="bda-row"><span class="k">평가 신뢰도</span><span class="v">'+b.conf+'% <span style="color:var(--dim2);font-size:9.5px">EO/IR · 레이더 교차</span></span></div>'+
+    '<div class="bda-in"><h4>다음 사이클 온톨로지 입력</h4><ol>'+
+      '<li>잔존 위협 <b>'+b.threatAfter+'%</b> → 위협 지수 갱신</li>'+
+      '<li><b>'+esc(ammoLine)+'</b></li>'+
+      '<li>표적 상태 <b>'+esc(b.targetShort)+'</b> → 관계 재구성</li>'+
+      '<li>방책 신뢰도 <b>'+(b.carry.succ>0?'+':'')+b.carry.succ+'%</b> (실행 검증 반영)</li>'+
+    '</ol>'+
+    '<button class="bda-btn" id="bdaBtn" data-act="apply">BDA 결과를 온톨로지에 반영 → '+(b.cycle+1)+'차 사이클</button>'+
+    '<button class="bda-skip" id="bdaSkip" data-act="skip">평가 무시 · 상황 초기화</button>'+
+    '</div></div>';
+}
+
+function applyBDA(){
+  var b=S.bda;
+  if(!b||b.applied||S.running)return;
+  b.applied=true;
+  var pn=nodeById(b.primary);
+  if(pn){
+    var ai=ammoIdx(pn);
+    if(ai>=0){
+      S.deltas[pn.id]=S.deltas[pn.id]||{};
+      S.deltas[pn.id][ai]=(typeof S.deltas[pn.id][ai]==='number'?S.deltas[pn.id][ai]:0)-b.ammoLoss;
+    }
+  }
+  S.carry=b.carry;
+  S.cycle=b.cycle+1;
+  S.baseNow={resp:(S.metrics?S.metrics.time:S.baseNow.resp),threat:b.threatAfter,ready:b.readyAfter};
+  S.bda=null;S.bdaApplied=true;S.chosen=null;S.done=false;
+  $('#result').innerHTML='';$('#bda').innerHTML='';
+  tick(2);
+  pushLog('sys','BDA → ONTOLOGY','평가 결과 입력 반영 · 잔존 위협 '+b.threatAfter+'% · 탄약 -'+b.ammoLoss+'%');
+  pushLog('sys','RECOMPUTE','온톨로지 재계산 완료 — '+S.cycle+'차 사이클 방책 3안 재산출');
+  renderNodes();renderStat();renderPipe();renderCOA();renderOnto();renderInject();
+  toast('BDA 반영 — '+S.cycle+'차 사이클 시작');
+}
+
+function skipBDA(){
+  if(!S.bda)return;
+  S.bda=null;S.bdaApplied=false;S.metrics=null;
+  resetBattle();
+  toast('BDA 무시 · 상황 초기화');
+}
+
+function renderResult(coa,rank,m,verdict,elapsed){
+  var cls=verdict==='임무 성공'?'good':(verdict==='부분 성공'?'warn':'bad');
+  var base=(S.metrics&&S.metrics.base)||sc().base,mt=S.metrics;
+  var dResp=mt.respCut>0?('▼ '+mt.respCut+'분 단축 ('+mt.respPct+'%)'):'변화 없음';
+  var dThreat='▼ '+mt.threatCut+'% 감소';
+  var dReady='▲ '+(mt.readyAfter-base.ready)+'%p';
+  var note=(verdict==='임무 실패')?'<p style="margin-top:6px;color:#ffb3ba">위협 완전 제거 실패 · 재결심이 필요합니다.</p>':'';
+  $('#result').innerHTML=
+    '<div class="verdict '+cls+'">'+
+      '<div class="vh"><span class="cond">MISSION RESULT</span><b>'+verdict+'</b></div>'+
+      '<p>'+esc(coa.result.text)+'</p>'+note+
+      '<div class="vrow"><span>방책 <b>제'+rank+'안</b></span><span>성공확률 <b>'+m.succ+'%</b></span>'+
+      '<span>소요 <b>'+m.time+'분</b></span><span>MCP <b>'+coa.steps.length+'건</b></span>'+
+      '<span>결심→실행 <b>'+elapsed.toFixed(1)+'초</b></span></div>'+
+    '</div>'+
+    '<div class="kpi">'+
+      '<div class="kpi-h"><span class="cond">폐루프 효과 측정</span><span class="s">BEFORE → AFTER</span></div>'+
+      '<div class="kpi-row"><span class="k">대응 시간</span><span class="v">'+base.resp+'분 → <b>'+m.time+'분</b></span><span class="d">'+dResp+' <span>수동 판단·전파 대비</span></span></div>'+
+      '<div class="kpi-row"><span class="k">위협 지수</span><span class="v">'+base.threat+' → <b>'+mt.threatAfter+'</b></span><span class="d">'+dThreat+'</span></div>'+
+      '<div class="kpi-row"><span class="k">자산 가동률</span><span class="v">'+base.ready+'% → <b>'+mt.readyAfter+'%</b></span><span class="d">'+dReady+'</span></div>'+
+      '<div class="kpi-row"><span class="k">결심→실행 지연</span><span class="v">수동 ∞ → <b>'+elapsed.toFixed(1)+'초</b></span><span class="d">MCP 명령 '+coa.steps.length+'건 집행 · 확인 100%</span></div>'+
+    '</div>';
+}
+function resetAll(){
+  if(S.running)return;
+  S.mods={reinforce:0,jam:0};S.extra=[];S.chosen=null;S.done=false;S.down=[];S.deltas={};S.metrics=null;S.manual=0;
+  S.cycle=1;S.bda=null;S.bdaApplied=false;S.carry={succ:0,risk:0};
+  S.baseNow={resp:sc().base.resp,threat:sc().base.threat,ready:sc().base.ready};
+  S.sel=firstNodeId();resetClock();saveMods();rebuildExtra();
+  $('#result').innerHTML='';$('#bda').innerHTML='';
+  clearLog();logSys('상황 초기화 — '+sc().nm);
+  render();renderClock();
+}
+
+/* =========================================================
+   이벤트
+   ========================================================= */
+$('#scenbar').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('.chip'):null;
+  if(b)setScen(b.getAttribute('data-scen'));
+});
+$('#seg').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('.segbtn'):null;
+  if(b)setMode(b.getAttribute('data-mode'));
+});
+$('#commsBtn').addEventListener('click',function(){
+  if(S.running)return;
+  if(S.done){toast('BDA 피해평가를 먼저 반영하십시오');return;}
+  S.comms=(S.comms==='link')?'edge':'link';
+  try{sessionStorage.setItem('c2.comms',S.comms);}catch(e){}
+  logSys('통신 상태 전환 — '+(S.comms==='edge'?'엣지 추론 (링크 없이 동작)':'위성 링크 정상'));
+  toast(S.comms==='edge'?'엣지 추론 — 링크 없이 자체 판단':'위성 링크 정상 — 클라우드 추론');
+  renderBadge();renderPipe();renderCOA();
+});
+$('#coas').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('.coa'):null;
+  if(b)selectCOA(b.getAttribute('data-coa'));
+});
+$('#approveBtn').addEventListener('click',function(){
+  if(S.mode==='dash')manualTransmit();else approve();
+});
+$('#bda').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-act]'):null;
+  if(!b)return;
+  if(b.getAttribute('data-act')==='apply')applyBDA();
+  else if(b.getAttribute('data-act')==='skip')skipBDA();
+});
+$('#nodes').addEventListener('click',function(e){
+  var g=e.target.closest?e.target.closest('.node'):null;
+  if(!g)return;
+  S.sel=g.getAttribute('data-id');
+  renderNodes();renderStat();
+  var n=nodeById(S.sel);
+  if(n){
+    var st=statsOf(n),bits=[];
+    for(var i=0;i<st.length&&bits.length<2;i++){
+      bits.push(st[i][0]+' '+(typeof st[i][1]==='number'?st[i][1]+'%':st[i][1]));
+    }
+    toast(n.nm+' · '+bits.join(' · '));
+  }
+});
+$('#injReinforce').addEventListener('click',function(){inject('reinforce');});
+$('#injJam').addEventListener('click',function(){
+  inject('jam');
+  if(S.mods.jam===1){S.comms='edge';try{sessionStorage.setItem('c2.comms','edge');}catch(e){}
+    renderMode();renderCOA();}
+});
+$('#resetBtn').addEventListener('click',resetAll);
+
+document.querySelectorAll('.tabbtn').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.getAttribute('data-tab');
+    document.querySelectorAll('.tabbtn').forEach(function(x){x.classList.toggle('on',x===b);});
+    $('#coaPanel').classList.toggle('off',t!=='coa');
+    $('#ontoPanel').classList.toggle('off',t!=='onto');
+  });
+});
+
+function inject(kind){
+  if(S.running||S.mods[kind]>=2)return;
+  if(S.done){toast('BDA 피해평가를 먼저 반영하십시오');return;}
+  S.mods[kind]++;
+  saveMods();rebuildExtra();
+  if(S.mode==='dash'){
+    toast(kind==='reinforce'?'데이터 갱신 · 방책 재계산 없음':'데이터 갱신 · 재계산 없음');
+    logSys('DATA UPDATE — '+(kind==='reinforce'?'적 증원 1건 수신':'통신 두절 1건 수신'));
+    logSys('경고 · 대시보드 모드 — 방책 재계산 미실시');
+  }else{
+    logSys('온톨로지 재계산 — '+(kind==='reinforce'?'위협 개체 +1':'통신 저하 +1')+' · 방책 3안 수치 갱신');
+    toast(kind==='reinforce'?'적 증원 반영 · 방책 재계산':'통신 두절 · 엣지 추론 전환');
+  }
+  render();
+}
+
+/* =========================================================
+   초기화
+   ========================================================= */
+(function init(){
+  var s=null;
+  try{s=sessionStorage.getItem('c2.scen');}catch(e){}
+  S.scen=(s&&SCEN[s])?s:'drone';
+  try{var cm=sessionStorage.getItem('c2.comms');if(cm)S.comms=cm;}catch(e){}
+  S.mode='runtime';
+  S.baseNow={resp:SCEN[S.scen].base.resp,threat:SCEN[S.scen].base.threat,ready:SCEN[S.scen].base.ready};
+  S.mods=readMods(S.scen);rebuildExtra();
+  S.sel=firstNodeId();resetClock();
+  renderClock();
+  renderHistory();
+  render();
+  clearLog();
+  logSys('시나리오 적재 — '+sc().nm+' ('+sc().code+')');
+  logSys('온톨로지 적재 · 개체 '+allNodes().length+' · 관계 '+sc().rels.length);
+  setInterval(function(){if(!S.running){S.clock=(S.clock+1)%86400;renderClock();}},1000);
+})();
+
+})();
+</script>
+</body>
+</html>
