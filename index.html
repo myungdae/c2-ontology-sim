@@ -1753,9 +1753,9 @@ function renderStack(){
   var st=hydStats();
   var rec=(S.mode==='runtime'&&st.best)?('추천 제'+(st.best.i+1)+'안'):'3안 비교';
   el.innerHTML=
-    '<button class="tier t3" data-tier="wield"><span class="tl">L3</span><span class="tt"><b>WIELD ONTOLOGY</b><i>지휘관 대시보드 · COP · COA · MCP · BDA 폐루프</i></span><span class="tv">'+allNodes().length+'개체 · '+rec+'</span></button>'+
-    '<button class="tier t2" data-tier="activate"><span class="tl">L2</span><span class="tt"><b>ACTIVATE ONTOLOGY</b><i>이벤트 → 개체·관계 활성화 · 방책 가용성/우선순위</i></span><span class="tv">'+rels+'관계'+(dyn?' · 단절 '+dyn:'')+(dyn?'':(hydActive()?' · 정지':''))+'</span></button>'+
-    '<button class="tier t1" data-tier="hydrate"><span class="tl">L1</span><span class="tt"><b>HYDRATE ONTOLOGY</b><i>유무인 원시 텔레메트리 수신 · 표준 스키마 정규화</i></span><span class="tv">'+mumProtoCount()+'종 · '+mumFields()+'필드</span></button>';
+    '<button class="tier t3" data-tier="wield"><span class="tl">L3</span><span class="tt"><b>WIELD ONTOLOGY</b><i>지휘관 결심 · COP · COA · MCP · BDA</i></span><span class="tv">'+allNodes().length+'개체 · '+rec+'</span></button>'+
+    '<button class="tier t2" data-tier="activate"><span class="tl">L2</span><span class="tt"><b>ACTIVATE ONTOLOGY</b><i>이벤트 → 관계·방책 재구성</i></span><span class="tv">'+rels+'관계'+(dyn?' · 단절 '+dyn:'')+(dyn?'':(hydActive()?' · 정지':''))+'</span></button>'+
+    '<button class="tier t1" data-tier="hydrate"><span class="tl">L1</span><span class="tt"><b>HYDRATE ONTOLOGY</b><i>유무인 원시 데이터 수신 · 정규화</i></span><span class="tv">'+mumProtoCount()+'종 · '+mumFields()+'필드</span></button>';
 }
 
 /* ---------- 실시간 하이드레이션 ---------- */
