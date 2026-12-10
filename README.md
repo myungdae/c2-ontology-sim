@@ -5,6 +5,8 @@
 > 시연용 프로토타입입니다. 표시되는 수치·좌표·부대 편성은 모두 시나리오 가정값이며 실제 작전 데이터가 아닙니다.
 > K-DEX 2026 LIG D&A 부스 C2 콘셉트를 참고해 구성했습니다.
 
+📐 **기술 아키텍처 문서: [ARCHITECTURE.md](ARCHITECTURE.md)** · **다이어그램: [architecture.svg](architecture.svg)** — L1 Hydrate → L2 Activate → L3 Wield + MCP 실행 버스 + BDA 폐루프의 구조·인터페이스·검증 지표.
+
 ## 3계층 온톨로지 아키텍처 — Hydrate → Activate → Wield
 
 화면 최상단에 **3계층 바**가 있고, 각 카드 제목에 소속 계층(L1·L2·L3)이 붙습니다. 아래층 데이터가 위층 결심을 만드는 구조입니다.
@@ -85,7 +87,9 @@ L1 카드는 이 6개 자산의 수신 상태를 `프로토콜 · 자산 · 원�
 ## 구성
 
 ```
-index.html   # 전체 시뮬레이터 (HTML + CSS + JS 단일 파일, 무의존)
+index.html        # 전체 시뮬레이터 (HTML + CSS + JS 단일 파일, 무의존)
+ARCHITECTURE.md   # 기술 아키텍처 문서 (LIG 브리핑용)
+architecture.svg  # 3계층 + MCP + BDA 아키텍처 다이어그램
 README.md
 ```
 

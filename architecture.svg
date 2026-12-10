@@ -1,0 +1,339 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1280" width="1680" height="1280" role="img" aria-labelledby="ttl dsc" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+<title id="ttl">대대급 런타임 운영 온톨로지 C2 아키텍처</title>
+<desc id="dsc">L1 Hydrate → L2 Activate → L3 Wield 3계층 온톨로지에 MCP 실행 버스와 BDA 폐루프 피드백을 결합한 대대급 지휘통제 아키텍처.</desc>
+<defs>
+<marker id="arwC" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 z" fill="#37e0cf"/></marker>
+<marker id="arwA" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 z" fill="#ffb648"/></marker>
+<marker id="arwG" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 z" fill="#79f2a5"/></marker>
+<marker id="arwB" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 z" fill="#7fb2ff"/></marker>
+<marker id="arwR" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 z" fill="#ff5568"/></marker>
+<linearGradient id="bgGrad" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#0a1c28"/><stop offset="0.55" stop-color="#061019"/><stop offset="1" stop-color="#040b11"/></linearGradient>
+</defs>
+<rect width="1680" height="1280" fill="url(#bgGrad)"/>
+<text x="48.0" y="64.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="38" font-weight="800" fill="#eaf7fb" opacity="1.0">대대급 런타임 운영 온톨로지 C2 아키텍처</text>
+<text x="48.0" y="98.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="14.5" font-weight="500" fill="#7b95a3" letter-spacing="1.1" opacity="1.0">BATTALION-LEVEL RUNTIME OPERATIONAL ONTOLOGY  ·  HYDRATE → ACTIVATE → WIELD  ·  MCP EXECUTION  ·  BDA CLOSED LOOP</text>
+<text x="1632.0" y="54.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="600" fill="#7b95a3" text-anchor="end" opacity="1.0">LIG D&amp;A · ARCHITECTURE BRIEF</text>
+<text x="1632.0" y="76.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#7b95a3" text-anchor="end" opacity="1.0">v1.0 · 2026-12-11</text>
+<line x1="48.0" y1="114.0" x2="1632.0" y2="114.0" stroke="#1e4356" stroke-width="1" stroke-linecap="round" opacity="1.0"/>
+<rect x="40.0" y="132.0" width="200.0" height="206.0" rx="10" fill="#071119" stroke="#1e4356" stroke-width="1" opacity="1.0"/>
+<text x="54.0" y="158.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.5" font-weight="800" fill="#7b95a3" letter-spacing="0.8" opacity="1.0">범례 · LEGEND</text>
+<line x1="52.0" y1="168.0" x2="228.0" y2="168.0" stroke="#1e4356" stroke-width="1" stroke-linecap="round" opacity="1.0"/>
+<line x1="54.0" y1="186.0" x2="74.0" y2="186.0" stroke="#37e0cf" stroke-width="3" stroke-linecap="round" opacity="1.0"/>
+<text x="82.0" y="190.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.2" font-weight="600" fill="#eaf7fb" opacity="1.0">L1  센서 수집·정규화</text>
+<text x="82.0" y="203.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.6" font-weight="400" fill="#7b95a3" opacity="1.0">데이터 흐름 ▲</text>
+<line x1="54.0" y1="216.0" x2="74.0" y2="216.0" stroke="#ffb648" stroke-width="3" stroke-linecap="round" opacity="1.0"/>
+<text x="82.0" y="220.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.2" font-weight="600" fill="#eaf7fb" opacity="1.0">L2  관계·방책 재구성</text>
+<text x="82.0" y="233.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.6" font-weight="400" fill="#7b95a3" opacity="1.0">이벤트 → 가용성</text>
+<line x1="54.0" y1="246.0" x2="74.0" y2="246.0" stroke="#79f2a5" stroke-width="3" stroke-linecap="round" opacity="1.0"/>
+<text x="82.0" y="250.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.2" font-weight="600" fill="#eaf7fb" opacity="1.0">L3  지휘 결심·집행</text>
+<text x="82.0" y="263.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.6" font-weight="400" fill="#7b95a3" opacity="1.0">COP · COA · BDA</text>
+<line x1="54.0" y1="276.0" x2="74.0" y2="276.0" stroke="#7fb2ff" stroke-width="3" stroke-linecap="round" opacity="1.0"/>
+<text x="82.0" y="280.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.2" font-weight="600" fill="#eaf7fb" opacity="1.0">MCP 명령 경로 ▼</text>
+<text x="82.0" y="293.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.6" font-weight="400" fill="#7b95a3" opacity="1.0">승인 후 하달</text>
+<line x1="54.0" y1="306.0" x2="74.0" y2="306.0" stroke="#d08b2a" stroke-width="3" stroke-linecap="round" opacity="1.0"/>
+<text x="82.0" y="310.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.2" font-weight="600" fill="#eaf7fb" opacity="1.0">BDA 폐루프 피드백</text>
+<text x="82.0" y="323.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.6" font-weight="400" fill="#7b95a3" opacity="1.0">C+1 재계산</text>
+<text x="42.0" y="368.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11" font-weight="500" fill="#a9c3cf" opacity="1.0">▲ 아래층 데이터가</text>
+<text x="42.0" y="386.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11" font-weight="500" fill="#a9c3cf" opacity="1.0">   위층 결심을 만듭니다</text>
+<text x="42.0" y="404.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11" font-weight="500" fill="#a9c3cf" opacity="1.0">▼ 승인된 결심만 아래로</text>
+<rect x="270.0" y="132.0" width="1090.0" height="290.0" rx="14" fill="#08161f" stroke="#79f2a5" stroke-width="1.6" opacity="1.0"/>
+<rect x="271.0" y="133.0" width="1088.0" height="52.0" rx="13" fill="#79f2a5" stroke="none" stroke-width="1" opacity="0.1"/>
+<line x1="271.0" y1="185.0" x2="1359.0" y2="185.0" stroke="#79f2a5" stroke-width="1" stroke-linecap="round" opacity="0.45"/>
+<rect x="286.0" y="145.0" width="54.0" height="26.0" rx="6" fill="#79f2a5" stroke="none" stroke-width="1" opacity="0.18"/>
+<text x="313.0" y="164.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="15" font-weight="800" fill="#79f2a5" text-anchor="middle" opacity="1.0">L3</text>
+<text x="354.0" y="166.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="22" font-weight="800" fill="#eaf7fb" letter-spacing="0.6" opacity="1.0">WIELD ONTOLOGY</text>
+<text x="1344.0" y="165.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13.5" font-weight="500" fill="#a9c3cf" text-anchor="end" opacity="1.0">L3 · 지휘관 결심 · COP · MCP 집행 · BDA</text>
+<rect x="286.0" y="190.0" width="255.0" height="216.0" rx="9" fill="#0b1e2b" stroke="#1e4356" stroke-width="1" opacity="1.0"/>
+<rect x="286.0" y="190.0" width="3.5" height="216.0" rx="2" fill="#79f2a5" stroke="none" stroke-width="1" opacity="0.85"/>
+<text x="300.0" y="220.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="15.5" font-weight="800" fill="#eaf7fb" opacity="1.0">지휘관 결심 COP</text>
+<text x="300.0" y="240.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="600" fill="#79f2a5" letter-spacing="1.1" opacity="0.85">COMMON OPERATIONAL PICTURE</text>
+<line x1="300.0" y1="250.0" x2="527.0" y2="250.0" stroke="#1e4356" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+<circle cx="303.0" cy="268.0" r="1.8" fill="#79f2a5" stroke="none" stroke-width="1"/>
+<text x="312.0" y="272.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">전장상황도 400×470 SVG 지도</text>
+<circle cx="303.0" cy="290.0" r="1.8" fill="#79f2a5" stroke="none" stroke-width="1"/>
+<text x="312.0" y="294.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">MSR · 교량 · 위협 반경 · 아군 자산</text>
+<circle cx="303.0" cy="312.0" r="1.8" fill="#79f2a5" stroke="none" stroke-width="1"/>
+<text x="312.0" y="316.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">개체 탭 → 상태·출처·좌표</text>
+<circle cx="303.0" cy="334.0" r="1.8" fill="#79f2a5" stroke="none" stroke-width="1"/>
+<text x="312.0" y="338.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">드론 침투 · 보급로 매복 · 재밍</text>
+<rect x="553.0" y="190.0" width="255.0" height="216.0" rx="9" fill="#0b1e2b" stroke="#1e4356" stroke-width="1" opacity="1.0"/>
+<rect x="553.0" y="190.0" width="3.5" height="216.0" rx="2" fill="#79f2a5" stroke="none" stroke-width="1" opacity="0.85"/>
+<text x="567.0" y="220.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="15.5" font-weight="800" fill="#eaf7fb" opacity="1.0">COA ×3 · 지휘 결심</text>
+<text x="567.0" y="240.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="600" fill="#79f2a5" letter-spacing="1.1" opacity="0.85">COURSE OF ACTION</text>
+<line x1="567.0" y1="250.0" x2="794.0" y2="250.0" stroke="#1e4356" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+<circle cx="570.0" cy="268.0" r="1.8" fill="#79f2a5" stroke="none" stroke-width="1"/>
+<text x="579.0" y="272.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">성공확률·소요시간·위험 3지표</text>
+<circle cx="570.0" cy="290.0" r="1.8" fill="#79f2a5" stroke="none" stroke-width="1"/>
+<text x="579.0" y="294.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">× 실행 불가 · ★ 새 추천안</text>
+<circle cx="570.0" cy="312.0" r="1.8" fill="#79f2a5" stroke="none" stroke-width="1"/>
+<text x="579.0" y="316.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">선택 → 승인 → 집행 (HITL)</text>
+<circle cx="570.0" cy="334.0" r="1.8" fill="#79f2a5" stroke="none" stroke-width="1"/>
+<text x="579.0" y="338.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">승인 없이는 명령이 나가지 않음</text>
+<rect x="820.0" y="190.0" width="255.0" height="216.0" rx="9" fill="#0b1e2b" stroke="#1e4356" stroke-width="1" opacity="1.0"/>
+<rect x="820.0" y="190.0" width="3.5" height="216.0" rx="2" fill="#79f2a5" stroke="none" stroke-width="1" opacity="0.85"/>
+<text x="834.0" y="220.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="15.5" font-weight="800" fill="#eaf7fb" opacity="1.0">MCP 실행 버스</text>
+<text x="834.0" y="240.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="600" fill="#79f2a5" letter-spacing="1.1" opacity="0.85">EXECUTION · ACK</text>
+<line x1="834.0" y1="250.0" x2="1061.0" y2="250.0" stroke="#1e4356" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+<circle cx="837.0" cy="268.0" r="1.8" fill="#79f2a5" stroke="none" stroke-width="1"/>
+<text x="846.0" y="272.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">mcp:// 명령 25종 · 12 네임스페이스</text>
+<circle cx="837.0" cy="290.0" r="1.8" fill="#79f2a5" stroke="none" stroke-width="1"/>
+<text x="846.0" y="294.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">드론·화력·중대·중계소 직접 제어</text>
+<circle cx="837.0" cy="312.0" r="1.8" fill="#79f2a5" stroke="none" stroke-width="1"/>
+<text x="846.0" y="316.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">명령별 ACK · 집행 확인 100%</text>
+<circle cx="837.0" cy="334.0" r="1.8" fill="#79f2a5" stroke="none" stroke-width="1"/>
+<text x="846.0" y="338.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">결심→집행 지연 초 단위 측정</text>
+<rect x="1087.0" y="190.0" width="255.0" height="216.0" rx="9" fill="#0b1e2b" stroke="#1e4356" stroke-width="1" opacity="1.0"/>
+<rect x="1087.0" y="190.0" width="3.5" height="216.0" rx="2" fill="#79f2a5" stroke="none" stroke-width="1" opacity="0.85"/>
+<text x="1101.0" y="220.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="15.5" font-weight="800" fill="#eaf7fb" opacity="1.0">BDA 전투피해평가</text>
+<text x="1101.0" y="240.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="600" fill="#79f2a5" letter-spacing="1.1" opacity="0.85">BATTLE DAMAGE ASSESSMENT</text>
+<line x1="1101.0" y1="250.0" x2="1328.0" y2="250.0" stroke="#1e4356" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+<circle cx="1104.0" cy="268.0" r="1.8" fill="#79f2a5" stroke="none" stroke-width="1"/>
+<text x="1113.0" y="272.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">표적 상태 · 잔존 위협 · 탄약 소모</text>
+<circle cx="1104.0" cy="290.0" r="1.8" fill="#79f2a5" stroke="none" stroke-width="1"/>
+<text x="1113.0" y="294.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">아군 상태 · 평가 신뢰도 76~91%</text>
+<circle cx="1104.0" cy="312.0" r="1.8" fill="#79f2a5" stroke="none" stroke-width="1"/>
+<text x="1113.0" y="316.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">잔존 위협 → 위협 지수 갱신</text>
+<circle cx="1104.0" cy="334.0" r="1.8" fill="#79f2a5" stroke="none" stroke-width="1"/>
+<text x="1113.0" y="338.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">온톨로지로 재입력 (C+1)</text>
+<rect x="270.0" y="470.0" width="1090.0" height="290.0" rx="14" fill="#08161f" stroke="#ffb648" stroke-width="1.6" opacity="1.0"/>
+<rect x="271.0" y="471.0" width="1088.0" height="52.0" rx="13" fill="#ffb648" stroke="none" stroke-width="1" opacity="0.1"/>
+<line x1="271.0" y1="523.0" x2="1359.0" y2="523.0" stroke="#ffb648" stroke-width="1" stroke-linecap="round" opacity="0.45"/>
+<rect x="286.0" y="483.0" width="54.0" height="26.0" rx="6" fill="#ffb648" stroke="none" stroke-width="1" opacity="0.18"/>
+<text x="313.0" y="502.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="15" font-weight="800" fill="#ffb648" text-anchor="middle" opacity="1.0">L2</text>
+<text x="354.0" y="504.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="22" font-weight="800" fill="#eaf7fb" letter-spacing="0.6" opacity="1.0">ACTIVATE ONTOLOGY</text>
+<text x="1344.0" y="503.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13.5" font-weight="500" fill="#a9c3cf" text-anchor="end" opacity="1.0">L2 · 이벤트 → 관계·방책 재구성</text>
+<rect x="286.0" y="528.0" width="255.0" height="216.0" rx="9" fill="#0b1e2b" stroke="#1e4356" stroke-width="1" opacity="1.0"/>
+<rect x="286.0" y="528.0" width="3.5" height="216.0" rx="2" fill="#ffb648" stroke="none" stroke-width="1" opacity="0.85"/>
+<text x="300.0" y="558.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="15.5" font-weight="800" fill="#eaf7fb" opacity="1.0">런타임 하이드레이션</text>
+<text x="300.0" y="578.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="600" fill="#ffb648" letter-spacing="1.1" opacity="0.85">RUNTIME HYDRATION</text>
+<line x1="300.0" y1="588.0" x2="527.0" y2="588.0" stroke="#1e4356" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+<circle cx="303.0" cy="606.0" r="1.8" fill="#ffb648" stroke="none" stroke-width="1"/>
+<text x="312.0" y="610.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">배터리 15% 급감 → 요격 불가</text>
+<circle cx="303.0" cy="628.0" r="1.8" fill="#ffb648" stroke="none" stroke-width="1"/>
+<text x="312.0" y="632.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">통신 30% 저하 → 엣지 전환</text>
+<circle cx="303.0" cy="650.0" r="1.8" fill="#ffb648" stroke="none" stroke-width="1"/>
+<text x="312.0" y="654.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">현장 보고 → 교량·우회로 차단</text>
+<circle cx="303.0" cy="672.0" r="1.8" fill="#ffb648" stroke="none" stroke-width="1"/>
+<text x="312.0" y="676.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">이벤트 1건 = 관계 2건 단절</text>
+<rect x="553.0" y="528.0" width="255.0" height="216.0" rx="9" fill="#0b1e2b" stroke="#1e4356" stroke-width="1" opacity="1.0"/>
+<rect x="553.0" y="528.0" width="3.5" height="216.0" rx="2" fill="#ffb648" stroke="none" stroke-width="1" opacity="0.85"/>
+<text x="567.0" y="558.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="15.5" font-weight="800" fill="#eaf7fb" opacity="1.0">컨텍스트 그래프</text>
+<text x="567.0" y="578.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="600" fill="#ffb648" letter-spacing="1.1" opacity="0.85">LIVE RELATION GRAPH</text>
+<line x1="567.0" y1="588.0" x2="794.0" y2="588.0" stroke="#1e4356" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+<circle cx="570.0" cy="606.0" r="1.8" fill="#ffb648" stroke="none" stroke-width="1"/>
+<text x="579.0" y="610.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">개체 · 관계 · 신뢰도 · 출처</text>
+<circle cx="570.0" cy="628.0" r="1.8" fill="#ffb648" stroke="none" stroke-width="1"/>
+<text x="579.0" y="632.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">단절 × → 대체 경로 확보</text>
+<circle cx="570.0" cy="650.0" r="1.8" fill="#ffb648" stroke="none" stroke-width="1"/>
+<text x="579.0" y="654.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">킬드론→표적 / 대대 C2→자주포</text>
+<circle cx="570.0" cy="672.0" r="1.8" fill="#ffb648" stroke="none" stroke-width="1"/>
+<text x="579.0" y="676.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">모든 판단의 근거 추적 가능</text>
+<rect x="820.0" y="528.0" width="255.0" height="216.0" rx="9" fill="#0b1e2b" stroke="#1e4356" stroke-width="1" opacity="1.0"/>
+<rect x="820.0" y="528.0" width="3.5" height="216.0" rx="2" fill="#ffb648" stroke="none" stroke-width="1" opacity="0.85"/>
+<text x="834.0" y="558.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="15.5" font-weight="800" fill="#eaf7fb" opacity="1.0">제약조건 솔버</text>
+<text x="834.0" y="578.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="600" fill="#ffb648" letter-spacing="1.1" opacity="0.85">CONSTRAINT SOLVER</text>
+<line x1="834.0" y1="588.0" x2="1061.0" y2="588.0" stroke="#1e4356" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+<circle cx="837.0" cy="606.0" r="1.8" fill="#ffb648" stroke="none" stroke-width="1"/>
+<text x="846.0" y="610.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">배터리 ≥ 40% · 링크 ≥ 30%</text>
+<circle cx="837.0" cy="628.0" r="1.8" fill="#ffb648" stroke="none" stroke-width="1"/>
+<text x="846.0" y="632.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">기동로 확보 · 표적 핸드오프</text>
+<circle cx="837.0" cy="650.0" r="1.8" fill="#ffb648" stroke="none" stroke-width="1"/>
+<text x="846.0" y="654.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">제약 위반 방책 = 실행 불가</text>
+<circle cx="837.0" cy="672.0" r="1.8" fill="#ffb648" stroke="none" stroke-width="1"/>
+<text x="846.0" y="676.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">잔여 방책 성공·시간·위험 재채점</text>
+<rect x="1087.0" y="528.0" width="255.0" height="216.0" rx="9" fill="#0b1e2b" stroke="#1e4356" stroke-width="1" opacity="1.0"/>
+<rect x="1087.0" y="528.0" width="3.5" height="216.0" rx="2" fill="#ffb648" stroke="none" stroke-width="1" opacity="0.85"/>
+<text x="1101.0" y="558.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="15.5" font-weight="800" fill="#eaf7fb" opacity="1.0">동적 가용성 판정</text>
+<text x="1101.0" y="578.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="600" fill="#ffb648" letter-spacing="1.1" opacity="0.85">DYNAMIC AVAILABILITY</text>
+<line x1="1101.0" y1="588.0" x2="1328.0" y2="588.0" stroke="#1e4356" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+<circle cx="1104.0" cy="606.0" r="1.8" fill="#ffb648" stroke="none" stroke-width="1"/>
+<text x="1113.0" y="610.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">실행 가능 2안 / 실행 불가 1안</text>
+<circle cx="1104.0" cy="628.0" r="1.8" fill="#ffb648" stroke="none" stroke-width="1"/>
+<text x="1113.0" y="632.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">최고 성공확률 → ★ 새 추천안</text>
+<circle cx="1104.0" cy="650.0" r="1.8" fill="#ffb648" stroke="none" stroke-width="1"/>
+<text x="1113.0" y="654.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">순위 자동 재정렬</text>
+<circle cx="1104.0" cy="672.0" r="1.8" fill="#ffb648" stroke="none" stroke-width="1"/>
+<text x="1113.0" y="676.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">가용 0안 → 승인 잠금·재심의</text>
+<rect x="270.0" y="808.0" width="1090.0" height="238.0" rx="14" fill="#08161f" stroke="#37e0cf" stroke-width="1.6" opacity="1.0"/>
+<rect x="271.0" y="809.0" width="1088.0" height="52.0" rx="13" fill="#37e0cf" stroke="none" stroke-width="1" opacity="0.1"/>
+<line x1="271.0" y1="861.0" x2="1359.0" y2="861.0" stroke="#37e0cf" stroke-width="1" stroke-linecap="round" opacity="0.45"/>
+<rect x="286.0" y="821.0" width="54.0" height="26.0" rx="6" fill="#37e0cf" stroke="none" stroke-width="1" opacity="0.18"/>
+<text x="313.0" y="840.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="15" font-weight="800" fill="#37e0cf" text-anchor="middle" opacity="1.0">L1</text>
+<text x="354.0" y="842.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="22" font-weight="800" fill="#eaf7fb" letter-spacing="0.6" opacity="1.0">HYDRATE ONTOLOGY</text>
+<text x="1344.0" y="841.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13.5" font-weight="500" fill="#a9c3cf" text-anchor="end" opacity="1.0">L1 · 이기종 센서 수집 · 정규화</text>
+<rect x="286.0" y="866.0" width="255.0" height="164.0" rx="9" fill="#0b1e2b" stroke="#1e4356" stroke-width="1" opacity="1.0"/>
+<rect x="286.0" y="866.0" width="3.5" height="164.0" rx="2" fill="#37e0cf" stroke="none" stroke-width="1" opacity="0.85"/>
+<text x="300.0" y="896.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="15.5" font-weight="800" fill="#eaf7fb" opacity="1.0">이기종 센서 수신</text>
+<text x="300.0" y="916.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="600" fill="#37e0cf" letter-spacing="1.1" opacity="0.85">HYDRATION</text>
+<line x1="300.0" y1="926.0" x2="527.0" y2="926.0" stroke="#1e4356" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+<circle cx="303.0" cy="944.0" r="1.8" fill="#37e0cf" stroke="none" stroke-width="1"/>
+<text x="312.0" y="948.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">6개 자산 · 61개 필드</text>
+<circle cx="303.0" cy="966.0" r="1.8" fill="#37e0cf" stroke="none" stroke-width="1"/>
+<text x="312.0" y="970.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">원시 텔레메트리 무손실 수집</text>
+<circle cx="303.0" cy="988.0" r="1.8" fill="#37e0cf" stroke="none" stroke-width="1"/>
+<text x="312.0" y="992.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">자산별 데이터링크 → 대대 지휘소</text>
+<rect x="553.0" y="866.0" width="255.0" height="164.0" rx="9" fill="#0b1e2b" stroke="#1e4356" stroke-width="1" opacity="1.0"/>
+<rect x="553.0" y="866.0" width="3.5" height="164.0" rx="2" fill="#37e0cf" stroke="none" stroke-width="1" opacity="0.85"/>
+<text x="567.0" y="896.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="15.5" font-weight="800" fill="#eaf7fb" opacity="1.0">프로토콜 어댑터 5종</text>
+<text x="567.0" y="916.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="600" fill="#37e0cf" letter-spacing="1.1" opacity="0.85">PROTOCOL ADAPTERS</text>
+<line x1="567.0" y1="926.0" x2="794.0" y2="926.0" stroke="#1e4356" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+<circle cx="570.0" cy="944.0" r="1.8" fill="#37e0cf" stroke="none" stroke-width="1"/>
+<text x="579.0" y="948.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">MAVLink v2 · STANAG 4586</text>
+<circle cx="570.0" cy="966.0" r="1.8" fill="#37e0cf" stroke="none" stroke-width="1"/>
+<text x="579.0" y="970.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">ROS2 DDS · 생체·전술망</text>
+<circle cx="570.0" cy="988.0" r="1.8" fill="#37e0cf" stroke="none" stroke-width="1"/>
+<text x="579.0" y="992.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">STANAG 4609 (대공차량)</text>
+<rect x="820.0" y="866.0" width="255.0" height="164.0" rx="9" fill="#0b1e2b" stroke="#1e4356" stroke-width="1" opacity="1.0"/>
+<rect x="820.0" y="866.0" width="3.5" height="164.0" rx="2" fill="#37e0cf" stroke="none" stroke-width="1" opacity="0.85"/>
+<text x="834.0" y="896.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="15.5" font-weight="800" fill="#eaf7fb" opacity="1.0">표준 스키마 v2.1</text>
+<text x="834.0" y="916.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="600" fill="#37e0cf" letter-spacing="1.1" opacity="0.85">NORMALIZE</text>
+<line x1="834.0" y1="926.0" x2="1061.0" y2="926.0" stroke="#1e4356" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+<circle cx="837.0" cy="944.0" r="1.8" fill="#37e0cf" stroke="none" stroke-width="1"/>
+<text x="846.0" y="948.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">UAS-12 · AIR-08 · UGV-15</text>
+<circle cx="837.0" cy="966.0" r="1.8" fill="#37e0cf" stroke="none" stroke-width="1"/>
+<text x="846.0" y="970.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">UGV-11 · SOL-06 · ADA-09</text>
+<circle cx="837.0" cy="988.0" r="1.8" fill="#37e0cf" stroke="none" stroke-width="1"/>
+<text x="846.0" y="992.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">필드 매핑 · 단위·좌표계 통일</text>
+<rect x="1087.0" y="866.0" width="255.0" height="164.0" rx="9" fill="#0b1e2b" stroke="#1e4356" stroke-width="1" opacity="1.0"/>
+<rect x="1087.0" y="866.0" width="3.5" height="164.0" rx="2" fill="#37e0cf" stroke="none" stroke-width="1" opacity="0.85"/>
+<text x="1101.0" y="896.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="15.5" font-weight="800" fill="#eaf7fb" opacity="1.0">임계 감시 → 이벤트</text>
+<text x="1101.0" y="916.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="600" fill="#37e0cf" letter-spacing="1.1" opacity="0.85">THRESHOLD → EVENT</text>
+<line x1="1101.0" y1="926.0" x2="1328.0" y2="926.0" stroke="#1e4356" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+<circle cx="1104.0" cy="944.0" r="1.8" fill="#37e0cf" stroke="none" stroke-width="1"/>
+<text x="1113.0" y="948.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">배터리 40% · 링크 30% 임계</text>
+<circle cx="1104.0" cy="966.0" r="1.8" fill="#37e0cf" stroke="none" stroke-width="1"/>
+<text x="1113.0" y="970.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">임계 초과 → L2 이벤트 발화</text>
+<circle cx="1104.0" cy="988.0" r="1.8" fill="#37e0cf" stroke="none" stroke-width="1"/>
+<text x="1113.0" y="992.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="400" fill="#a9c3cf" opacity="1.0">대시보드 모드는 경고 표시만</text>
+<line x1="620.0" y1="470.0" x2="620.0" y2="424.0" stroke="#ffb648" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arwA)" opacity="0.95"/>
+<line x1="920.0" y1="470.0" x2="920.0" y2="424.0" stroke="#ffb648" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arwA)" opacity="0.95"/>
+<line x1="1220.0" y1="470.0" x2="1220.0" y2="424.0" stroke="#ffb648" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arwA)" opacity="0.95"/>
+<line x1="620.0" y1="808.0" x2="620.0" y2="762.0" stroke="#37e0cf" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arwC)" opacity="0.95"/>
+<line x1="920.0" y1="808.0" x2="920.0" y2="762.0" stroke="#37e0cf" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arwC)" opacity="0.95"/>
+<line x1="1220.0" y1="808.0" x2="1220.0" y2="762.0" stroke="#37e0cf" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arwC)" opacity="0.95"/>
+<line x1="620.0" y1="1090.0" x2="620.0" y2="1048.0" stroke="#2c9aa8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arwC)" opacity="0.95"/>
+<line x1="920.0" y1="1090.0" x2="920.0" y2="1048.0" stroke="#2c9aa8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arwC)" opacity="0.95"/>
+<line x1="1220.0" y1="1090.0" x2="1220.0" y2="1048.0" stroke="#2c9aa8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arwC)" opacity="0.95"/>
+<text x="290.0" y="454.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="700" fill="#ffb648" opacity="1.0">활성 관계 · COA 3안 · 추천 근거</text>
+<text x="290.0" y="792.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="700" fill="#37e0cf" opacity="1.0">정규화 개체 · 관계 (Entity / Relation / Confidence)</text>
+<text x="290.0" y="1074.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="700" fill="#2c9aa8" opacity="1.0">원시 텔레메트리 (RAW)</text>
+<rect x="1400.0" y="132.0" width="250.0" height="828.0" rx="14" fill="#0a1a2b" stroke="#7fb2ff" stroke-width="1.6" opacity="1.0"/>
+<rect x="1401.0" y="133.0" width="248.0" height="76.0" rx="13" fill="#7fb2ff" stroke="none" stroke-width="1" opacity="0.12"/>
+<text x="1416.0" y="170.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="15" font-weight="800" fill="#7fb2ff" opacity="1.0">MCP EXECUTION BUS</text>
+<text x="1416.0" y="192.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11" font-weight="400" fill="#a9c3cf" opacity="1.0">승인된 방책 → 자산 명령</text>
+<line x1="1412.0" y1="214.0" x2="1638.0" y2="214.0" stroke="#7fb2ff" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
+<text x="1416.0" y="238.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="10" font-weight="700" fill="#7b95a3" letter-spacing="1.0" opacity="1.0">하달 명령 · ENDPOINTS</text>
+<circle cx="1418.0" cy="258.0" r="2.2" fill="#7fb2ff" stroke="none" stroke-width="1"/>
+<text x="1428.0" y="262.0" font-family="'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="10.6" font-weight="400" fill="#bcd4ff" opacity="1.0">mcp://ads-radar/track-handoff</text>
+<circle cx="1418.0" cy="282.0" r="2.2" fill="#7fb2ff" stroke="none" stroke-width="1"/>
+<text x="1428.0" y="286.0" font-family="'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="10.6" font-weight="400" fill="#bcd4ff" opacity="1.0">mcp://uas-kill/dispatch</text>
+<circle cx="1418.0" cy="306.0" r="2.2" fill="#7fb2ff" stroke="none" stroke-width="1"/>
+<text x="1428.0" y="310.0" font-family="'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="10.6" font-weight="400" fill="#bcd4ff" opacity="1.0">mcp://uav-recon/dispatch</text>
+<circle cx="1418.0" cy="330.0" r="2.2" fill="#7fb2ff" stroke="none" stroke-width="1"/>
+<text x="1428.0" y="334.0" font-family="'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="10.6" font-weight="400" fill="#bcd4ff" opacity="1.0">mcp://fires/mission</text>
+<circle cx="1418.0" cy="354.0" r="2.2" fill="#7fb2ff" stroke="none" stroke-width="1"/>
+<text x="1428.0" y="358.0" font-family="'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="10.6" font-weight="400" fill="#bcd4ff" opacity="1.0">mcp://c2-unit/reroute</text>
+<circle cx="1418.0" cy="378.0" r="2.2" fill="#7fb2ff" stroke="none" stroke-width="1"/>
+<text x="1428.0" y="382.0" font-family="'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="10.6" font-weight="400" fill="#bcd4ff" opacity="1.0">mcp://relay/rebuild</text>
+<circle cx="1418.0" cy="402.0" r="2.2" fill="#7fb2ff" stroke="none" stroke-width="1"/>
+<text x="1428.0" y="406.0" font-family="'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="10.6" font-weight="400" fill="#bcd4ff" opacity="1.0">mcp://edge-onto/infer</text>
+<circle cx="1418.0" cy="426.0" r="2.2" fill="#7fb2ff" stroke="none" stroke-width="1"/>
+<text x="1428.0" y="430.0" font-family="'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="10.6" font-weight="400" fill="#bcd4ff" opacity="1.0">mcp://onto/assess</text>
+<circle cx="1418.0" cy="450.0" r="2.2" fill="#7fb2ff" stroke="none" stroke-width="1"/>
+<text x="1428.0" y="454.0" font-family="'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="10.6" font-weight="400" fill="#bcd4ff" opacity="1.0">mcp://bda/assess</text>
+<line x1="1412.0" y1="486.0" x2="1638.0" y2="486.0" stroke="#7fb2ff" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
+<text x="1416.0" y="512.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.2" font-weight="700" fill="#a9c3cf" opacity="1.0">25개 도구 · 12 네임스페이스</text>
+<text x="1416.0" y="532.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.2" font-weight="400" fill="#7b95a3" opacity="1.0">모든 하달에 ACK 수신</text>
+<rect x="1412.0" y="552.0" width="226.0" height="100.0" rx="8" fill="#101a24" stroke="#1e4356" stroke-width="1" opacity="1.0"/>
+<text x="1424.0" y="576.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.6" font-weight="800" fill="#7fb2ff" opacity="1.0">통신 단절 시</text>
+<text x="1424.0" y="598.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.2" font-weight="400" fill="#a9c3cf" opacity="1.0">엣지 노드 로컬 추론</text>
+<text x="1424.0" y="618.0" font-family="'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="10.4" font-weight="400" fill="#bcd4ff" opacity="1.0">mcp://edge-agent/plan</text>
+<text x="1424.0" y="638.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.2" font-weight="400" fill="#a9c3cf" opacity="1.0">복구 후 이력 일괄 동기화</text>
+<text x="1416.0" y="686.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="10" font-weight="700" fill="#7b95a3" letter-spacing="1.0" opacity="1.0">집행 절차 · SEQUENCE</text>
+<circle cx="1422.0" cy="710.0" r="4.5" fill="none" stroke="#7fb2ff" stroke-width="1.6"/>
+<text x="1434.0" y="714.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.8" font-weight="700" fill="#eaf7fb" opacity="1.0">① 지휘관 승인</text>
+<text x="1434.0" y="729.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="10.2" font-weight="400" fill="#7b95a3" opacity="1.0">Human-in-the-Loop</text>
+<circle cx="1422.0" cy="756.0" r="4.5" fill="none" stroke="#7fb2ff" stroke-width="1.6"/>
+<text x="1434.0" y="760.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.8" font-weight="700" fill="#eaf7fb" opacity="1.0">② MCP 명령 하달</text>
+<text x="1434.0" y="775.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="10.2" font-weight="400" fill="#7b95a3" opacity="1.0">mcp:// · ACK</text>
+<circle cx="1422.0" cy="802.0" r="4.5" fill="none" stroke="#7fb2ff" stroke-width="1.6"/>
+<text x="1434.0" y="806.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.8" font-weight="700" fill="#eaf7fb" opacity="1.0">③ 자산 집행 확인</text>
+<text x="1434.0" y="821.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="10.2" font-weight="400" fill="#7b95a3" opacity="1.0">교전 · 상태 변화</text>
+<circle cx="1422.0" cy="848.0" r="4.5" fill="none" stroke="#7fb2ff" stroke-width="1.6"/>
+<text x="1434.0" y="852.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.8" font-weight="700" fill="#eaf7fb" opacity="1.0">④ BDA 평가 발의</text>
+<text x="1434.0" y="867.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="10.2" font-weight="400" fill="#7b95a3" opacity="1.0">피드백 루프</text>
+<line x1="1360.0" y1="250.0" x2="1396.0" y2="250.0" stroke="#7fb2ff" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arwB)" opacity="1.0"/>
+<line x1="1525.0" y1="960.0" x2="1525.0" y2="1086.0" stroke="#7fb2ff" stroke-width="3" stroke-linecap="round" marker-end="url(#arwB)" opacity="1.0"/>
+<text x="1368.0" y="1024.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="12.4" font-weight="700" fill="#7fb2ff" opacity="1.0">MCP 명령 하달 → 자산</text>
+<rect x="270.0" y="1090.0" width="1380.0" height="150.0" rx="14" fill="#071119" stroke="#37616f" stroke-width="1.4" opacity="1.0"/>
+<text x="290.0" y="1116.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="800" fill="#9ab6c0" letter-spacing="0.6" opacity="1.0">전장 자산 · ASSETS</text>
+<text x="442.0" y="1116.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.5" font-weight="400" fill="#7b95a3" opacity="1.0">— 텔레메트리 발신원  ·  MCP 명령 집행 대상</text>
+<rect x="290.0" y="1126.0" width="122.0" height="46.0" rx="7" fill="#0b1f2b" stroke="#37e0cf" stroke-width="1.1" opacity="1.0"/>
+<rect x="290.0" y="1126.0" width="122.0" height="3.0" rx="1.5" fill="#37e0cf" stroke="none" stroke-width="1" opacity="0.9"/>
+<text x="300.0" y="1148.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.4" font-weight="700" fill="#eaf7fb" opacity="1.0">공·정찰 드론 편대</text>
+<text x="300.0" y="1164.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="400" fill="#37e0cf" opacity="0.9">MAVLink v2 · 4기</text>
+<rect x="420.0" y="1126.0" width="122.0" height="46.0" rx="7" fill="#0b1f2b" stroke="#37e0cf" stroke-width="1.1" opacity="1.0"/>
+<rect x="420.0" y="1126.0" width="122.0" height="3.0" rx="1.5" fill="#37e0cf" stroke="none" stroke-width="1" opacity="0.9"/>
+<text x="430.0" y="1148.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.4" font-weight="700" fill="#eaf7fb" opacity="1.0">전술항공 AH-1S</text>
+<text x="430.0" y="1164.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="400" fill="#37e0cf" opacity="0.9">STANAG 4586</text>
+<rect x="550.0" y="1126.0" width="122.0" height="46.0" rx="7" fill="#0b1f2b" stroke="#37e0cf" stroke-width="1.1" opacity="1.0"/>
+<rect x="550.0" y="1126.0" width="122.0" height="3.0" rx="1.5" fill="#37e0cf" stroke="none" stroke-width="1" opacity="0.9"/>
+<text x="560.0" y="1148.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.4" font-weight="700" fill="#eaf7fb" opacity="1.0">사족보행 로봇</text>
+<text x="560.0" y="1164.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="400" fill="#37e0cf" opacity="0.9">ROS2 DDS</text>
+<rect x="680.0" y="1126.0" width="122.0" height="46.0" rx="7" fill="#0b1f2b" stroke="#37e0cf" stroke-width="1.1" opacity="1.0"/>
+<rect x="680.0" y="1126.0" width="122.0" height="3.0" rx="1.5" fill="#37e0cf" stroke="none" stroke-width="1" opacity="0.9"/>
+<text x="690.0" y="1148.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.4" font-weight="700" fill="#eaf7fb" opacity="1.0">무인수색차량</text>
+<text x="690.0" y="1164.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="400" fill="#37e0cf" opacity="0.9">ROS2 DDS</text>
+<rect x="810.0" y="1126.0" width="122.0" height="46.0" rx="7" fill="#0b1f2b" stroke="#37e0cf" stroke-width="1.1" opacity="1.0"/>
+<rect x="810.0" y="1126.0" width="122.0" height="3.0" rx="1.5" fill="#37e0cf" stroke="none" stroke-width="1" opacity="0.9"/>
+<text x="820.0" y="1148.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.4" font-weight="700" fill="#eaf7fb" opacity="1.0">워리어 플랫폼</text>
+<text x="820.0" y="1164.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="400" fill="#37e0cf" opacity="0.9">생체·전술망</text>
+<rect x="940.0" y="1126.0" width="122.0" height="46.0" rx="7" fill="#0b1f2b" stroke="#37e0cf" stroke-width="1.1" opacity="1.0"/>
+<rect x="940.0" y="1126.0" width="122.0" height="3.0" rx="1.5" fill="#37e0cf" stroke="none" stroke-width="1" opacity="0.9"/>
+<text x="950.0" y="1148.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.4" font-weight="700" fill="#eaf7fb" opacity="1.0">대드론 방공차량</text>
+<text x="950.0" y="1164.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="400" fill="#37e0cf" opacity="0.9">STANAG 4609</text>
+<rect x="1070.0" y="1126.0" width="122.0" height="46.0" rx="7" fill="#0b1f2b" stroke="#37e0cf" stroke-width="1.1" opacity="1.0"/>
+<rect x="1070.0" y="1126.0" width="122.0" height="3.0" rx="1.5" fill="#37e0cf" stroke="none" stroke-width="1" opacity="0.9"/>
+<text x="1080.0" y="1148.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.4" font-weight="700" fill="#eaf7fb" opacity="1.0">대드론 레이더</text>
+<text x="1080.0" y="1164.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="400" fill="#37e0cf" opacity="0.9">TPQ-50</text>
+<rect x="290.0" y="1178.0" width="122.0" height="46.0" rx="7" fill="#0b1f2b" stroke="#9ab6f0" stroke-width="1.1" opacity="1.0"/>
+<rect x="290.0" y="1178.0" width="122.0" height="3.0" rx="1.5" fill="#9ab6f0" stroke="none" stroke-width="1" opacity="0.9"/>
+<text x="300.0" y="1200.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.4" font-weight="700" fill="#eaf7fb" opacity="1.0">1·2·3중대</text>
+<text x="300.0" y="1216.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="400" fill="#9ab6f0" opacity="0.9">전술망</text>
+<rect x="420.0" y="1178.0" width="122.0" height="46.0" rx="7" fill="#0b1f2b" stroke="#9ab6f0" stroke-width="1.1" opacity="1.0"/>
+<rect x="420.0" y="1178.0" width="122.0" height="3.0" rx="1.5" fill="#9ab6f0" stroke="none" stroke-width="1" opacity="0.9"/>
+<text x="430.0" y="1200.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.4" font-weight="700" fill="#eaf7fb" opacity="1.0">지원포대 155mm</text>
+<text x="430.0" y="1216.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="400" fill="#9ab6f0" opacity="0.9">화력지원</text>
+<rect x="550.0" y="1178.0" width="122.0" height="46.0" rx="7" fill="#0b1f2b" stroke="#9ab6f0" stroke-width="1.1" opacity="1.0"/>
+<rect x="550.0" y="1178.0" width="122.0" height="3.0" rx="1.5" fill="#9ab6f0" stroke="none" stroke-width="1" opacity="0.9"/>
+<text x="560.0" y="1200.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.4" font-weight="700" fill="#eaf7fb" opacity="1.0">중계소</text>
+<text x="560.0" y="1216.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="400" fill="#9ab6f0" opacity="0.9">RELAY</text>
+<rect x="680.0" y="1178.0" width="122.0" height="46.0" rx="7" fill="#0b1f2b" stroke="#ff5568" stroke-width="1.1" opacity="1.0"/>
+<rect x="680.0" y="1178.0" width="122.0" height="3.0" rx="1.5" fill="#ff5568" stroke="none" stroke-width="1" opacity="0.9"/>
+<text x="690.0" y="1200.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.4" font-weight="700" fill="#eaf7fb" opacity="1.0">적 자폭드론 편대</text>
+<text x="690.0" y="1216.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="400" fill="#ff5568" opacity="0.9">위협</text>
+<rect x="810.0" y="1178.0" width="122.0" height="46.0" rx="7" fill="#0b1f2b" stroke="#ff5568" stroke-width="1.1" opacity="1.0"/>
+<rect x="810.0" y="1178.0" width="122.0" height="3.0" rx="1.5" fill="#ff5568" stroke="none" stroke-width="1" opacity="0.9"/>
+<text x="820.0" y="1200.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.4" font-weight="700" fill="#eaf7fb" opacity="1.0">적 매복조</text>
+<text x="820.0" y="1216.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="400" fill="#ff5568" opacity="0.9">위협</text>
+<rect x="940.0" y="1178.0" width="122.0" height="46.0" rx="7" fill="#0b1f2b" stroke="#ff5568" stroke-width="1.1" opacity="1.0"/>
+<rect x="940.0" y="1178.0" width="122.0" height="3.0" rx="1.5" fill="#ff5568" stroke="none" stroke-width="1" opacity="0.9"/>
+<text x="950.0" y="1200.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.4" font-weight="700" fill="#eaf7fb" opacity="1.0">적 재밍 자산</text>
+<text x="950.0" y="1216.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="9.4" font-weight="400" fill="#ff5568" opacity="0.9">위협</text>
+<rect x="1392.0" y="1112.0" width="234.0" height="108.0" rx="8" fill="#0d1622" stroke="#7fb2ff" stroke-width="1.2" stroke-dasharray="5 4" opacity="1.0"/>
+<text x="1404.0" y="1134.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.6" font-weight="800" fill="#7fb2ff" opacity="1.0">집행 · 교전 결과</text>
+<text x="1404.0" y="1154.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="10.3" font-weight="400" fill="#a9c3cf" opacity="1.0">사격 · 명중 · 자산 상태 변화</text>
+<text x="1404.0" y="1172.0" font-family="'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="10.0" font-weight="400" fill="#bcd4ff" opacity="1.0">→ mcp://bda/assess</text>
+<text x="1404.0" y="1190.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="10.3" font-weight="400" fill="#a9c3cf" opacity="1.0">잔존 위협 · 탄약 · 아군 상태</text>
+<text x="1404.0" y="1208.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="10.3" font-weight="400" fill="#7b95a3" opacity="1.0">를 회수해 평가 입력으로</text>
+<line x1="270.0" y1="1160.0" x2="150.0" y2="1160.0" stroke="#ffb648" stroke-width="2.6" stroke-linecap="round" opacity="1.0"/>
+<line x1="150.0" y1="1160.0" x2="150.0" y2="640.0" stroke="#ffb648" stroke-width="2.6" stroke-linecap="round" opacity="1.0"/>
+<line x1="150.0" y1="640.0" x2="266.0" y2="640.0" stroke="#ffb648" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arwA)" opacity="1.0"/>
+<circle cx="270.0" cy="1160.0" r="4.5" fill="#ffb648" stroke="none" stroke-width="1"/>
+<text x="160.0" y="1186.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11" font-weight="700" fill="#ffb648" opacity="1.0">집행·교전 결과</text>
+<text x="262.0" y="630.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.5" font-weight="700" fill="#ffb648" text-anchor="end" opacity="1.0">온톨로지 재입력</text>
+<text x="132" y="900" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11.6" font-weight="600" fill="#ffb648" text-anchor="middle" transform="rotate(-90 132 900)">BDA CLOSED LOOP · 집행 결과 → 전투피해평가 → 온톨로지 재입력 → C+1 재계산</text>
+<line x1="48.0" y1="1246.0" x2="1632.0" y2="1246.0" stroke="#1e4356" stroke-width="1" stroke-linecap="round" opacity="1.0"/>
+<text x="48.0" y="1264.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11" font-weight="400" fill="#7b95a3" opacity="1.0">시연용 프로토타입 index.html 구현 기준 · 수치는 시나리오 가정값</text>
+<text x="1632.0" y="1264.0" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11" font-weight="400" fill="#7b95a3" text-anchor="end" opacity="1.0">myungdae/c2-ontology-sim</text>
+</svg>
